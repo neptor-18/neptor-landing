@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Retro Diner &amp; Classic Bistro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-retro-display { font-family: 'Oswald', sans-serif; }
+    .font-retro-serif { font-family: 'Libre Baskerville', serif; }
+  </style>
+</head>
+<body class="bg-[#F7F2E7] text-[#1B4332] font-retro-serif antialiased p-6 md:p-10">
+  <div class="max-w-[1140px] mx-auto border-4 border-double border-[#1B4332] p-8 md:p-12 bg-[#FAF6EC]">
+
+    <!-- Vintage Newspaper Masthead -->
+    <header class="border-b-4 border-double border-[#1B4332] pb-6 mb-10 flex flex-col items-center text-center gap-3">
+      <div class="w-full flex items-center justify-between text-xs uppercase tracking-widest text-[#9B2226] font-bold">
+        <span>Est. 1954 • Old Town</span>
+        <span>Daily Printed Edition</span>
+        <span>142 Maple Street</span>
+      </div>
+      <h1 class="font-retro-display text-6xl md:text-7xl tracking-tight uppercase text-[#1B4332]">THE COPPER LADLE</h1>
+      <p class="italic text-sm text-[#1B4332]">Neighborhood Wood-Fired Kitchen, Classic Platters &amp; Fountain Counter</p>
+    </header>
+
+    <!-- Newspaper Multi-Column Menu Layout -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section class="lg:col-span-8 flex flex-col gap-8 lg:border-r-2 lg:border-[#1B4332] lg:pr-10">
+        <div class="flex items-center justify-between border-b-2 border-[#1B4332] pb-3">
+          <h2 class="font-retro-display text-3xl uppercase tracking-wide text-[#1B4332]">Tonight&#39;s Bill of Fare</h2>
+          <span class="px-3 py-1 border-2 border-[#9B2226] text-[#9B2226] font-retro-display text-xs uppercase tracking-widest -rotate-2">CHEF&#39;S DAILY SPECIAL</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <article class="flex flex-col gap-2 border-b border-[#1B4332]/30 pb-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-retro-display text-xl uppercase text-[#1B4332]">Wood-Fired Flatbread</h3>
+              <span class="font-retro-display text-xl text-[#9B2226]">$18</span>
+            </div>
+            <p class="text-xs leading-relaxed">Blistered sourdough crust, whipped ricotta, roasted heirloom carrots &amp; wildflower honey.</p>
+          </article>
+
+          <article class="flex flex-col gap-2 border-b border-[#1B4332]/30 pb-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-retro-display text-xl uppercase text-[#1B4332]">Braised Short Rib</h3>
+              <span class="font-retro-display text-xl text-[#9B2226]">$34</span>
+            </div>
+            <p class="text-xs leading-relaxed">Eight-hour red wine braise in cast iron over stone-ground corn polenta &amp; gremolata.</p>
+          </article>
+
+          <article class="flex flex-col gap-2 border-b border-[#1B4332]/30 pb-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-retro-display text-xl uppercase text-[#1B4332]">Pan-Roasted Trout</h3>
+              <span class="font-retro-display text-xl text-[#9B2226]">$29</span>
+            </div>
+            <p class="text-xs leading-relaxed">Brown butter capers, blistered green beans, and crispy fingerling potatoes.</p>
+          </article>
+
+          <article class="flex flex-col gap-2 border-b border-[#1B4332]/30 pb-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-retro-display text-xl uppercase text-[#1B4332]">Cardamom Pear Galette</h3>
+              <span class="font-retro-display text-xl text-[#9B2226]">$13</span>
+            </div>
+            <p class="text-xs leading-relaxed">Flaky butter pastry baked to order with spiced orchard pears and vanilla cream.</p>
+          </article>
+        </div>
+
+        <div class="border-2 border-[#1B4332] p-2 bg-white">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvqRiE_BZr8d5zctjEZGrB-3MBh1xg0er8jky3OrwcB93yVu19DSFw6dmminUAw5GrAqjmY4jmwrSgl14dUm3HHJgDiJQncNMRoplV_t3fLF9hD948ZiGtgsgMwKqzGSfhKrKViA7aqxDCnX2Lb9wKf6TpT81CmXY2JCkC3b51v85c4eoG15kCYwttstUQ1zl3PRWNI5oAF_rXk02v3dsXI0PxQ-JDfveJgkJPogV-64ThanE" alt="Classic bistro table" class="w-full aspect-[16/9] object-cover">
+        </div>
+      </section>
+
+      <!-- Sidebar: Punch-Card Loyalty Tracker & Hours -->
+      <aside class="lg:col-span-4 flex flex-col gap-8">
+        <article class="border-2 border-[#1B4332] p-6 bg-[#F7F2E7] flex flex-col gap-4">
+          <span class="font-retro-display text-xs uppercase tracking-widest text-[#9B2226]">Regular&#39;s Club</span>
+          <h3 class="font-retro-display text-2xl uppercase text-[#1B4332]">Coffee &amp; Pie Punch Card</h3>
+          <p class="text-xs leading-relaxed">Collect 6 stamps on weekday visits for a complimentary Cardamom Pear Galette.</p>
+          <div class="grid grid-cols-3 gap-2 pt-2">
+            <span class="h-12 border-2 border-[#1B4332] flex items-center justify-center font-retro-display text-xs bg-[#1B4332] text-[#FAF6EC]">★</span>
+            <span class="h-12 border-2 border-[#1B4332] flex items-center justify-center font-retro-display text-xs bg-[#1B4332] text-[#FAF6EC]">★</span>
+            <span class="h-12 border-2 border-[#1B4332] flex items-center justify-center font-retro-display text-xs bg-[#1B4332] text-[#FAF6EC]">★</span>
+            <span class="h-12 border-2 border-[#1B4332] flex items-center justify-center font-retro-display text-xs bg-[#1B4332] text-[#FAF6EC]">★</span>
+            <button id="punch-btn" type="button" class="h-12 border-2 border-dashed border-[#9B2226] flex items-center justify-center font-retro-display text-xs text-[#9B2226] cursor-pointer">STAMP #5</button>
+            <span class="h-12 border-2 border-dashed border-[#1B4332] flex items-center justify-center font-retro-display text-xs text-[#1B4332]">FREE</span>
+          </div>
+        </article>
+
+        <article class="border-t-4 border-double border-[#1B4332] pt-6 flex flex-col gap-2 text-xs">
+          <h3 class="font-retro-display text-xl uppercase text-[#1B4332]">Counter &amp; Booth Hours</h3>
+          <p>Tue – Sun: 9:00 AM – 10:30 PM</p>
+          <p>Phone: (555) 234-8910</p>
+        </article>
+      </aside>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('punch-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          btn.textContent = '★';
+          btn.classList.remove('border-dashed', 'border-[#9B2226]', 'text-[#9B2226]');
+          btn.classList.add('bg-[#1B4332]', 'text-[#FAF6EC]', 'border-[#1B4332]');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

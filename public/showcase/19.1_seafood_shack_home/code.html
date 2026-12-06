@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Coastal Seafood Shack Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-shack-slab { font-family: 'Arvo', serif; }
+    .font-shack-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-shack-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-[#0F2C4C] font-shack-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#F9FAFB] flex flex-col pb-24 border-x-2 border-[#0F2C4C]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Maritime Signal Ticker -->
+    <div class="bg-[#0F2C4C] text-white px-4 py-1.5 flex items-center justify-between text-[10px] font-shack-mono">
+      <span>HIGH TIDE: 16:42 • PIER 12</span>
+      <span class="px-2 py-0.5 bg-[#B91C1C] text-white font-bold">FRESH CATCH</span>
+    </div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white border-b-2 border-[#0F2C4C] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex flex-col min-w-0">
+        <span class="font-shack-slab text-xl leading-none text-[#0F2C4C]">The Copper Ladle</span>
+        <button id="branch-btn" type="button" class="mt-1 flex items-center gap-1 text-[11px] font-shack-mono text-[#334E68] truncate cursor-pointer">
+          <span class="material-symbols-outlined text-[14px] text-[#B91C1C]">anchor</span>
+          <span id="branch-label" class="truncate">Pier 12 Flagship • Open till 11 PM</span>
+          <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        </button>
+      </div>
+      <button type="button" aria-label="Notifications" class="relative w-9 h-9 border-2 border-[#0F2C4C] bg-[#EDE5D5] flex items-center justify-center text-[#0F2C4C] shrink-0 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B91C1C]"></span>
+      </button>
+    </header>
+
+    <main class="px-4 py-4 flex flex-col gap-5">
+      <!-- Hero Welcome Banner -->
+      <section class="bg-[#0F2C4C] text-white border-2 border-[#0F2C4C] overflow-hidden">
+        <div class="relative h-44 w-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5DDSi9dyEr0lcHPLPoxueWpbp99IX02hXRUKQ_R5GTyCH7F59cxenLryqV0ge_mut0A3a0h1GySqCKRzf5Ao6rOMLAsybyT0Oo8u0n2hEYpLqt3qqsFdbp0-DHOp8LDM1CfiN3KGPufFa4rhSn72BJOoDtet2IkUYFizHNJhNYseFevfDTJOm0Ux40oPoLGGNRXm5wyKbQbTzSf1MchA4IU3_juUo7Dbs5vKvD0swoc5SpuRS" alt="Oysters on ice and coastal feast" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F2C4C] via-[#0F2C4C]/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4">
+            <span class="inline-block px-2 py-0.5 bg-[#B91C1C] text-white font-shack-mono text-[10px] font-bold uppercase">Salt-Air Kitchen</span>
+            <h1 class="font-shack-slab text-xl text-white leading-snug mt-1">Briny Oysters &amp; Dockside Plates</h1>
+          </div>
+        </div>
+
+        <!-- 3-Way Segmented Mode Toggle -->
+        <div class="p-2.5 bg-[#0F2C4C]">
+          <div role="tablist" aria-label="Service Mode" class="grid grid-cols-3 gap-1 p-1 bg-[#091D33] border border-white/20">
+            <button type="button" data-mode="dinein" class="mode-tab py-2 text-xs font-shack-mono font-bold bg-[#EDE5D5] text-[#0F2C4C] cursor-pointer">Dine-In</button>
+            <button type="button" data-mode="takeaway" class="mode-tab py-2 text-xs font-shack-mono font-bold text-white cursor-pointer">Takeaway</button>
+            <button type="button" data-mode="delivery" class="mode-tab py-2 text-xs font-shack-mono font-bold text-white cursor-pointer">Delivery</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contextual Action Card -->
+      <section class="bg-white border-2 border-[#0F2C4C] p-4 flex flex-col gap-3">
+        <div id="panel-dinein" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">On the Pier</span>
+              <h2 class="font-shack-slab text-lg text-[#0F2C4C]">Seated or Heading Down?</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#0F2C4C]">qr_code_scanner</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="py-2.5 px-3 bg-[#0F2C4C] text-white font-shack-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+              <span>Scan Table QR</span>
+            </button>
+            <button type="button" class="py-2.5 px-3 border-2 border-[#0F2C4C] bg-[#EDE5D5] text-[#0F2C4C] font-shack-mono text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+              <span>Book a Table</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-shack-mono text-[#0F2C4C] bg-[#EDE5D5] px-3 py-2 border border-[#0F2C4C]/30">
+            <span>Tonight • 7:30 PM • 2 Guests (Deck)</span>
+            <span class="font-bold underline">Edit</span>
+          </div>
+        </div>
+
+        <div id="panel-takeaway" class="hidden flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">Dockside Pickup</span>
+              <h2 class="font-shack-slab text-lg text-[#0F2C4C]">Ready in 15–20 mins</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#0F2C4C]">shopping_bag</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="py-2.5 px-3 bg-[#0F2C4C] text-white font-shack-mono text-xs font-bold cursor-pointer">Counter Pickup</button>
+            <button type="button" class="py-2.5 px-3 border-2 border-[#0F2C4C] bg-white text-[#0F2C4C] font-shack-mono text-xs font-bold cursor-pointer">Curbside Pier</button>
+          </div>
+        </div>
+
+        <div id="panel-delivery" class="hidden flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">Harbor Courier</span>
+              <h2 class="font-shack-slab text-lg text-[#0F2C4C]">25–35 mins to Door</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#0F2C4C]">two_wheeler</span>
+          </div>
+          <div class="flex items-center justify-between text-xs bg-[#EDE5D5] px-3 py-2.5 border border-[#0F2C4C]">
+            <span class="font-semibold text-[#0F2C4C]">88 Harborview Rd, Apt 3A</span>
+            <button type="button" class="font-shack-mono font-bold text-[#B91C1C] underline cursor-pointer">Change</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Quick-Filter Pills -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-shack-slab text-lg text-[#0F2C4C]">Today&#39;s Catch</h2>
+          <span class="font-shack-mono text-xs font-bold text-[#B91C1C]">Full Menu</span>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" class="filter-pill shrink-0 px-3 py-1.5 bg-[#0F2C4C] text-white font-shack-mono text-xs font-bold cursor-pointer">Chef&#39;s Specials</button>
+          <button type="button" class="filter-pill shrink-0 px-3 py-1.5 bg-white border-2 border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-xs font-bold cursor-pointer">Bestsellers</button>
+          <button type="button" class="filter-pill shrink-0 px-3 py-1.5 bg-white border-2 border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-xs font-bold cursor-pointer">Vegan</button>
+          <button type="button" class="filter-pill shrink-0 px-3 py-1.5 bg-white border-2 border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-xs font-bold cursor-pointer">Spicy</button>
+          <button type="button" class="filter-pill shrink-0 px-3 py-1.5 bg-white border-2 border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-xs font-bold cursor-pointer">Combos</button>
+        </div>
+      </section>
+
+      <!-- Featured Signature Preview -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="bg-white border-2 border-[#0F2C4C] overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5DDSi9dyEr0lcHPLPoxueWpbp99IX02hXRUKQ_R5GTyCH7F59cxenLryqV0ge_mut0A3a0h1GySqCKRzf5Ao6rOMLAsybyT0Oo8u0n2hEYpLqt3qqsFdbp0-DHOp8LDM1CfiN3KGPufFa4rhSn72BJOoDtet2IkUYFizHNJhNYseFevfDTJOm0Ux40oPoLGGNRXm5wyKbQbTzSf1MchA4IU3_juUo7Dbs5vKvD0swoc5SpuRS" alt="Pan-Roasted Trout" class="w-full h-24 object-cover border-b-2 border-[#0F2C4C]">
+          <div class="p-2.5 flex flex-col gap-1">
+            <h3 class="font-shack-slab text-sm leading-tight text-[#0F2C4C]">Pan-Roasted Trout</h3>
+            <div class="flex items-center justify-between text-xs mt-1 font-shack-mono">
+              <span class="font-bold text-[#B91C1C] tabular-nums">$29</span>
+              <span class="font-bold text-[#0F2C4C]">+ ADD</span>
+            </div>
+          </div>
+        </article>
+        <article class="bg-white border-2 border-[#0F2C4C] overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5P1YIO0tfPZWsWxJjZU8eR1PNA6WkwJQu9Ve-ycvBN9exl5dODyiYoLZRRefH9BMRxsLsnSRQLovWo1U_pUpRgl_M1uxGQY0kGRzFGO6IgkTutETiMjxjvkcjuQisfo8PYMu_PHvXr1stDHFWvm6jHU4Kd6jFR1IdWFFxYyRFJpqu6ty1LZ1qh3wCjNjaVJa_dsHGmnyCHf72tnG5dOjgyXWMJmiWacPnJEw14DWU3FhpMi_eeNI" alt="Wood-Fired Flatbread" class="w-full h-24 object-cover border-b-2 border-[#0F2C4C]">
+          <div class="p-2.5 flex flex-col gap-1">
+            <h3 class="font-shack-slab text-sm leading-tight text-[#0F2C4C]">Wood-Fired Flatbread</h3>
+            <div class="flex items-center justify-between text-xs mt-1 font-shack-mono">
+              <span class="font-bold text-[#B91C1C] tabular-nums">$18</span>
+              <span class="font-bold text-[#0F2C4C]">+ ADD</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Reorder Your Last Meal Card -->
+      <section class="bg-[#EDE5D5] border-2 border-[#0F2C4C] p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Last meal" class="w-12 h-12 object-cover border-2 border-[#0F2C4C] shrink-0">
+          <div class="min-w-0">
+            <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">Reorder Last Meal</span>
+            <p class="text-xs font-bold text-[#0F2C4C] truncate">Trout, Flatbread &amp; Galette</p>
+            <span class="font-shack-mono text-[11px] text-[#334E68] tabular-nums">Nov 28 • $60.00</span>
+          </div>
+        </div>
+        <button id="reorder-btn" type="button" class="shrink-0 px-3 py-2 bg-[#0F2C4C] text-white font-shack-mono text-xs font-bold cursor-pointer">Reorder</button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t-2 border-[#0F2C4C] px-4 py-2 grid grid-cols-4 gap-1 z-40">
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#0F2C4C]">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="text-[10px] font-shack-mono font-bold">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+        <span class="text-[10px] font-shack-mono">Menu</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">event_seat</span>
+        <span class="text-[10px] font-shack-mono">Reserve</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span class="text-[10px] font-shack-mono">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.mode-tab');
+      const panels = {
+        dinein: document.getElementById('panel-dinein'),
+        takeaway: document.getElementById('panel-takeaway'),
+        delivery: document.getElementById('panel-delivery')
+      };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('bg-[#EDE5D5]', 'text-[#0F2C4C]');
+            t.classList.add('text-white');
+          });
+          tab.classList.add('bg-[#EDE5D5]', 'text-[#0F2C4C]');
+          tab.classList.remove('text-white');
+          Object.values(panels).forEach((p) => p.classList.add('hidden'));
+          panels[tab.dataset.mode].classList.remove('hidden');
+        });
+      });
+      document.getElementById('reorder-btn').addEventListener('click', function () { this.textContent = 'Added!'; });
+    })();
+  </script>
+
+
+</body></html>

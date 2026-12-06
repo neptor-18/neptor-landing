@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Dish Customization</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-disp { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-black text-[#111827] font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-black/90 flex flex-col justify-end pt-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="bg-[#F5F5F7] border-t-2 border-[#D1D5DB] rounded-t-3xl overflow-hidden flex flex-col pb-24">
+      <div class="relative h-48 w-full">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Braised Short Rib" class="w-full h-full object-cover">
+        <button type="button" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#D1D5DB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <main class="px-4 py-4 flex flex-col gap-4">
+        <div>
+          <div class="flex justify-between items-start"><h1 class="font-disp text-2xl font-bold">Braised Short Rib</h1><span class="text-base font-bold tabular-nums">$34.00</span></div>
+          <p class="text-xs text-[#374151] mt-1">680 kcal • Gluten-Free • 8-hour red wine braise &amp; polenta.</p>
+        </div>
+        <section class="flex flex-col gap-2">
+          <h2 class="font-disp text-base font-bold">Portion Size (Required)</h2>
+          <label class="flex items-center justify-between bg-[#FFFFFF] border border-[#D1D5DB] rounded-2xl px-3 py-2.5 text-xs font-bold"><span>Regular Plate</span><span class="tabular-nums">$34.00</span></label>
+          <label class="flex items-center justify-between bg-[#FFFFFF] border border-[#D1D5DB] rounded-2xl px-3 py-2.5 text-xs font-bold"><span>Sharing Platter</span><span class="tabular-nums">+$20.00</span></label>
+        </section>
+        <section class="flex flex-col gap-2">
+          <h2 class="font-disp text-base font-bold">Spice Level</h2>
+          <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+            <button type="button" class="py-2 rounded-2xl border border-[#D1D5DB] bg-[#FFFFFF]">Mild</button>
+            <button type="button" class="py-2 rounded-2xl bg-[#1D4ED8] text-[#FFFFFF]">Medium</button>
+            <button type="button" class="py-2 rounded-2xl border border-[#D1D5DB] bg-[#FFFFFF]">Fiery</button>
+          </div>
+        </section>
+        <section class="flex flex-col gap-2">
+          <h2 class="font-disp text-base font-bold">Pairs Well With</h2>
+          <div class="bg-[#FFFFFF] border border-[#D1D5DB] rounded-2xl p-3 flex items-center justify-between text-xs font-bold">
+            <span>Wood-Fired Flatbread • $18</span>
+            <button type="button" class="px-2.5 py-1 rounded-2xl bg-[#E5E7EB]">+ Add</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-[#FFFFFF] border-t border border-[#D1D5DB] px-4 py-3 flex items-center gap-3 z-40">
+      <div class="flex items-center gap-3 border border-[#D1D5DB] rounded-2xl px-3 py-2 bg-[#E5E7EB] text-sm font-bold tabular-nums"><span>−</span><span>1</span><span>+</span></div>
+      <button type="button" class="flex-1 py-3 rounded-2xl bg-[#1D4ED8] text-[#FFFFFF] text-xs font-bold tabular-nums">Add to Order • $34.00</button>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Seafood Shack Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-shack-slab { font-family: 'Arvo', serif; }
+    .font-shack-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-shack-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-[#0F2C4C] font-shack-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#F9FAFB] flex flex-col pb-36 border-x-2 border-[#0F2C4C]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Search & Dietary Header -->
+    <header class="sticky top-0 z-30 bg-white border-b-2 border-[#0F2C4C] px-4 pt-3 pb-2.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <span class="font-shack-slab text-xl text-[#0F2C4C]">The Copper Ladle</span>
+        <span class="font-shack-mono text-[11px] font-bold text-[#B91C1C]">PIER 12 MENU</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex-1 flex items-center gap-2 bg-[#F9FAFB] border-2 border-[#0F2C4C] px-3 py-2">
+          <span class="material-symbols-outlined text-[18px] text-[#0F2C4C]">search</span>
+          <input type="text" placeholder="Search dishes, oysters, allergens..." class="w-full border-0 p-0 text-xs text-[#0F2C4C] placeholder-[#334E68] focus:ring-0 bg-transparent">
+        </div>
+        <button type="button" aria-label="Dietary Filters" class="w-10 h-10 border-2 border-[#0F2C4C] bg-[#EDE5D5] flex items-center justify-center text-[#0F2C4C] shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">tune</span>
+        </button>
+      </div>
+
+      <!-- Dietary Filter Row -->
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" class="diet-chip shrink-0 px-2.5 py-1 bg-[#0F2C4C] text-white font-shack-mono text-[11px] font-bold cursor-pointer">All</button>
+        <button type="button" class="diet-chip shrink-0 px-2.5 py-1 bg-white border border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-[11px] font-bold cursor-pointer">Veg</button>
+        <button type="button" class="diet-chip shrink-0 px-2.5 py-1 bg-white border border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-[11px] font-bold cursor-pointer">Non-Veg</button>
+        <button type="button" class="diet-chip shrink-0 px-2.5 py-1 bg-white border border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-[11px] font-bold cursor-pointer">Gluten-Free</button>
+        <button type="button" class="diet-chip shrink-0 px-2.5 py-1 bg-white border border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-[11px] font-bold cursor-pointer">Nut-Free</button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex gap-4 overflow-x-auto no-scrollbar border-t border-[#0F2C4C]/30 pt-2">
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#B91C1C] border-b-2 border-[#B91C1C] cursor-pointer">Raw Bar &amp; Starters</button>
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#334E68] cursor-pointer">Mains</button>
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#334E68] cursor-pointer">Woodfire / Grills</button>
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#334E68] cursor-pointer">Sides</button>
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#334E68] cursor-pointer">Desserts</button>
+        <button type="button" class="cat-tab shrink-0 pb-1 text-xs font-shack-mono font-bold text-[#334E68] cursor-pointer">Drinks</button>
+      </div>
+    </header>
+
+    <!-- Dish Cards List -->
+    <main class="px-4 py-4 flex flex-col gap-3.5">
+      <article class="bg-white border-2 border-[#0F2C4C] p-3 flex gap-3 items-stretch">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5DDSi9dyEr0lcHPLPoxueWpbp99IX02hXRUKQ_R5GTyCH7F59cxenLryqV0ge_mut0A3a0h1GySqCKRzf5Ao6rOMLAsybyT0Oo8u0n2hEYpLqt3qqsFdbp0-DHOp8LDM1CfiN3KGPufFa4rhSn72BJOoDtet2IkUYFizHNJhNYseFevfDTJOm0Ux40oPoLGGNRXm5wyKbQbTzSf1MchA4IU3_juUo7Dbs5vKvD0swoc5SpuRS" alt="Pan-Roasted Trout" class="w-24 h-24 object-cover border-2 border-[#0F2C4C] shrink-0">
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-shack-slab text-base text-[#0F2C4C] truncate">Pan-Roasted Trout</h2>
+              <span class="font-shack-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#EDE5D5] text-[#0F2C4C] shrink-0">GF</span>
+            </div>
+            <p class="text-[11px] text-[#334E68] leading-snug mt-1 line-clamp-2">Brown butter capers, blistered green beans, crispy fingerlings.</p>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-2 font-shack-mono text-[10px] text-[#334E68]">
+              <span class="font-bold text-xs text-[#B91C1C] tabular-nums">$29</span>
+              <span>• 15m</span>
+              <span class="font-bold text-[#0F2C4C]">Mild</span>
+            </div>
+            <div class="dish-ctrl flex items-center gap-2 bg-[#0F2C4C] text-white px-2 py-1 font-shack-mono" data-price="29" data-qty="1">
+              <button type="button" class="dec-btn text-xs font-bold px-1 cursor-pointer">−</button>
+              <span class="qty-val text-xs font-bold tabular-nums">1</span>
+              <button type="button" class="inc-btn text-xs font-bold px-1 cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white border-2 border-[#0F2C4C] p-3 flex gap-3 items-stretch">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5P1YIO0tfPZWsWxJjZU8eR1PNA6WkwJQu9Ve-ycvBN9exl5dODyiYoLZRRefH9BMRxsLsnSRQLovWo1U_pUpRgl_M1uxGQY0kGRzFGO6IgkTutETiMjxjvkcjuQisfo8PYMu_PHvXr1stDHFWvm6jHU4Kd6jFR1IdWFFxYyRFJpqu6ty1LZ1qh3wCjNjaVJa_dsHGmnyCHf72tnG5dOjgyXWMJmiWacPnJEw14DWU3FhpMi_eeNI" alt="Wood-Fired Flatbread" class="w-24 h-24 object-cover border-2 border-[#0F2C4C] shrink-0">
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-shack-slab text-base text-[#0F2C4C] truncate">Wood-Fired Flatbread</h2>
+              <span class="font-shack-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#EDE5D5] text-[#0F2C4C] shrink-0">VEG</span>
+            </div>
+            <p class="text-[11px] text-[#334E68] leading-snug mt-1 line-clamp-2">Whipped ricotta, roasted carrots, wildflower honey.</p>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-2 font-shack-mono text-[10px] text-[#334E68]">
+              <span class="font-bold text-xs text-[#B91C1C] tabular-nums">$18</span>
+              <span>• 12m</span>
+              <span class="font-bold text-[#0F2C4C]">Mild</span>
+            </div>
+            <div class="dish-ctrl" data-price="18">
+              <button type="button" class="add-btn px-3 py-1 bg-[#0F2C4C] text-white font-shack-mono text-[11px] font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white border-2 border-[#0F2C4C] p-3 flex gap-3 items-stretch">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Braised Short Rib" class="w-24 h-24 object-cover border-2 border-[#0F2C4C] shrink-0">
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-shack-slab text-base text-[#0F2C4C] truncate">Braised Short Rib</h2>
+              <span class="font-shack-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#EDE5D5] text-[#0F2C4C] shrink-0">GF</span>
+            </div>
+            <p class="text-[11px] text-[#334E68] leading-snug mt-1 line-clamp-2">8-hour red wine braise, corn polenta, gremolata.</p>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-2 font-shack-mono text-[10px] text-[#334E68]">
+              <span class="font-bold text-xs text-[#B91C1C] tabular-nums">$34</span>
+              <span>• 18m</span>
+              <span class="font-bold text-[#0F2C4C]">Med</span>
+            </div>
+            <div class="dish-ctrl" data-price="34">
+              <button type="button" class="add-btn px-3 py-1 bg-[#0F2C4C] text-white font-shack-mono text-[11px] font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white border-2 border-[#0F2C4C] p-3 flex gap-3 items-stretch">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1NdP8VtHFQJcyyX1iYphrEQIAr-DVD83Hiig8oD1VwSFxYARxOaKUUo25OwfXr8grzciEWkyQzkLTNOWD7XyY9Q84g-A2acakSvK9jY8C8PWKxD8Gkj_LxoB7wE1w1nMjTTp9GUoXK8VUSaU3htQilGlSTFH1nfeyzPmRkXrwN15_Zam21KXmWsbq_CncdPskuEjl3thzQiKVs5lBFaxzFhrKLu3DRJrsbiVJv2JzK6VMW_o" alt="Cardamom Pear Galette" class="w-24 h-24 object-cover border-2 border-[#0F2C4C] shrink-0">
+        <div class="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-shack-slab text-base text-[#0F2C4C] truncate">Cardamom Pear Galette</h2>
+              <span class="font-shack-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#EDE5D5] text-[#0F2C4C] shrink-0">VEG</span>
+            </div>
+            <p class="text-[11px] text-[#334E68] leading-snug mt-1 line-clamp-2">Warm spiced pears in butter pastry with vanilla cream.</p>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center gap-2 font-shack-mono text-[10px] text-[#334E68]">
+              <span class="font-bold text-xs text-[#B91C1C] tabular-nums">$13</span>
+              <span>• 10m</span>
+              <span class="font-bold text-[#0F2C4C]">Sweet</span>
+            </div>
+            <div class="dish-ctrl" data-price="13">
+              <button type="button" class="add-btn px-3 py-1 bg-[#0F2C4C] text-white font-shack-mono text-[11px] font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Floating Bottom View Cart Bar -->
+    <div class="fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-4 z-40">
+      <div class="bg-[#0F2C4C] text-white border-2 border-[#0F2C4C] px-4 py-3 flex items-center justify-between">
+        <div class="flex flex-col font-shack-mono">
+          <span id="cart-count" class="text-[10px] text-[#EDE5D5] font-bold uppercase tabular-nums">1 ITEM ADDED</span>
+          <span id="cart-total" class="text-sm font-bold text-white tabular-nums">$29.00</span>
+        </div>
+        <button type="button" class="px-4 py-2 bg-[#B91C1C] text-white font-shack-mono text-xs font-bold cursor-pointer">Proceed to Order →</button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t-2 border-[#0F2C4C] px-4 py-2 grid grid-cols-4 gap-1 z-40">
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="text-[10px] font-shack-mono">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#0F2C4C]">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">restaurant_menu</span>
+        <span class="text-[10px] font-shack-mono font-bold">Menu</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">event_seat</span>
+        <span class="text-[10px] font-shack-mono">Reserve</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#334E68]">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span class="text-[10px] font-shack-mono">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      function updateCart() {
+        let count = 0, total = 0;
+        document.querySelectorAll('.dish-ctrl').forEach((c) => {
+          const qty = parseInt(c.dataset.qty || '0', 10);
+          count += qty;
+          total += qty * parseFloat(c.dataset.price || '0');
+        });
+        document.getElementById('cart-count').textContent = count + (count === 1 ? ' ITEM ADDED' : ' ITEMS ADDED');
+        document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+      }
+      document.querySelectorAll('.dish-ctrl').forEach((ctrl) => {
+        ctrl.addEventListener('click', (e) => {
+          if (e.target.classList.contains('add-btn')) {
+            ctrl.dataset.qty = '1';
+            ctrl.className = 'dish-ctrl flex items-center gap-2 bg-[#0F2C4C] text-white px-2 py-1 font-shack-mono';
+            ctrl.innerHTML = '<button type="button" class="dec-btn text-xs font-bold px-1 cursor-pointer">−</button><span class="qty-val text-xs font-bold tabular-nums">1</span><button type="button" class="inc-btn text-xs font-bold px-1 cursor-pointer">+</button>';
+            updateCart();
+          } else if (e.target.classList.contains('inc-btn')) {
+            const q = parseInt(ctrl.dataset.qty || '1', 10) + 1;
+            ctrl.dataset.qty = String(q);
+            ctrl.querySelector('.qty-val').textContent = String(q);
+            updateCart();
+          } else if (e.target.classList.contains('dec-btn')) {
+            const q = parseInt(ctrl.dataset.qty || '1', 10) - 1;
+            if (q <= 0) {
+              ctrl.dataset.qty = '0';
+              ctrl.className = 'dish-ctrl';
+              ctrl.innerHTML = '<button type="button" class="add-btn px-3 py-1 bg-[#0F2C4C] text-white font-shack-mono text-[11px] font-bold cursor-pointer">+ ADD</button>';
+            } else {
+              ctrl.dataset.qty = String(q);
+              ctrl.querySelector('.qty-val').textContent = String(q);
+            }
+            updateCart();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

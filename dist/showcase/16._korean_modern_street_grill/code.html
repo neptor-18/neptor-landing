@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Modern K-BBQ &amp; Street Grill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-kbbq-head { font-family: 'Space Grotesk', sans-serif; }
+    .font-kbbq-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-[#1C1C1E] text-white font-kbbq-head antialiased">
+  <div class="min-h-[1024px] max-w-[1200px] mx-auto px-8 py-8 flex flex-col gap-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Industrial Steel Header -->
+    <header class="bg-[#2C2C30] border border-[#48484E] px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 bg-[#C93618] text-white font-kbbq-mono text-xs uppercase font-bold">CHARCOAL GRILL</span>
+        <span class="text-xl font-bold tracking-tight">THE COPPER LADLE K-GRILL</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-kbbq-mono">
+        <span class="text-[#D1D1D6]">WAITLIST: <strong class="text-white">4 PARTIES (~12 MIN)</strong></span>
+        <button id="kbbq-wait-btn" type="button" class="px-4 py-2 bg-[#C93618] text-white font-bold uppercase cursor-pointer">Join Queue</button>
+      </div>
+    </header>
+
+    <!-- Hero + Sizzling Preview -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span class="self-start font-kbbq-mono text-xs uppercase text-[#FF7A59]">TABLETOP BINCHOTAN • 650°F</span>
+        <h1 class="text-5xl font-bold leading-tight">
+          Sizzling table grills, gochujang glaze &amp; endless banchan.
+        </h1>
+        <p class="text-sm text-[#D1D1D6] leading-relaxed">
+          Select your grill combo, track complimentary banchan refills from your table, and fire signature wood-fired plates.
+        </p>
+        <p id="kbbq-wait-status" class="hidden text-xs font-kbbq-mono text-[#FF7A59]">You are #5 on the live grill waitlist.</p>
+      </div>
+      <div class="lg:col-span-6 bg-[#2C2C30] border border-[#48484E] p-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Sizzling braised short rib on cast iron" class="w-full aspect-[4/3] object-cover">
+      </div>
+    </section>
+
+    <!-- Interactive Grill Combo Selector + 4 Signature Dishes -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="bg-[#2C2C30] border border-[#48484E] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <span class="font-kbbq-mono text-[11px] text-[#FF7A59] uppercase">GRILL STARTER</span>
+          <h2 class="text-lg font-bold mt-1">Wood-Fired Flatbread</h2>
+          <p class="text-xs text-[#D1D1D6] mt-1">Charred sourdough, whipped ricotta, chili honey.</p>
+        </div>
+        <span class="font-kbbq-mono text-base font-bold">$18</span>
+      </article>
+
+      <article class="bg-[#2C2C30] border-2 border-[#C93618] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <span class="font-kbbq-mono text-[11px] text-[#FF7A59] uppercase">SIGNATURE CUT</span>
+          <h2 class="text-lg font-bold mt-1">Braised Short Rib</h2>
+          <p class="text-xs text-[#D1D1D6] mt-1">8-hour gochujang-wine braise, corn polenta.</p>
+        </div>
+        <span class="font-kbbq-mono text-base font-bold">$34</span>
+      </article>
+
+      <article class="bg-[#2C2C30] border border-[#48484E] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <span class="font-kbbq-mono text-[11px] text-[#FF7A59] uppercase">SEA GRILL</span>
+          <h2 class="text-lg font-bold mt-1">Pan-Roasted Trout</h2>
+          <p class="text-xs text-[#D1D1D6] mt-1">Brown butter capers, blistered green beans.</p>
+        </div>
+        <span class="font-kbbq-mono text-base font-bold">$29</span>
+      </article>
+
+      <article class="bg-[#2C2C30] border border-[#48484E] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <span class="font-kbbq-mono text-[11px] text-[#FF7A59] uppercase">FINISH</span>
+          <h2 class="text-lg font-bold mt-1">Cardamom Pear Galette</h2>
+          <p class="text-xs text-[#D1D1D6] mt-1">Spiced orchard pears, vanilla bean cream.</p>
+        </div>
+        <span class="font-kbbq-mono text-base font-bold">$13</span>
+      </article>
+    </section>
+
+    <!-- Banchan Refill Tracker -->
+    <section class="bg-[#2C2C30] border border-[#48484E] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-kbbq-mono text-xs text-[#FF7A59] uppercase">Table #07 • Banchan Bar</span>
+        <h3 class="text-lg font-bold">Request Complimentary Side Refills</h3>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="banchan-btn px-4 py-2 bg-[#1C1C1E] border border-[#48484E] text-xs font-kbbq-mono hover:border-[#C93618] cursor-pointer">+ Kimchi</button>
+        <button type="button" class="banchan-btn px-4 py-2 bg-[#1C1C1E] border border-[#48484E] text-xs font-kbbq-mono hover:border-[#C93618] cursor-pointer">+ Pickled Radish</button>
+        <button type="button" class="banchan-btn px-4 py-2 bg-[#1C1C1E] border border-[#48484E] text-xs font-kbbq-mono hover:border-[#C93618] cursor-pointer">+ Scallion Salad</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      document.getElementById('kbbq-wait-btn').addEventListener('click', () => {
+        document.getElementById('kbbq-wait-status').classList.remove('hidden');
+      });
+      document.querySelectorAll('.banchan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('bg-[#C93618]', 'border-[#C93618]');
+          btn.textContent = '✓ Requested';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Parisian Patisserie &amp; Salon de Thé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-paris-didone { font-family: 'Playfair Display', Georgia, serif; }
+    .font-paris-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#FDFBF7] text-[#2F2A26] font-paris-sans antialiased">
+  <div class="min-h-[1024px] max-w-[1180px] mx-auto px-8 py-8 flex flex-col gap-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Delicate Filigree Header -->
+    <header class="border-b border-[#C8A45D] pb-6 flex items-center justify-between">
+      <span class="text-xs tracking-[0.25em] uppercase text-[#755719] font-semibold">Salon de Thé • Old Town</span>
+      <a href="#" class="font-paris-didone italic text-4xl text-[#2F2A26]">The Copper Ladle</a>
+      <a href="#terrace" class="px-5 py-2.5 rounded-full bg-[#2F2A26] text-[#FDFBF7] text-xs uppercase tracking-wider font-semibold">Terrace Table</a>
+    </header>
+
+    <!-- Lookbook Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <span class="self-start px-4 py-1 rounded-full bg-[#D8EAD9] text-[#1E3A24] text-xs font-semibold tracking-wide">Pistachio &amp; Rosewater Salon</span>
+        <h1 class="font-paris-didone text-5xl leading-tight text-[#2F2A26]">
+          Delicate galettes, afternoon tea &amp; sunlit terrace plates.
+        </h1>
+        <p class="text-sm text-[#574E46] leading-relaxed max-w-md">
+          A Parisian-inspired tea salon pairing flaky orchard pastries with savory wood-fired lunch plates and hand-tied gift boxes.
+        </p>
+      </div>
+      <div class="lg:col-span-6 border border-[#C8A45D] p-3 bg-[#F4D6D6]/40">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1NdP8VtHFQJcyyX1iYphrEQIAr-DVD83Hiig8oD1VwSFxYARxOaKUUo25OwfXr8grzciEWkyQzkLTNOWD7XyY9Q84g-A2acakSvK9jY8C8PWKxD8Gkj_LxoB7wE1w1nMjTTp9GUoXK8VUSaU3htQilGlSTFH1nfeyzPmRkXrwN15_Zam21KXmWsbq_CncdPskuEjl3thzQiKVs5lBFaxzFhrKLu3DRJrsbiVJv2JzK6VMW_o" alt="Cardamom Pear Galette in Parisian salon" class="w-full aspect-[4/3] object-cover">
+      </div>
+    </section>
+
+    <!-- Lookbook Menu Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="bg-[#D8EAD9]/50 border border-[#C8A45D] p-5 flex flex-col justify-between gap-3">
+        <div>
+          <h2 class="font-paris-didone text-xl text-[#2F2A26]">Wood-Fired Flatbread</h2>
+          <p class="text-xs text-[#574E46] mt-1">Whipped ricotta, roasted carrots, wildflower honey.</p>
+        </div>
+        <span class="font-paris-didone text-lg font-bold text-[#755719]">$18</span>
+      </article>
+      <article class="bg-[#F4D6D6]/50 border border-[#C8A45D] p-5 flex flex-col justify-between gap-3">
+        <div>
+          <h2 class="font-paris-didone text-xl text-[#2F2A26]">Braised Short Rib</h2>
+          <p class="text-xs text-[#574E46] mt-1">Red wine braise, corn polenta, herb gremolata.</p>
+        </div>
+        <span class="font-paris-didone text-lg font-bold text-[#755719]">$34</span>
+      </article>
+      <article class="bg-[#D8EAD9]/50 border border-[#C8A45D] p-5 flex flex-col justify-between gap-3">
+        <div>
+          <h2 class="font-paris-didone text-xl text-[#2F2A26]">Pan-Roasted Trout</h2>
+          <p class="text-xs text-[#574E46] mt-1">Brown butter capers, blistered green beans.</p>
+        </div>
+        <span class="font-paris-didone text-lg font-bold text-[#755719]">$29</span>
+      </article>
+      <article class="bg-[#F4D6D6]/50 border border-[#C8A45D] p-5 flex flex-col justify-between gap-3">
+        <div>
+          <h2 class="font-paris-didone text-xl text-[#2F2A26]">Cardamom Pear Galette</h2>
+          <p class="text-xs text-[#574E46] mt-1">Spiced orchard pears, vanilla bean chantilly.</p>
+        </div>
+        <span class="font-paris-didone text-lg font-bold text-[#755719]">$13</span>
+      </article>
+    </section>
+
+    <!-- Afternoon Tea Stand & Gift-Box Ribbon Customizer -->
+    <section id="terrace" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <article class="border border-[#C8A45D] bg-white p-8 flex flex-col justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#755719] font-semibold">Gift Box Ribbon</span>
+          <h3 class="font-paris-didone text-2xl mt-1">Choose Your Satin Ribbon</h3>
+          <p id="ribbon-status" class="text-xs text-[#574E46] mt-1">Selected: Pistachio Silk Ribbon</p>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" data-rib="Pistachio Silk Ribbon" class="rib-btn px-4 py-2 rounded-full bg-[#D8EAD9] text-[#1E3A24] text-xs font-semibold cursor-pointer">Pistachio</button>
+          <button type="button" data-rib="Rosewater Satin Ribbon" class="rib-btn px-4 py-2 rounded-full bg-[#F4D6D6] text-[#5C1D24] text-xs font-semibold cursor-pointer">Rosewater</button>
+        </div>
+      </article>
+
+      <article class="border border-[#C8A45D] bg-[#FAF5EC] p-8 flex flex-col justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#755719] font-semibold">Terrace Salon</span>
+          <h3 class="font-paris-didone text-2xl mt-1">Afternoon Tea for Two — $54</h3>
+          <p class="text-xs text-[#574E46] mt-1">Daily 2:00 PM – 5:00 PM • 142 Maple Street</p>
+        </div>
+        <button id="paris-book-btn" type="button" class="self-start px-6 py-2.5 rounded-full bg-[#2F2A26] text-white text-xs font-semibold cursor-pointer">Reserve Terrace</button>
+      </article>
+    </section>
+  </div>
+  <script>
+    (function () {
+      document.querySelectorAll('.rib-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ribbon-status').textContent = 'Selected: ' + btn.dataset.rib;
+        });
+      });
+      document.getElementById('paris-book-btn').addEventListener('click', (e) => {
+        e.target.textContent = 'Terrace Reserved ✓';
+      });
+    })();
+  </script>
+
+
+</body></html>

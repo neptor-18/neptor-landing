@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Seafood Shack Order Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-shack-slab { font-family: 'Arvo', serif; }
+    .font-shack-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-shack-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-[#0F2C4C] font-shack-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#F9FAFB] flex flex-col pb-8 border-x-2 border-[#0F2C4C]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="bg-white border-b-2 border-[#0F2C4C] px-4 py-3 flex items-center justify-between">
+      <button type="button" aria-label="Back" class="w-9 h-9 border-2 border-[#0F2C4C] bg-[#EDE5D5] flex items-center justify-center text-[#0F2C4C] cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      </button>
+      <h1 class="font-shack-slab text-xl text-[#0F2C4C]">Live Order Status</h1>
+      <div class="w-9"></div>
+    </header>
+
+    <main class="px-4 py-4 flex flex-col gap-4">
+      <!-- Order Number & Pickup PIN -->
+      <section class="bg-[#0F2C4C] text-white border-2 border-[#0F2C4C] p-4 flex items-center justify-between">
+        <div>
+          <span class="font-shack-mono text-[10px] font-bold uppercase text-[#EDE5D5]">Dockside Pickup Pass</span>
+          <p class="font-shack-slab text-2xl mt-0.5 tabular-nums">Order #408</p>
+          <span class="text-xs text-[#EDE5D5]">Takeaway • Pier 12 Oyster Bar</span>
+        </div>
+        <div class="bg-[#B91C1C] border-2 border-white px-3.5 py-2 text-center font-shack-mono">
+          <span class="block text-[9px] uppercase text-white">Pickup PIN</span>
+          <span class="text-lg font-bold tracking-widest text-white tabular-nums">8924</span>
+        </div>
+      </section>
+
+      <!-- 4-Stage Visual Progress Stepper -->
+      <section class="bg-white border-2 border-[#0F2C4C] p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-[#0F2C4C]/30 pb-2.5">
+          <h2 class="font-shack-slab text-base text-[#0F2C4C]">Galley Progress</h2>
+          <span class="px-2.5 py-1 bg-[#EDE5D5] border border-[#0F2C4C] text-[#0F2C4C] font-shack-mono text-xs font-bold tabular-nums">Ready in 08 mins</span>
+        </div>
+
+        <ol class="flex flex-col gap-3">
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 bg-[#0F2C4C] text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[14px]">check</span>
+            </span>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-[#0F2C4C]">Order Confirmed</p>
+              <span class="font-shack-mono text-[10px] text-[#334E68] tabular-nums">7:31 PM • Received at Pier 12</span>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 bg-[#B91C1C] text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[14px]">skillet</span>
+            </span>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-[#0F2C4C]">Chef Preparing</p>
+              <span class="font-shack-mono text-[10px] text-[#B91C1C] font-bold">Searing Trout &amp; Shucking Oysters</span>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 border-2 border-[#0F2C4C] bg-[#EDE5D5] text-[#0F2C4C] flex items-center justify-center shrink-0 font-shack-mono text-[10px] font-bold">3</span>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-[#0F2C4C]">Quality Check &amp; Packing</p>
+              <span class="font-shack-mono text-[10px] text-[#334E68]">Insulated coastal craft box</span>
+            </div>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-6 h-6 border-2 border-[#0F2C4C] bg-[#EDE5D5] text-[#0F2C4C] flex items-center justify-center shrink-0 font-shack-mono text-[10px] font-bold">4</span>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-[#0F2C4C]">Ready for Pickup</p>
+              <span class="font-shack-mono text-[10px] text-[#334E68]">Show PIN 8924 at Pier Window</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Store Map Preview -->
+      <section class="bg-white border-2 border-[#0F2C4C] overflow-hidden flex flex-col">
+        <div class="h-32 bg-[#EDE5D5] border-b-2 border-[#0F2C4C] flex items-center justify-center">
+          <svg viewBox="0 0 320 120" class="w-full h-full">
+            <path d="M0 38 H320 M0 82 H320 M85 0 V120 M230 0 V120" stroke="#0F2C4C" stroke-width="1" stroke-opacity="0.3" fill="none"></path>
+            <rect x="98" y="46" width="124" height="30" fill="#0F2C4C"></rect>
+            <text x="160" y="65" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">PIER 12 • COPPER LADLE</text>
+          </svg>
+        </div>
+        <div class="p-3.5 flex flex-col gap-2.5">
+          <p class="font-shack-mono text-xs font-bold text-[#0F2C4C]">Pier 12 Harbor Walk, Slip 4</p>
+          <div class="grid grid-cols-2 gap-2 font-shack-mono">
+            <button type="button" class="py-2.5 px-2 border-2 border-[#0F2C4C] bg-white text-[#0F2C4C] text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[14px]">directions</span>
+              <span>Directions</span>
+            </button>
+            <button id="curbside-btn" type="button" class="py-2.5 px-2 bg-[#0F2C4C] text-white text-[11px] font-bold cursor-pointer">I&#39;m Outside</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Receipt -->
+      <section class="bg-white border-2 border-[#0F2C4C] p-3.5 flex flex-col gap-2">
+        <button id="receipt-toggle" type="button" class="flex items-center justify-between font-shack-mono text-xs font-bold text-[#0F2C4C] cursor-pointer">
+          <span>Receipt Summary • $65.88</span>
+          <span class="material-symbols-outlined text-[18px]">expand_more</span>
+        </button>
+        <div id="receipt-body" class="hidden border-t border-[#0F2C4C]/30 pt-2 text-xs text-[#334E68] font-shack-mono flex flex-col gap-1">
+          <div class="flex justify-between"><span>1× Pan-Roasted Trout + Oysters</span><span class="tabular-nums">$43.00</span></div>
+          <div class="flex justify-between"><span>1× Wood-Fired Flatbread</span><span class="tabular-nums">$18.00</span></div>
+          <div class="flex justify-between"><span>Taxes &amp; Charges</span><span class="tabular-nums">$4.88</span></div>
+        </div>
+      </section>
+
+      <a href="#" class="text-center font-shack-mono text-xs font-bold text-[#B91C1C] underline">Need Help with Order?</a>
+    </main>
+  </div>
+  <script>
+    (function () {
+      document.getElementById('receipt-toggle').addEventListener('click', () => document.getElementById('receipt-body').classList.toggle('hidden'));
+      document.getElementById('curbside-btn').addEventListener('click', function () { this.textContent = 'Host Notified!'; });
+    })();
+  </script>
+
+
+</body></html>

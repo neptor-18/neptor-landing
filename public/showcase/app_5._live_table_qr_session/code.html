@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Live Table #14 Session</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-botanical-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-botanical-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-[#FAF9F5] text-[#113827] font-botanical-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#FAF9F5] flex flex-col pb-28 border-x border-[#C5A059]/30" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Status Banner -->
+    <header class="bg-[#113827] text-[#FAF9F5] border-b border-[#C5A059] px-4 py-3.5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Back" class="w-8 h-8 rounded-full border border-[#C5A059]/60 flex items-center justify-center text-white cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          </button>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-[#D9F99D] font-bold">Seated at Table #14 • Session Active</span>
+            <h1 class="font-botanical-serif text-xl font-bold text-white leading-tight">The Copper Ladle</h1>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-[#0B261A] border border-[#C5A059] text-[10px] font-semibold text-[#D9F99D]">Garden Patio</span>
+      </div>
+
+      <!-- Shared QR Guest Avatars -->
+      <div class="flex items-center justify-between bg-[#0B261A] rounded-xl px-3 py-2 border border-[#C5A059]/40">
+        <div class="flex items-center gap-2">
+          <div class="flex gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-[#D9F99D] text-[#113827] border border-[#113827] text-[10px] font-bold flex items-center justify-center">MR</span>
+            <span class="w-7 h-7 rounded-full bg-[#FAF9F5] text-[#113827] border border-[#113827] text-[10px] font-bold flex items-center justify-center">LK</span>
+            <span class="w-7 h-7 rounded-full bg-[#FAF3E0] text-[#113827] border border-[#113827] text-[10px] font-bold flex items-center justify-center">PS</span>
+          </div>
+          <span class="text-[11px] text-[#D4E2DA]">Maya, Liam &amp; Priya joined</span>
+        </div>
+        <button type="button" class="text-[11px] font-semibold text-[#D9F99D] underline cursor-pointer">+ Invite</button>
+      </div>
+    </header>
+
+    <main class="px-4 py-4 flex flex-col gap-5">
+      <!-- Quick Service Action Bar -->
+      <section class="flex flex-col gap-2">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-msg="Server notified — heading to Table #14." class="srv-btn bg-white border border-[#C5A059] rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 text-[#113827] cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-[#755719]">room_service</span>
+            <span class="text-[11px] font-semibold text-center leading-tight">Call Server</span>
+          </button>
+          <button type="button" data-msg="Fresh water &amp; cutlery requested." class="srv-btn bg-white border border-[#C5A059] rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 text-[#113827] cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-[#755719]">water_drop</span>
+            <span class="text-[11px] font-semibold text-center leading-tight">Water / Cutlery</span>
+          </button>
+          <button type="button" data-msg="Table bill prepared for review." class="srv-btn bg-white border border-[#C5A059] rounded-xl py-3 px-2 flex flex-col items-center gap-1.5 text-[#113827] cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-[#755719]">receipt_long</span>
+            <span class="text-[11px] font-semibold text-center leading-tight">Ask for Bill</span>
+          </button>
+        </div>
+        <p id="srv-toast" class="hidden text-[11px] font-semibold text-[#365314] bg-[#EEF5EE] border border-[#C5A059]/50 rounded-lg px-3 py-1.5 text-center"></p>
+      </section>
+
+      <!-- Live Kitchen Round Tracker -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-botanical-serif text-xl font-bold text-[#113827]">Live Kitchen Rounds</h2>
+
+        <!-- Round 2: Preparing -->
+        <div class="bg-white rounded-2xl border border-[#C5A059] p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-[#C5A059]/30 pb-2">
+            <span class="text-xs font-bold text-[#113827]">Round 2 • Mains</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#113827] text-[#D9F99D] text-[10px] font-bold tabular-nums">Preparing • 6 mins</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <p class="font-semibold text-[#113827]">1× Braised Short Rib</p>
+              <span class="text-[10px] text-[#5A6D63]">Ordered by Maya R.</span>
+            </div>
+            <span class="font-semibold tabular-nums">$34.00</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <p class="font-semibold text-[#113827]">1× Pan-Roasted Trout</p>
+              <span class="text-[10px] text-[#5A6D63]">Ordered by Liam K.</span>
+            </div>
+            <span class="font-semibold tabular-nums">$29.00</span>
+          </div>
+        </div>
+
+        <!-- Round 1: Served -->
+        <div class="bg-[#EEF5EE]/70 rounded-2xl border border-[#C5A059]/60 p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-[#C5A059]/30 pb-2">
+            <span class="text-xs font-bold text-[#113827]">Round 1 • Starters &amp; Elixirs</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#D9F99D] text-[#113827] text-[10px] font-bold">Served</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <p class="font-semibold text-[#113827]">1× Wood-Fired Flatbread</p>
+              <span class="text-[10px] text-[#2D4A3B]">Shared at Table</span>
+            </div>
+            <span class="font-semibold tabular-nums">$18.00</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <p class="font-semibold text-[#113827]">1× Lemon Verbena Spritz</p>
+              <span class="text-[10px] text-[#2D4A3B]">Ordered by Priya S.</span>
+            </div>
+            <span class="font-semibold tabular-nums">$15.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Order More CTA -->
+      <button type="button" class="w-full py-3 rounded-xl border border-[#113827] bg-white text-[#113827] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">add_circle</span>
+        <span>Order More Items</span>
+      </button>
+    </main>
+
+    <!-- Split & Pay Bill Footer Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#C5A059] px-4 py-3 flex items-center justify-between gap-3 z-40">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold uppercase text-[#755719]">Table Total</span>
+          <button id="split-toggle" type="button" class="text-[10px] font-semibold underline text-[#113827] cursor-pointer">Equal Split (3)</button>
+        </div>
+        <p id="split-amount" class="text-base font-bold text-[#113827] tabular-nums">$96.00</p>
+      </div>
+      <button type="button" class="px-5 py-3 rounded-xl bg-[#113827] text-white text-xs font-bold cursor-pointer">Split &amp; Pay Bill</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('srv-toast');
+      document.querySelectorAll('.srv-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toast.textContent = btn.dataset.msg;
+          toast.classList.remove('hidden');
+        });
+      });
+
+      let splitMode = false;
+      document.getElementById('split-toggle').addEventListener('click', function () {
+        splitMode = !splitMode;
+        document.getElementById('split-amount').textContent = splitMode ? '$32.00 / guest' : '$96.00';
+        this.textContent = splitMode ? 'Pay Full Bill' : 'Equal Split (3)';
+      });
+    })();
+  </script>
+
+
+</body></html>

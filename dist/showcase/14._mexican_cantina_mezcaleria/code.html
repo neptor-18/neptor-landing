@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Cantina &amp; Mezcaleria</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-woodblock { font-family: 'Alfa Slab One', serif; }
+    .font-cantina { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .papel-picado {
+      background-image: repeating-linear-gradient(135deg, #1F6E6D 0 12px, #B54B2A 12px 24px, #FAF6EE 24px 36px);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6EE] text-[#2A1D17] font-cantina antialiased pb-24">
+  <div class="h-3 w-full papel-picado"></div>
+
+  <div class="max-w-[1200px] mx-auto px-8 py-8 flex flex-col gap-10">
+    <!-- Live Acoustic Banner + Header -->
+    <div class="bg-[#1F6E6D] text-white px-5 py-2.5 flex items-center justify-between text-xs font-semibold">
+      <span>TONIGHT&#39;S LIVE ACOUSTIC SET: TRIO SOLIS • 8:00 PM PATIO</span>
+      <span>AGAVE BAR OPEN UNTIL MIDNIGHT</span>
+    </div>
+
+    <header class="flex items-center justify-between border-b-2 border-[#B54B2A] pb-5">
+      <h1 class="font-woodblock text-4xl text-[#B54B2A]">THE COPPER LADLE</h1>
+      <span class="px-4 py-1.5 bg-[#B54B2A] text-white text-xs font-bold uppercase tracking-wider">Cantina &amp; Mezcaleria</span>
+    </header>
+
+    <!-- Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span class="text-xs uppercase tracking-widest text-[#1F6E6D] font-bold">Adobe Hearth &amp; Wild Agave</span>
+        <h2 class="font-woodblock text-5xl leading-tight text-[#2A1D17]">
+          Sun-baked plates, smoky mezcal &amp; warm masa.
+        </h2>
+        <p class="text-base text-[#543E32] leading-relaxed">
+          Hand-pressed tortillas, wood-fired flatbreads, and slow-braised short ribs served family-style in our terracotta courtyard.
+        </p>
+      </div>
+      <div class="lg:col-span-6 border-4 border-[#1F6E6D] p-2 bg-white">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQW6iNeoOTtswmwU7L2f99KHF97ob58dGM-hCMSFa6zGLz7IbmwzBMhd2ODt2t0gkXk4GuAnYDnva7Q2pslyicveIna2Z8M4dXjrGk3qBSnPJYplhTOsA0R7YYC_vg42iY6pKBWn6uVYCHwaHMiHd1ATSZDFOZf_Om8c0pebY_7K6A00MHh2IWVybz6mGMUTkraGe6UrJMQLXSJnSIkOv-gSkdJLzdTMHrv679aJiohSR3" alt="Cantina taco spread" class="w-full aspect-[4/3] object-cover">
+      </div>
+    </section>
+
+    <!-- Interactive Plates Builder & Agave Smokiness Scale -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="bg-white border-2 border-[#B54B2A] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-bold text-base text-[#2A1D17]">Wood-Fired Flatbread</h3>
+            <span class="font-bold text-[#B54B2A]">$18</span>
+          </div>
+          <p class="text-xs text-[#543E32] mt-1">Whipped ricotta, roasted carrots, wildflower honey.</p>
+          <p class="text-[11px] font-bold text-[#1F6E6D] mt-2">SMOKINESS: ◆◇◇◇◇</p>
+        </div>
+        <button type="button" data-price="18" class="cantina-add w-full py-2 bg-[#1F6E6D] text-white text-xs font-bold uppercase cursor-pointer">+ Add to Table Tab</button>
+      </article>
+
+      <article class="bg-white border-2 border-[#B54B2A] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-bold text-base text-[#2A1D17]">Braised Short Rib</h3>
+            <span class="font-bold text-[#B54B2A]">$34</span>
+          </div>
+          <p class="text-xs text-[#543E32] mt-1">Pasilla red-wine braise, corn polenta, gremolata.</p>
+          <p class="text-[11px] font-bold text-[#1F6E6D] mt-2">SMOKINESS: ◆◆◆◆◇</p>
+        </div>
+        <button type="button" data-price="34" class="cantina-add w-full py-2 bg-[#1F6E6D] text-white text-xs font-bold uppercase cursor-pointer">+ Add to Table Tab</button>
+      </article>
+
+      <article class="bg-white border-2 border-[#B54B2A] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-bold text-base text-[#2A1D17]">Pan-Roasted Trout</h3>
+            <span class="font-bold text-[#B54B2A]">$29</span>
+          </div>
+          <p class="text-xs text-[#543E32] mt-1">Brown butter capers, blistered green beans.</p>
+          <p class="text-[11px] font-bold text-[#1F6E6D] mt-2">SMOKINESS: ◆◆◇◇◇</p>
+        </div>
+        <button type="button" data-price="29" class="cantina-add w-full py-2 bg-[#1F6E6D] text-white text-xs font-bold uppercase cursor-pointer">+ Add to Table Tab</button>
+      </article>
+
+      <article class="bg-white border-2 border-[#B54B2A] p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-bold text-base text-[#2A1D17]">Cardamom Pear Galette</h3>
+            <span class="font-bold text-[#B54B2A]">$13</span>
+          </div>
+          <p class="text-xs text-[#543E32] mt-1">Spiced orchard pears, cinnamon-vanilla cream.</p>
+          <p class="text-[11px] font-bold text-[#1F6E6D] mt-2">SMOKINESS: ◇◇◇◇◇</p>
+        </div>
+        <button type="button" data-price="13" class="cantina-add w-full py-2 bg-[#1F6E6D] text-white text-xs font-bold uppercase cursor-pointer">+ Add to Table Tab</button>
+      </article>
+    </section>
+  </div>
+
+  <!-- Table-Side Order Tab -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
+    <div class="px-7 py-3 bg-[#B54B2A] text-white border-2 border-[#2A1D17] flex items-center gap-6 text-xs font-bold uppercase">
+      <span>TABLE TAB: <strong id="cantina-count">1</strong> ITEM • <strong id="cantina-total">$18</strong></span>
+      <button type="button" class="px-4 py-1.5 bg-[#FAF6EE] text-[#2A1D17] cursor-pointer">Send to Kitchen</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let count = 1, total = 18;
+      document.querySelectorAll('.cantina-add').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          count += 1; total += Number(btn.dataset.price || 0);
+          document.getElementById('cantina-count').textContent = String(count);
+          document.getElementById('cantina-total').textContent = '$' + total;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

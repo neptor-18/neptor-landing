@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Wabi-Sabi Kaiseki</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-wabi-serif { font-family: 'Noto Serif JP', serif; }
+    .font-wabi-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .vertical-jp { writing-mode: vertical-rl; text-orientation: mixed; }
+  </style>
+</head>
+<body class="bg-[#F4F1EA] text-[#1A1A18] font-wabi-sans antialiased">
+  <div class="min-h-[1024px] max-w-[1140px] mx-auto px-10 py-10 flex flex-col gap-16" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Washi Header with Hanko Stamp -->
+    <header class="flex items-center justify-between border-b border-[#1A1A18]/20 pb-6">
+      <div class="flex items-center gap-4">
+        <span class="w-8 h-8 border-2 border-[#B82E24] text-[#B82E24] font-wabi-serif text-xs font-semibold flex items-center justify-center">銅</span>
+        <span class="font-wabi-serif text-2xl tracking-wide">The Copper Ladle</span>
+      </div>
+      <span class="text-xs tracking-[0.25em] uppercase text-[#46543E] font-medium">Kaiseki &amp; Tea Room • Autumn</span>
+    </header>
+
+    <!-- Extreme Asymmetry Hero + Vertical Accent Label -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-1 hidden lg:flex justify-center pt-2">
+        <span class="vertical-jp font-wabi-serif text-sm tracking-[0.4em] text-[#46543E]">季節の料理・銅の杓子</span>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-6 pt-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#B82E24] font-semibold">Single-Dish Spotlight</span>
+        <h1 class="font-wabi-serif text-5xl leading-[1.15] text-[#1A1A18]">
+          Quiet embers, mountain trout, and first-harvest tea.
+        </h1>
+        <p class="text-sm text-[#4A4A44] leading-relaxed">
+          Each evening unfolds in four unhurried courses, honoring raw washi restraint, clear dashi, and the warmth of our white-oak hearth.
+        </p>
+        <div class="border-t border-[#1A1A18]/20 pt-4 text-xs text-[#46543E]">
+          Provenance: Clearwater River Trout • Organic Einkorn • Kyoto Uji Matcha
+        </div>
+      </div>
+      <div class="lg:col-span-6 lg:mt-12">
+        <div class="border border-[#1A1A18]/25 p-3 bg-[#FAF8F3]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUUoTYpaBNg7fG38LIj47xo1z21tZeWdjTT7XD6igmR7rFR-UqPo0Ua_-DQkOFF89t78Onrg9U98k856HPF4xZWwfJOkX4MAgp-6aYe-7usNTsAy8dA7IQpVYiRvIi3upbpbDKXe4OfPELl1RkNmdJuDgQRR0R-JyVoRPEG324G36x2hLWSxWbK7sCWDdZBnpToJuvmt3Kqo48vgwNQwyHXLV4D3W5XBLUWTzgpbujeW0Pcw" alt="Meditative kaiseki bowl" class="w-full aspect-[4/3] object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Brush-Stroke Divider & 4-Course Kaiseki Progression -->
+    <section class="border-t-2 border-[#1A1A18]/80 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7 flex flex-col divide-y divide-[#1A1A18]/15">
+        <article class="py-5 flex items-baseline justify-between gap-6">
+          <div>
+            <span class="text-xs text-[#46543E] font-medium">I. Sakizuke</span>
+            <h2 class="font-wabi-serif text-xl mt-0.5">Wood-Fired Flatbread</h2>
+            <p class="text-xs text-[#4A4A44] mt-1">Charred einkorn sourdough, whipped ricotta, roasted carrots, wildflower honey.</p>
+          </div>
+          <span class="font-wabi-serif text-lg text-[#1A1A18]">$18</span>
+        </article>
+        <article class="py-5 flex items-baseline justify-between gap-6">
+          <div>
+            <span class="text-xs text-[#46543E] font-medium">II. Yakimono</span>
+            <h2 class="font-wabi-serif text-xl mt-0.5">Pan-Roasted Trout</h2>
+            <p class="text-xs text-[#4A4A44] mt-1">Brown butter capers, blistered green beans, fingerling potatoes.</p>
+          </div>
+          <span class="font-wabi-serif text-lg text-[#1A1A18]">$29</span>
+        </article>
+        <article class="py-5 flex items-baseline justify-between gap-6">
+          <div>
+            <span class="text-xs text-[#46543E] font-medium">III. Shiizakana</span>
+            <h2 class="font-wabi-serif text-xl mt-0.5">Braised Short Rib</h2>
+            <p class="text-xs text-[#4A4A44] mt-1">Eight-hour red wine braise, stone-ground corn polenta, herb gremolata.</p>
+          </div>
+          <span class="font-wabi-serif text-lg text-[#1A1A18]">$34</span>
+        </article>
+        <article class="py-5 flex items-baseline justify-between gap-6">
+          <div>
+            <span class="text-xs text-[#46543E] font-medium">IV. Mizugashi</span>
+            <h2 class="font-wabi-serif text-xl mt-0.5">Cardamom Pear Galette</h2>
+            <p class="text-xs text-[#4A4A44] mt-1">Spiced orchard pears in flaky pastry with vanilla bean cream.</p>
+          </div>
+          <span class="font-wabi-serif text-lg text-[#1A1A18]">$13</span>
+        </article>
+      </div>
+
+      <!-- Serene Tatami / Counter Seat Reservation -->
+      <aside class="lg:col-span-5 bg-[#EAE6DC] p-8 flex flex-col justify-between gap-6 border border-[#1A1A18]/15">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs uppercase tracking-[0.2em] text-[#46543E] font-semibold">Evening Seating</span>
+          <h3 class="font-wabi-serif text-2xl">Tatami or Cypress Counter</h3>
+          <p class="text-xs text-[#4A4A44] leading-relaxed">Select your seating style for tonight&#39;s 7:00 PM tea &amp; kaiseki service.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="wabi-seat py-2.5 bg-[#46543E] text-white text-xs font-medium cursor-pointer">Cypress Counter</button>
+          <button type="button" class="wabi-seat py-2.5 bg-[#F4F1EA] border border-[#1A1A18]/30 text-[#1A1A18] text-xs font-medium cursor-pointer">Tatami Room</button>
+        </div>
+        <p id="wabi-status" class="text-xs text-[#46543E] font-medium">Selected: Cypress Counter (2 Guests)</p>
+      </aside>
+    </section>
+  </div>
+  <script>
+    (function () {
+      document.querySelectorAll('.wabi-seat').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.wabi-seat').forEach((b) => {
+            b.classList.remove('bg-[#46543E]', 'text-white');
+            b.classList.add('bg-[#F4F1EA]', 'border', 'border-[#1A1A18]/30', 'text-[#1A1A18]');
+          });
+          btn.classList.add('bg-[#46543E]', 'text-white');
+          btn.classList.remove('bg-[#F4F1EA]', 'border', 'border-[#1A1A18]/30', 'text-[#1A1A18]');
+          document.getElementById('wabi-status').textContent = 'Selected: ' + btn.textContent + ' (2 Guests)';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

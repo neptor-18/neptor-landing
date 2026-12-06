@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Cart &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-disp { font-family: 'Fraunces', serif; }
+    .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] text-[#2B1B17] font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#FAF6F0] flex flex-col pb-24 border-x border-2 border-[#9A3412]/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-[#FFFFFF] border-2 border-b border-[#9A3412] px-4 py-3 flex items-center justify-between">
+      <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      <h1 class="font-disp text-xl font-bold">Checkout</h1>
+      <span class="w-5"></span>
+    </header>
+    <main class="px-4 py-4 flex flex-col gap-3.5">
+      <div class="bg-[#F2E4D8] border-2 border-[#9A3412] rounded-xl p-1 grid grid-cols-2 text-xs font-bold">
+        <span class="py-2 text-center rounded-xl bg-[#1F6E6D] text-[#FFFFFF]">Takeaway • 7:45 PM</span>
+        <span class="py-2 text-center">Delivery</span>
+      </div>
+      <section class="bg-[#FFFFFF] border-2 border-[#9A3412] rounded-xl p-3.5 flex flex-col gap-2.5 text-xs">
+        <div class="flex justify-between font-bold"><span>1× Braised Short Rib</span><span class="tabular-nums">$34.00</span></div>
+        <div class="flex justify-between font-bold"><span>1× Wood-Fired Flatbread</span><span class="tabular-nums">$18.00</span></div>
+      </section>
+      <label class="bg-[#FFFFFF] border-2 border-[#9A3412] rounded-xl p-3 flex items-center justify-between text-xs font-bold">
+        <span>Skip plastic cutlery &amp; napkins</span>
+        <input type="checkbox" checked class="rounded">
+      </label>
+      <section class="bg-[#FFFFFF] border-2 border-[#9A3412] rounded-xl p-3.5 flex flex-col gap-1.5 text-xs">
+        <div class="flex justify-between text-[#4A322C]"><span>Item Total</span><span class="tabular-nums">$52.00</span></div>
+        <div class="flex justify-between text-[#4A322C]"><span>Taxes &amp; Charges</span><span class="tabular-nums">$4.16</span></div>
+        <div class="flex justify-between font-bold text-sm pt-2 border-t border-[#9A3412]/40"><span>Grand Total</span><span class="tabular-nums">$56.16</span></div>
+      </section>
+    </main>
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-[#FFFFFF] border-t border-2 border-[#9A3412] px-4 py-3 z-40">
+      <button type="button" class="w-full py-3 rounded-xl bg-[#1F6E6D] text-[#FFFFFF] text-xs font-bold uppercase tabular-nums">Place Order • $56.16</button>
+    </div>
+  </div>
+</body></html>

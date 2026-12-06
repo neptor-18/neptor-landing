@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Dish Customization Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-botanical-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-botanical-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#113827] text-[#113827] font-botanical-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#0D2B1E] flex flex-col justify-end pt-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Bottom Sheet Container -->
+    <div class="bg-[#FAF9F5] rounded-t-3xl border-t border-[#C5A059] overflow-hidden flex flex-col pb-24">
+      <!-- Hero Image + Badges + Close -->
+      <div class="relative h-52 w-full">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Braised Short Rib" class="w-full h-full object-cover">
+        <button type="button" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF9F5] border border-[#C5A059] flex items-center justify-center text-[#113827] cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+        <div class="absolute bottom-3 left-4 flex gap-1.5">
+          <span class="px-2.5 py-1 rounded-full bg-[#113827] text-[#D9F99D] text-[10px] font-semibold tabular-nums">680 kcal</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#FAF9F5] border border-[#C5A059] text-[#113827] text-[10px] font-semibold">Gluten-Free</span>
+        </div>
+      </div>
+
+      <main class="px-4 py-4 flex flex-col gap-5">
+        <!-- Title & Description -->
+        <section class="border-b border-[#C5A059]/40 pb-3">
+          <div class="flex items-start justify-between gap-2">
+            <h1 class="font-botanical-serif text-2xl font-bold text-[#113827]">Braised Short Rib</h1>
+            <span class="text-base font-bold text-[#113827] tabular-nums">$34.00</span>
+          </div>
+          <p class="text-xs text-[#2D4A3B] mt-1 leading-relaxed">Eight-hour red wine braise over stone-ground heirloom polenta with fresh garden gremolata.</p>
+        </section>
+
+        <!-- Required Selection Radio Group -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Portion Size</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#113827] text-[#D9F99D]">Required</span>
+          </div>
+          <label class="flex items-center justify-between bg-white border border-[#C5A059] rounded-xl px-3.5 py-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="portion" value="34" checked class="portion-radio text-[#113827] focus:ring-[#113827]">
+              <span class="text-xs font-semibold text-[#113827]">Regular Plate (Single)</span>
+            </div>
+            <span class="text-xs font-semibold text-[#2D4A3B] tabular-nums">$34.00</span>
+          </label>
+          <label class="flex items-center justify-between bg-white border border-[#C5A059] rounded-xl px-3.5 py-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="portion" value="54" class="portion-radio text-[#113827] focus:ring-[#113827]">
+              <span class="text-xs font-semibold text-[#113827]">Large Conservatory Sharing</span>
+            </div>
+            <span class="text-xs font-semibold text-[#2D4A3B] tabular-nums">+$20.00</span>
+          </label>
+        </section>
+
+        <!-- Optional Add-Ons Checkboxes -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Garden Add-Ons</h2>
+            <span class="text-[10px] font-semibold text-[#755719] uppercase">Optional</span>
+          </div>
+          <label class="flex items-center justify-between bg-white border border-[#C5A059]/60 rounded-xl px-3.5 py-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" value="6" class="addon-check rounded text-[#113827] focus:ring-[#113827]">
+              <span class="text-xs font-medium text-[#113827]">Truffle Polenta Upgrade</span>
+            </div>
+            <span class="text-xs font-semibold text-[#755719] tabular-nums">+$6.00</span>
+          </label>
+          <label class="flex items-center justify-between bg-white border border-[#C5A059]/60 rounded-xl px-3.5 py-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" value="2.5" class="addon-check rounded text-[#113827] focus:ring-[#113827]">
+              <span class="text-xs font-medium text-[#113827]">Extra Garden Gremolata</span>
+            </div>
+            <span class="text-xs font-semibold text-[#755719] tabular-nums">+$2.50</span>
+          </label>
+          <label class="flex items-center justify-between bg-white border border-[#C5A059]/60 rounded-xl px-3.5 py-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" value="7" class="addon-check rounded text-[#113827] focus:ring-[#113827]">
+              <span class="text-xs font-medium text-[#113827]">Charred Heirloom Carrots</span>
+            </div>
+            <span class="text-xs font-semibold text-[#755719] tabular-nums">+$7.00</span>
+          </label>
+        </section>
+
+        <!-- Spice & Kitchen Note -->
+        <section class="flex flex-col gap-2.5">
+          <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Spice &amp; Preference</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="spice-btn py-2 rounded-xl border border-[#C5A059] bg-white text-xs font-semibold text-[#113827] cursor-pointer">Mild</button>
+            <button type="button" class="spice-btn py-2 rounded-xl bg-[#113827] text-xs font-semibold text-white cursor-pointer">Medium</button>
+            <button type="button" class="spice-btn py-2 rounded-xl border border-[#C5A059] bg-white text-xs font-semibold text-[#113827] cursor-pointer">Fiery</button>
+          </div>
+          <button id="toggle-note" type="button" class="flex items-center justify-between text-xs font-semibold text-[#755719] py-1 cursor-pointer">
+            <span>Add Kitchen Note / Allergy Instruction</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+          <textarea id="kitchen-note" rows="2" placeholder="e.g. No garlic, sauce on the side..." class="hidden w-full rounded-xl border border-[#C5A059] bg-white text-xs text-[#113827] p-2.5 focus:ring-[#113827]"></textarea>
+        </section>
+
+        <!-- Pairs Well With Carousel -->
+        <section class="flex flex-col gap-2">
+          <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Pairs Well With</h2>
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            <div class="shrink-0 w-44 bg-white rounded-xl border border-[#C5A059] p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#113827] truncate">Lemon Verbena Spritz</p>
+                <span class="text-[11px] text-[#2D4A3B] tabular-nums">$15.00</span>
+              </div>
+              <button type="button" class="pair-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#EEF5EE] text-[#113827] text-[11px] font-bold cursor-pointer">+ Add</button>
+            </div>
+            <div class="shrink-0 w-44 bg-white rounded-xl border border-[#C5A059] p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-[#113827] truncate">Smoked Rosemary Tonic</p>
+                <span class="text-[11px] text-[#2D4A3B] tabular-nums">$9.00</span>
+              </div>
+              <button type="button" class="pair-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#EEF5EE] text-[#113827] text-[11px] font-bold cursor-pointer">+ Add</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#C5A059] px-4 py-3 flex items-center gap-3 z-40">
+      <div class="flex items-center gap-3 border border-[#C5A059] rounded-xl px-3 py-2 bg-[#FAF9F5]">
+        <button id="qty-dec" type="button" class="text-sm font-bold text-[#113827] cursor-pointer">−</button>
+        <span id="qty-num" class="text-sm font-bold text-[#113827] tabular-nums">1</span>
+        <button id="qty-inc" type="button" class="text-sm font-bold text-[#113827] cursor-pointer">+</button>
+      </div>
+      <button id="add-order-btn" type="button" class="flex-1 py-3 rounded-xl bg-[#113827] text-white text-xs font-bold tabular-nums cursor-pointer">
+        Add to Order • $34.00
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let qty = 1;
+      function recalc() {
+        const base = parseFloat(document.querySelector('.portion-radio:checked').value);
+        let addons = 0;
+        document.querySelectorAll('.addon-check:checked').forEach((c) => { addons += parseFloat(c.value); });
+        const total = (base + addons) * qty;
+        document.getElementById('add-order-btn').textContent = 'Add to Order • $' + total.toFixed(2);
+      }
+      document.querySelectorAll('.portion-radio, .addon-check').forEach((el) => el.addEventListener('change', recalc));
+      document.getElementById('qty-inc').addEventListener('click', () => { qty++; document.getElementById('qty-num').textContent = String(qty); recalc(); });
+      document.getElementById('qty-dec').addEventListener('click', () => { if (qty > 1) { qty--; document.getElementById('qty-num').textContent = String(qty); recalc(); } });
+
+      document.querySelectorAll('.spice-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.spice-btn').forEach((x) => {
+            x.classList.remove('bg-[#113827]', 'text-white');
+            x.classList.add('bg-white', 'text-[#113827]', 'border', 'border-[#C5A059]');
+          });
+          b.classList.add('bg-[#113827]', 'text-white');
+          b.classList.remove('bg-white', 'text-[#113827]', 'border', 'border-[#C5A059]');
+        });
+      });
+
+      document.getElementById('toggle-note').addEventListener('click', () => {
+        document.getElementById('kitchen-note').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.pair-btn').forEach((b) => {
+        b.addEventListener('click', () => { b.textContent = 'Added'; b.classList.add('bg-[#113827]', 'text-white'); });
+      });
+    })();
+  </script>
+
+
+</body></html>

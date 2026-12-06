@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Seafood Shack Table Reservation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-shack-slab { font-family: 'Arvo', serif; }
+    .font-shack-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-shack-mono { font-family: 'JetBrains Mono', monospace; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-[#0F2C4C] font-shack-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#F9FAFB] flex flex-col pb-24 border-x-2 border-[#0F2C4C]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white border-b-2 border-[#0F2C4C] px-4 py-3 flex items-center justify-between">
+      <button type="button" aria-label="Back" class="w-9 h-9 border-2 border-[#0F2C4C] bg-[#EDE5D5] flex items-center justify-center text-[#0F2C4C] cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <h1 class="font-shack-slab text-xl text-[#0F2C4C]">Reserve a Table</h1>
+        <span class="font-shack-mono text-[10px] font-bold text-[#B91C1C]">The Copper Ladle • Pier 12</span>
+      </div>
+      <div class="w-9"></div>
+    </header>
+
+    <main class="px-4 py-4 flex flex-col gap-5">
+      <!-- Guest Count -->
+      <section class="flex flex-col gap-2">
+        <h2 class="font-shack-slab text-base text-[#0F2C4C]">Party Size</h2>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 font-shack-mono">
+          <button type="button" class="guest-pill shrink-0 w-10 h-10 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">1</button>
+          <button type="button" class="guest-pill shrink-0 w-10 h-10 border-2 border-[#0F2C4C] bg-[#0F2C4C] text-white text-xs font-bold tabular-nums cursor-pointer">2</button>
+          <button type="button" class="guest-pill shrink-0 w-10 h-10 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">4</button>
+          <button type="button" class="guest-pill shrink-0 w-10 h-10 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">6</button>
+          <button type="button" class="guest-pill shrink-0 px-3 h-10 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">10+</button>
+        </div>
+      </section>
+
+      <!-- Date Scroller -->
+      <section class="flex flex-col gap-2">
+        <h2 class="font-shack-slab text-base text-[#0F2C4C]">Select Date</h2>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 font-shack-mono">
+          <button type="button" class="date-pill shrink-0 px-3 py-2 bg-[#0F2C4C] text-white text-xs font-bold cursor-pointer">Today, Dec 5</button>
+          <button type="button" class="date-pill shrink-0 px-3 py-2 border-2 border-[#0F2C4C] bg-white text-xs font-bold cursor-pointer">Tomorrow</button>
+          <button type="button" class="date-pill shrink-0 px-3 py-2 border-2 border-[#0F2C4C] bg-white text-xs font-bold cursor-pointer">Sun, Dec 7</button>
+        </div>
+      </section>
+
+      <!-- Time Slot Grid -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-shack-slab text-base text-[#0F2C4C]">Time Slots</h2>
+        <div>
+          <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">Lunch</span>
+          <div class="grid grid-cols-3 gap-2 mt-1.5 font-shack-mono">
+            <button type="button" class="slot-btn py-2 px-2 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">12:00 PM</button>
+            <button type="button" class="slot-btn py-2 px-2 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">
+              <span>1:30 PM</span>
+              <span class="block text-[9px] text-[#B91C1C]">20% Off Early</span>
+            </button>
+            <button type="button" disabled class="py-2 px-2 bg-[#EDE5D5] border border-[#0F2C4C]/40 text-[#0F2C4C] text-xs font-bold cursor-not-allowed">2:30 PM Full</button>
+          </div>
+        </div>
+        <div>
+          <span class="font-shack-mono text-[10px] font-bold uppercase text-[#B91C1C]">Dinner</span>
+          <div class="grid grid-cols-3 gap-2 mt-1.5 font-shack-mono">
+            <button type="button" class="slot-btn py-2 px-2 border-2 border-[#0F2C4C] bg-white text-xs font-bold tabular-nums cursor-pointer">
+              <span>5:30 PM</span>
+              <span class="block text-[9px] text-[#B91C1C]">20% Off Early</span>
+            </button>
+            <button type="button" class="slot-btn py-2 px-2 border-2 border-[#0F2C4C] bg-[#0F2C4C] text-white text-xs font-bold tabular-nums cursor-pointer">7:30 PM</button>
+            <button type="button" disabled class="py-2 px-2 bg-[#EDE5D5] border border-[#0F2C4C]/40 text-[#0F2C4C] text-xs font-bold cursor-not-allowed">8:00 PM Full</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seating Zone Cards -->
+      <section class="flex flex-col gap-2">
+        <h2 class="font-shack-slab text-base text-[#0F2C4C]">Seating Zone</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" class="zone-card text-left p-3 bg-[#0F2C4C] text-white border-2 border-[#0F2C4C] cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-[#EDE5D5]">deck</span>
+            <p class="text-xs font-bold mt-1">Outdoor Pier Deck</p>
+            <span class="text-[10px] text-[#EDE5D5]">Harbor breeze</span>
+          </button>
+          <button type="button" class="zone-card text-left p-3 bg-white text-[#0F2C4C] border-2 border-[#0F2C4C] cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-[#B91C1C]">table_restaurant</span>
+            <p class="text-xs font-bold mt-1">Indoor Main Hall</p>
+            <span class="text-[10px] text-[#334E68]">Classic shack booths</span>
+          </button>
+          <button type="button" class="zone-card text-left p-3 bg-white text-[#0F2C4C] border-2 border-[#0F2C4C] cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-[#B91C1C]">set_meal</span>
+            <p class="text-xs font-bold mt-1">Oyster Raw Bar</p>
+            <span class="text-[10px] text-[#334E68]">Shucking counter</span>
+          </button>
+          <button type="button" class="zone-card text-left p-3 bg-white text-[#0F2C4C] border-2 border-[#0F2C4C] cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-[#B91C1C]">chair</span>
+            <p class="text-xs font-bold mt-1">Private Captain&#39;s Booth</p>
+            <span class="text-[10px] text-[#334E68]">Group boil table</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Special Occasion & Pre-Order -->
+      <section class="bg-white border-2 border-[#0F2C4C] p-3.5 flex flex-col gap-3">
+        <div class="flex flex-col gap-2">
+          <span class="font-shack-mono text-xs font-bold text-[#0F2C4C]">Special Occasion</span>
+          <div class="flex gap-2 flex-wrap font-shack-mono">
+            <button type="button" class="px-3 py-1 bg-[#EDE5D5] border border-[#0F2C4C] text-[11px] font-bold text-[#0F2C4C] cursor-pointer">Birthday</button>
+            <button type="button" class="px-3 py-1 bg-white border border-[#0F2C4C] text-[11px] font-bold text-[#0F2C4C] cursor-pointer">Anniversary</button>
+            <button type="button" class="px-3 py-1 bg-white border border-[#0F2C4C] text-[11px] font-bold text-[#0F2C4C] cursor-pointer">Business Meal</button>
+          </div>
+        </div>
+        <label class="flex items-center justify-between border-t border-[#0F2C4C]/30 pt-3 cursor-pointer">
+          <div>
+            <p class="text-xs font-bold text-[#0F2C4C]">Pre-Order Food for Arrival</p>
+            <span class="text-[10px] text-[#334E68]">Oysters on ice ready when you sit</span>
+          </div>
+          <input type="checkbox" class="text-[#0F2C4C] focus:ring-[#0F2C4C]">
+        </label>
+      </section>
+    </main>
+
+    <!-- Sticky Confirm -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t-2 border-[#0F2C4C] px-4 py-3 z-40">
+      <button id="confirm-res-btn" type="button" class="w-full py-3 bg-[#B91C1C] text-white font-shack-mono text-xs font-bold uppercase cursor-pointer">
+        Confirm Table Reservation
+      </button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.getElementById('confirm-res-btn').addEventListener('click', function () {
+        this.textContent = 'Confirmed • Dec 5 at 7:30 PM';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Home &amp; Mode Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-botanical-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-botanical-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#FAF9F5] text-[#113827] font-botanical-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#FAF9F5] flex flex-col pb-24 border-x border-[#C5A059]/30" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#FAF9F5]/95 border-b border-[#C5A059] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex flex-col min-w-0">
+        <span class="font-botanical-serif text-xl font-bold leading-none text-[#113827]">The Copper Ladle</span>
+        <button id="branch-btn" type="button" class="mt-1 flex items-center gap-1 text-[11px] text-[#2D4A3B] font-medium truncate cursor-pointer">
+          <span class="material-symbols-outlined text-[14px] text-[#755719]">location_on</span>
+          <span id="branch-label" class="truncate">Downtown Flagship • Open till 11 PM</span>
+          <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        </button>
+      </div>
+      <button type="button" aria-label="Notifications" class="relative w-9 h-9 rounded-full border border-[#C5A059] bg-white flex items-center justify-center text-[#113827] shrink-0 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">notifications</span>
+        <span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-[#B91C1C]"></span>
+      </button>
+    </header>
+
+    <main class="px-4 py-4 flex flex-col gap-5">
+      <!-- Hero Welcome Banner -->
+      <section class="bg-[#113827] text-[#FAF9F5] rounded-2xl border border-[#C5A059] overflow-hidden">
+        <div class="relative h-44 w-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA97serlL7S7RIeMmqRKN7dEGQcvxN0k0rQrrA13t0cmSX-dAAbZa_DZx-3ujpEFKDLfoZsTNX6yIuycFh_h8oWkjimoxlG50_ya-yvvQDI6SLMsChHAYd-agULA_xukbiGWOGP-imrosiF59EbkpGPEW52rdkVnBjBzx2y9-0xJMWXa4kRw28vCNgn27CIju4WLO1Ve-paC7ealImnerrCbI-9BEqtz1xwLP0UfLkL6xB_5myR4SlL" alt="The Copper Ladle signature glasshouse table" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#113827] via-[#113827]/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D9F99D] text-[#113827] text-[10px] font-bold uppercase tracking-wider">Glasshouse #2 • Live</span>
+              <h1 class="font-botanical-serif text-2xl text-white leading-tight mt-1">Seasonal Harvest, Plated Fresh</h1>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Way Segmented Mode Toggle -->
+        <div class="p-3 bg-[#113827]">
+          <div role="tablist" aria-label="Service Mode" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0B261A] border border-[#C5A059]/40">
+            <button type="button" data-mode="dinein" class="mode-tab py-2 rounded-lg text-xs font-semibold bg-[#D9F99D] text-[#113827] cursor-pointer">Dine-In</button>
+            <button type="button" data-mode="takeaway" class="mode-tab py-2 rounded-lg text-xs font-semibold text-[#FAF9F5] cursor-pointer">Takeaway</button>
+            <button type="button" data-mode="delivery" class="mode-tab py-2 rounded-lg text-xs font-semibold text-[#FAF9F5] cursor-pointer">Delivery</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contextual Action Card -->
+      <section id="mode-card" class="bg-white rounded-2xl border border-[#C5A059] p-4 flex flex-col gap-3">
+        <!-- Dine-In View -->
+        <div id="panel-dinein" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#755719]">At the Conservatory</span>
+              <h2 class="font-botanical-serif text-xl font-semibold text-[#113827]">Seated or Arriving Soon?</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#113827]">qr_code_scanner</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="py-2.5 px-3 rounded-xl bg-[#113827] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+              <span>Scan Table QR</span>
+            </button>
+            <button type="button" class="py-2.5 px-3 rounded-xl border border-[#C5A059] bg-[#FAF9F5] text-[#113827] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+              <span>Book a Table</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#2D4A3B] bg-[#EEF5EE] px-3 py-2 rounded-lg">
+            <span>Tonight • 7:30 PM • 2 Guests (Garden Patio)</span>
+            <span class="font-semibold text-[#113827] underline">Edit</span>
+          </div>
+        </div>
+
+        <!-- Takeaway View -->
+        <div id="panel-takeaway" class="hidden flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#755719]">Express Pickup</span>
+              <h2 class="font-botanical-serif text-xl font-semibold text-[#113827]">Ready in 15–20 mins</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#113827]">shopping_bag</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="pickup-opt py-2.5 px-3 rounded-xl bg-[#113827] text-white text-xs font-semibold cursor-pointer">Counter Pickup</button>
+            <button type="button" class="pickup-opt py-2.5 px-3 rounded-xl border border-[#C5A059] text-[#113827] text-xs font-semibold cursor-pointer">Curbside Hand-off</button>
+          </div>
+        </div>
+
+        <!-- Delivery View -->
+        <div id="panel-delivery" class="hidden flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#755719]">Direct Courier</span>
+              <h2 class="font-botanical-serif text-xl font-semibold text-[#113827]">25–35 mins to Door</h2>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-[#113827]">two_wheeler</span>
+          </div>
+          <div class="flex items-center justify-between text-xs bg-[#EEF5EE] px-3 py-2.5 rounded-xl border border-[#C5A059]/40">
+            <span class="font-medium text-[#113827]">418 Conservatory Ln, Apt 4B</span>
+            <button type="button" class="font-semibold text-[#755719] underline cursor-pointer">Change</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Quick-Filter Pills -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Explore by Mood</h2>
+          <span class="text-xs font-semibold text-[#755719]">View Menu</span>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full bg-[#113827] text-white text-xs font-semibold cursor-pointer">Chef&#39;s Specials</button>
+          <button type="button" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#C5A059] text-[#113827] text-xs font-medium cursor-pointer">Bestsellers</button>
+          <button type="button" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#C5A059] text-[#113827] text-xs font-medium cursor-pointer">Vegan</button>
+          <button type="button" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#C5A059] text-[#113827] text-xs font-medium cursor-pointer">Spicy</button>
+          <button type="button" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#C5A059] text-[#113827] text-xs font-medium cursor-pointer">Combos</button>
+        </div>
+      </section>
+
+      <!-- Featured Signature Preview -->
+      <section class="flex flex-col gap-2">
+        <h2 class="font-botanical-serif text-lg font-semibold text-[#113827]">Harvested This Morning</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <article class="bg-white rounded-xl border border-[#C5A059] overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5P1YIO0tfPZWsWxJjZU8eR1PNA6WkwJQu9Ve-ycvBN9exl5dODyiYoLZRRefH9BMRxsLsnSRQLovWo1U_pUpRgl_M1uxGQY0kGRzFGO6IgkTutETiMjxjvkcjuQisfo8PYMu_PHvXr1stDHFWvm6jHU4Kd6jFR1IdWFFxYyRFJpqu6ty1LZ1qh3wCjNjaVJa_dsHGmnyCHf72tnG5dOjgyXWMJmiWacPnJEw14DWU3FhpMi_eeNI" alt="Wood-Fired Flatbread" class="w-full h-24 object-cover">
+            <div class="p-2.5 flex flex-col gap-1">
+              <h3 class="font-botanical-serif text-base font-semibold leading-tight">Wood-Fired Flatbread</h3>
+              <div class="flex items-center justify-between text-xs mt-1">
+                <span class="font-semibold tabular-nums">$18.00</span>
+                <span class="text-[11px] font-semibold text-[#365314]">+ Add</span>
+              </div>
+            </div>
+          </article>
+          <article class="bg-white rounded-xl border border-[#C5A059] overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Braised Short Rib" class="w-full h-24 object-cover">
+            <div class="p-2.5 flex flex-col gap-1">
+              <h3 class="font-botanical-serif text-base font-semibold leading-tight">Braised Short Rib</h3>
+              <div class="flex items-center justify-between text-xs mt-1">
+                <span class="font-semibold tabular-nums">$34.00</span>
+                <span class="text-[11px] font-semibold text-[#365314]">+ Add</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Reorder Your Last Meal Card -->
+      <section class="bg-[#EEF5EE] rounded-2xl border border-[#C5A059] p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1NdP8VtHFQJcyyX1iYphrEQIAr-DVD83Hiig8oD1VwSFxYARxOaKUUo25OwfXr8grzciEWkyQzkLTNOWD7XyY9Q84g-A2acakSvK9jY8C8PWKxD8Gkj_LxoB7wE1w1nMjTTp9GUoXK8VUSaU3htQilGlSTFH1nfeyzPmRkXrwN15_Zam21KXmWsbq_CncdPskuEjl3thzQiKVs5lBFaxzFhrKLu3DRJrsbiVJv2JzK6VMW_o" alt="Last meal" class="w-12 h-12 rounded-xl object-cover border border-[#C5A059] shrink-0">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#755719]">Reorder Your Last Meal</span>
+            <p class="text-xs font-semibold text-[#113827] truncate">Short Rib, Flatbread &amp; Galette</p>
+            <span class="text-[11px] text-[#2D4A3B] tabular-nums">Nov 28 • $65.00</span>
+          </div>
+        </div>
+        <button id="reorder-btn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#113827] text-white text-xs font-semibold cursor-pointer">Reorder</button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-[#C5A059] px-4 py-2 grid grid-cols-4 gap-1 z-40">
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#113827]">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="text-[10px] font-bold">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#2D4A3B]">
+        <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+        <span class="text-[10px] font-medium">Menu</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#2D4A3B]">
+        <span class="material-symbols-outlined text-[20px]">event_seat</span>
+        <span class="text-[10px] font-medium">Reserve</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-[#2D4A3B]">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span class="text-[10px] font-medium">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.mode-tab');
+      const panels = {
+        dinein: document.getElementById('panel-dinein'),
+        takeaway: document.getElementById('panel-takeaway'),
+        delivery: document.getElementById('panel-delivery')
+      };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('bg-[#D9F99D]', 'text-[#113827]');
+            t.classList.add('text-[#FAF9F5]');
+          });
+          tab.classList.add('bg-[#D9F99D]', 'text-[#113827]');
+          tab.classList.remove('text-[#FAF9F5]');
+          Object.values(panels).forEach((p) => p.classList.add('hidden'));
+          panels[tab.dataset.mode].classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach((p) => {
+            p.classList.remove('bg-[#113827]', 'text-white');
+            p.classList.add('bg-white', 'border', 'border-[#C5A059]', 'text-[#113827]');
+          });
+          pill.classList.add('bg-[#113827]', 'text-white');
+          pill.classList.remove('bg-white', 'border', 'border-[#C5A059]', 'text-[#113827]');
+        });
+      });
+
+      const branches = ['Downtown Flagship • Open till 11 PM', 'Botanical Annex • Open till 10 PM'];
+      let idx = 0;
+      document.getElementById('branch-btn').addEventListener('click', () => {
+        idx = (idx + 1) % branches.length;
+        document.getElementById('branch-label').textContent = branches[idx];
+      });
+
+      document.getElementById('reorder-btn').addEventListener('click', function () {
+        this.textContent = 'Added!';
+      });
+    })();
+  </script>
+
+
+</body></html>

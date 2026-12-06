@@ -7,7 +7,7 @@ import ThemeToggle from '../../components/ui/ThemeToggle';
 import { useThemeMode } from '../../stores/themeStore';
 import { useProjectStore } from '../../stores/projectStore';
 
-const CHIPS = ['Restaurant site', 'Portfolio', 'Clinic', 'Landing page', 'Store', 'Blog'];
+const CHIPS = ['Fine Dining', 'Café & Bakery', 'Cloud Kitchen', 'Table QR Menu', 'Cocktail Bar', 'Seafood Bistro'];
 
 export default function ProjectDashboard({ onOpenProject, onHome }) {
   const { mode, cycleMode } = useThemeMode();
@@ -82,13 +82,13 @@ export default function ProjectDashboard({ onOpenProject, onHome }) {
 
       {/* MAIN CONTENT */}
       <main style={{ flex: 1, padding: '32px 40px', maxWidth: 1120, margin: '0 auto', width: '100%' }}>
-        <h1 style={{ fontSize: 28, fontWeight: 800, margin: '0 0 16px' }}>What do you want to build today?</h1>
+        <h1 style={{ fontSize: 28, fontWeight: 800, margin: '0 0 16px' }}>What restaurant are we launching today?</h1>
 
         <form onSubmit={handleCreate} style={{ display: 'flex', gap: 10, background: 'var(--bg-panel)', border: '2px solid var(--border-strong)', borderRadius: 12, padding: 8, boxShadow: 'var(--shadow-offset)', marginBottom: 14 }}>
           <input
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Describe your business or website..."
+            placeholder="Describe your restaurant, café, or cloud kitchen..."
             style={{ flex: 1, border: 0, outline: 'none', background: 'transparent', color: 'var(--text)', fontSize: 15, padding: '6px 10px' }}
           />
           <button type="submit" className="neptor-btn-primary" style={{ padding: '10px 18px', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
@@ -100,7 +100,7 @@ export default function ProjectDashboard({ onOpenProject, onHome }) {
           {CHIPS.map((c) => (
             <button
               key={c}
-              onClick={() => setPrompt(`Create a ${c.toLowerCase()} for an Indian business`)}
+              onClick={() => setPrompt(`Create a ${c.toLowerCase()} restaurant website with digital menu & Table QR`)}
               style={{ padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--bg-elevated)', color: 'var(--text)', fontSize: 12, cursor: 'pointer' }}
             >
               {c}

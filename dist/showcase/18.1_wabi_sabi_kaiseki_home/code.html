@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Copper Ladle — Home &amp; Mode Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-disp { font-family: 'Noto Serif JP', serif; }
+    .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F4F1EA] text-[#1A1A18] font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-[#F4F1EA] flex flex-col pb-24 border-x border border-[#8C877D]/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-[#FFFFFF] border border-b border-[#8C877D] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex flex-col min-w-0">
+        <span class="font-disp text-xl font-bold leading-none text-[#1A1A18]">The Copper Ladle</span>
+        <span class="mt-1 flex items-center gap-1 text-[11px] text-[#3D3D38] truncate">
+          <span class="material-symbols-outlined text-[14px]">location_on</span>
+          <span class="truncate">Quiet Garden • By Reservation</span>
+        </span>
+      </div>
+      <button type="button" aria-label="Notifications" class="w-9 h-9 rounded-none border border-[#8C877D] bg-[#E8E3D8] flex items-center justify-center text-[#1A1A18] shrink-0">
+        <span class="material-symbols-outlined text-[18px]">notifications</span>
+      </button>
+    </header>
+    <main class="px-4 py-4 flex flex-col gap-4">
+      <section class="bg-[#FFFFFF] rounded-none border border-[#8C877D] overflow-hidden">
+        <div class="relative h-44 w-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUUoTYpaBNg7fG38LIj47xo1z21tZeWdjTT7XD6igmR7rFR-UqPo0Ua_-DQkOFF89t78Onrg9U98k856HPF4xZWwfJOkX4MAgp-6aYe-7usNTsAy8dA7IQpVYiRvIi3upbpbDKXe4OfPELl1RkNmdJuDgQRR0R-JyVoRPEG324G36x2hLWSxWbK7sCWDdZBnpToJuvmt3Kqo48vgwNQwyHXLV4D3W5XBLUWTzgpbujeW0Pcw" alt="The Copper Ladle" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4">
+            <span class="inline-block px-2 py-0.5 bg-[#B82E24] text-[#FFFFFF] text-[10px] font-bold uppercase">Tea-House &amp; Seasonal Kaiseki</span>
+            <h1 class="font-disp text-2xl text-white leading-tight mt-1">Seasonal Craft, Served Your Way</h1>
+          </div>
+        </div>
+        <div class="p-2.5 bg-[#E8E3D8] grid grid-cols-3 gap-1">
+          <button type="button" data-m="dine" class="m-tab py-2 rounded-none text-xs font-bold bg-[#46543E] text-[#FFFFFF] cursor-pointer">Dine-In</button>
+          <button type="button" data-m="take" class="m-tab py-2 rounded-none text-xs font-bold text-[#1A1A18] cursor-pointer">Takeaway</button>
+          <button type="button" data-m="deliv" class="m-tab py-2 rounded-none text-xs font-bold text-[#1A1A18] cursor-pointer">Delivery</button>
+        </div>
+      </section>
+      <section class="bg-[#FFFFFF] rounded-none border border-[#8C877D] p-4 flex flex-col gap-3">
+        <div id="mp-dine" class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-disp text-lg font-bold text-[#1A1A18]">Dine-In Experience</h2>
+            <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="py-2.5 px-2 rounded-none bg-[#46543E] text-[#FFFFFF] text-xs font-bold">Scan Table QR</button>
+            <button type="button" class="py-2.5 px-2 rounded-none border border-[#8C877D] bg-[#E8E3D8] text-[#1A1A18] text-xs font-bold">Book a Table</button>
+          </div>
+        </div>
+        <div id="mp-take" class="hidden flex flex-col gap-2">
+          <h2 class="font-disp text-lg font-bold text-[#1A1A18]">Ready in 15–20 mins</h2>
+          <p class="text-xs text-[#3D3D38]">Curbside or Express Counter Pickup available.</p>
+        </div>
+        <div id="mp-deliv" class="hidden flex flex-col gap-2">
+          <h2 class="font-disp text-lg font-bold text-[#1A1A18]">25–35 mins Delivery</h2>
+          <p class="text-xs text-[#3D3D38]">418 Downtown Ave • Free over $45</p>
+        </div>
+      </section>
+      <section class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <span class="shrink-0 px-3 py-1.5 rounded-none bg-[#46543E] text-[#FFFFFF] text-xs font-bold">Chef&#39;s Specials</span>
+        <span class="shrink-0 px-3 py-1.5 rounded-none bg-[#FFFFFF] border border-[#8C877D] text-xs font-bold">Bestsellers</span>
+        <span class="shrink-0 px-3 py-1.5 rounded-none bg-[#FFFFFF] border border-[#8C877D] text-xs font-bold">Vegan</span>
+        <span class="shrink-0 px-3 py-1.5 rounded-none bg-[#FFFFFF] border border-[#8C877D] text-xs font-bold">Spicy</span>
+      </section>
+      <section class="bg-[#E8E3D8] rounded-none border border-[#8C877D] p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ" alt="Last meal" class="w-12 h-12 rounded-none object-cover shrink-0">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase text-[#3D3D38]">Reorder Last Meal</span>
+            <p class="text-xs font-bold truncate">Short Rib &amp; Flatbread • $52</p>
+          </div>
+        </div>
+        <button type="button" class="shrink-0 px-3 py-2 rounded-none bg-[#46543E] text-[#FFFFFF] text-xs font-bold">Reorder</button>
+      </section>
+    </main>
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-[#FFFFFF] border-t border border-[#8C877D] px-4 py-2 grid grid-cols-4 gap-1 z-40">
+    <a href="#" class="flex flex-col items-center gap-0.5 text-[#1A1A18]">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+      <span class="text-[10px] font-bold">Home</span>
+    </a><a href="#" class="flex flex-col items-center gap-0.5 text-[#3D3D38]">
+      <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+      <span class="text-[10px] font-medium">Menu</span>
+    </a><a href="#" class="flex flex-col items-center gap-0.5 text-[#3D3D38]">
+      <span class="material-symbols-outlined text-[20px]">event_seat</span>
+      <span class="text-[10px] font-medium">Reserve</span>
+    </a><a href="#" class="flex flex-col items-center gap-0.5 text-[#3D3D38]">
+      <span class="material-symbols-outlined text-[20px]">person</span>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </nav>
+  </div>
+  <script>
+    document.querySelectorAll(.m-tab).forEach(b=>b.addEventListener(click,()=>{
+      [dine,take,deliv].forEach(k=>document.getElementById(mp-+k).classList.add(hidden));
+      document.getElementById(mp-+b.dataset.m).classList.remove(hidden);
+    }));
+  </script></body></html>

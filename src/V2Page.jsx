@@ -7,9 +7,9 @@ import './v2.css';
 
 const SUGGESTIONS = [
   'Build a modern café website with WhatsApp ordering',
-  'Create a dental clinic site with appointment booking',
-  'Design a minimalist portfolio for a photographer',
-  'Generate a local bakery storefront with INR pricing'
+  'Create a fine-dining tasting menu site with table booking',
+  'Design a craft bakery & roastery site with daily batch timings',
+  'Generate a cloud kitchen storefront with Table QR & UPI checkout'
 ];
 
 export default function V2Page({ onBack }) {
@@ -51,8 +51,8 @@ export default function V2Page({ onBack }) {
           </div>
 
           <div className="v2-history">
-            <div className="v2-hist-label">Recent Projects</div>
-            {['Chai & Co. Café', 'Dr. Mehta Dental', 'Aarav Studio'].map((item) => (
+            <div className="v2-hist-label">Recent Restaurants</div>
+            {['Chai & Co. Café', 'Bombay Brasserie', 'Kora Woodfire'].map((item) => (
               <button key={item} className="v2-hist-item" onClick={() => handleSend(`Open and update ${item}`)}>
                 <MessageSquare size={14} /> <span>{item}</span>
               </button>
@@ -94,7 +94,7 @@ export default function V2Page({ onBack }) {
                 <img src="/neptor-mark.webp" alt="Neptor" />
               </div>
               <h1>Hi, I'm Neptor.</h1>
-              <p>Describe your business or website idea—I'll build, preview, and sync it with WhatsApp.</p>
+              <p>Describe your restaurant, café, or cloud kitchen—I'll build your menu site, Table QR flow, and sync it with WhatsApp.</p>
             </div>
           ) : (
             <div className="v2-thread">

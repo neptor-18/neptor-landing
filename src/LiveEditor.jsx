@@ -10,7 +10,7 @@ import { useThemeMode } from './stores/themeStore';
 import ThemeToggle from './components/ui/ThemeToggle';
 
 const IDE_THEMES = {
-  'Neptor Studio': { bg: '#FAF3EA', sidebar: '#E76F51', editor: '#FFFFFF', panel: '#FFFFFF', border: '#080808', text: '#080808', muted: '#555555', accent: '#FFFFFF' },
+  'Neptor Studio': { bg: '#FFFDF9', sidebar: '#E76F51', editor: '#FFFFFF', panel: '#FFFFFF', border: '#080808', text: '#080808', muted: '#555555', accent: '#FFFFFF' },
   'Midnight Black': { bg: '#080808', sidebar: '#111111', editor: '#141414', panel: '#181818', border: '#292929', text: '#F5F5F5', muted: '#999999', accent: '#FFFFFF' },
   'VS Code Dark+': { bg: '#1E1E1E', sidebar: '#252526', editor: '#1E1E1E', panel: '#2D2D30', border: '#3E3E42', text: '#D4D4D4', muted: '#858585', accent: '#BAE6FD' },
   'Minimal White': { bg: '#FFFFFF', sidebar: '#F5F5F5', editor: '#FFFFFF', panel: '#FAFAFA', border: '#080808', text: '#080808', muted: '#666666', accent: '#FF8552' }
@@ -120,19 +120,35 @@ button {
 .foot { padding: 24px 6vw; border-top: 2px solid #080808; font-size: 13px; background: #FFFFFF; }`
 };
 
-export default function LiveEditor({ onHome }) {
+export default function LiveEditor({ onHome, initialProject }) {
   const { mode, cycleMode } = useThemeMode();
 
+  const startFiles = useMemo(() => {
+    if (!initialProject?.html) return INITIAL_FILES;
+    const htmlWithSlot = initialProject.html.includes('<style id="live-css">')
+      ? initialProject.html
+      : initialProject.html.replace('</head>', '  <style id="live-css"></style>\n</head>');
+    return {
+      'index.html': htmlWithSlot,
+      'styles.css': `/* Custom overrides for ${initialProject.title || 'Community Design'} */\n`
+    };
+  }, [initialProject]);
+
   const [sideTab, setSideTab] = useState('ai'); // ai | files | db | seo | team | integrations | settings
-  const [files, setFiles] = useState(INITIAL_FILES);
+  const [files, setFiles] = useState(startFiles);
   const [activeFile, setActiveFile] = useState('index.html');
-  const [history, setHistory] = useState([INITIAL_FILES]);
+  const [history, setHistory] = useState([startFiles]);
   const [histIdx, setHistIdx] = useState(0);
 
   // AI Prompt state
   const [prompt, setPrompt] = useState('');
   const [promptLog, setPromptLog] = useState([
-    { role: 'assistant', text: 'Workspace ready. Ask me to change colors, add sections, or update copy.' }
+    {
+      role: 'assistant',
+      text: initialProject?.title
+        ? `Loaded "${initialProject.title}" from Community Designs. Ask me to change colors, add sections, or update copy.`
+        : 'Workspace ready. Ask me to change colors, add sections, or update copy.'
+    }
   ]);
 
   // Preview state
@@ -151,7 +167,7 @@ export default function LiveEditor({ onHome }) {
   ]);
 
   // SEO state
-  const [seoTitle, setSeoTitle] = useState('Chai & Co. Café — Bengaluru');
+  const [seoTitle, setSeoTitle] = useState(initialProject?.title || 'Chai & Co. Café — Bengaluru');
   const [seoDesc, setSeoDesc] = useState('Freshly brewed filter coffee and artisan sourdough.');
 
   const updateFiles = (nextFiles) => {
