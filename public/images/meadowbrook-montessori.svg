@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Meadowbrook Montessori">
+  <rect width="1200" height="750" fill="#FBF7EF" />
+  
+      <rect x="70" y="70" width="1060" height="610" rx="24" fill="#F1EAD9" />
+      <path d="M160 580 V300 A140 140 0 0 1 440 300 V580 Z" fill="#E4DAC3" />
+      <path d="M480 580 V260 A140 140 0 0 1 760 260 V580 Z" fill="#FBF7EF" />
+      <path d="M800 580 V320 A120 120 0 0 1 1040 320 V580 Z" fill="#4A7C59" opacity="0.9" />
+      <circle cx="620" cy="270" r="54" fill="#4A7C59" />
+      <rect x="215" y="340" width="170" height="22" rx="8" fill="#2C221B" opacity="0.8" />
+      <rect x="215" y="380" width="130" height="16" rx="8" fill="#2C221B" opacity="0.3" />
+      <rect x="140" y="580" width="920" height="24" rx="12" fill="#2C221B" opacity="0.2" />
+    
+</svg>

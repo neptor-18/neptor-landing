@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bombay Coastal Club — Menu & Thalis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair%20Display:wght@500;600;700&family=Plus%20Jakarta%20Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0F1420; --surface: #171E2E; --surface2: #20293E; --ink: #F3ECE1; --muted: #9BA5BA; --accent: #D4AF6A; --accent-ink: #0F1420; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; padding: 0 0 84px; max-width: 440px; margin: 0 auto; -webkit-font-smoothing: antialiased; }
+    .m-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); padding: 14px 16px; border-bottom: 1px solid rgba(128,128,128,0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .m-body { padding: 16px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 28px; line-height: 1.08; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
+    .thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 14px; border: 1px solid rgba(128,128,128,0.14); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .search { width: 100%; border: 1px solid rgba(128,128,128,0.16); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 11px 14px; font: 500 13.5px 'Plus Jakarta Sans', sans-serif; margin-bottom: 12px; outline: none; }
+    .card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 15px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: 9px 15px; font: 600 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+    .chip { border: 1px solid rgba(128,128,128,0.16); border-radius: 10px; background: var(--surface2); color: var(--ink); padding: 9px 12px; font: 600 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .m-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(408px, calc(100% - 24px)); background: var(--surface); border: 1px solid rgba(128,128,128,0.2); border-radius: 16px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 28px rgba(0,0,0,0.18); font-size: 13px; }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  </style>
+</head>
+<body>
+  <div class="m-head">
+    <div><strong style="font-family: 'Playfair Display', serif; font-size: 18px;">Bombay Coastal Club</strong><div style="font-size: 11px; color: var(--muted);">Menu & Thalis</div></div>
+    <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #0F1420 50%, #D4AF6A 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Warm Cream" title="Warm Cream" style="background: linear-gradient(135deg, #FAF3E6 50%, #C95B3C 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button></div>
+  </div>
+  <div class="m-body">
+    <div class="thumb"><img src="/images/rest-cocktail-lounge.jpg" alt="Bombay Coastal Club" /></div>
+    <h1>Menu & Thalis</h1>
+    <p class="sub">Kala Ghoda, Mumbai · Open Daily Till 1:00 AM</p>
+    
+      <input id="mq" class="search" type="search" placeholder="Search Bombay Coastal Club..." />
+      <div id="mlist">
+        
+          <div class="card row m-item" data-txt="parsi salli boti & brun slow-cooked apricot lamb crowned with crisp potato straws & buttered pav.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/rest-cocktail-lounge.jpg" alt="Parsi Salli Boti & Brun" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Parsi Salli Boti & Brun</strong><span style="font-size: 12px; color: var(--muted);">Slow-cooked apricot lamb crowned with crisp potato straws & buttered pav.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Parsi Salli Boti & Brun">₹980</button>
+          </div>
+          <div class="card row m-item" data-txt="patra ni macchi fresh pomfret smeared with green coriander-coconut chutney in banana leaf.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/rest-street-food.jpg" alt="Patra Ni Macchi" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Patra Ni Macchi</strong><span style="font-size: 12px; color: var(--muted);">Fresh pomfret smeared with green coriander-coconut chutney in banana leaf.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Patra Ni Macchi">₹1,120</button>
+          </div>
+          <div class="card row m-item" data-txt="crisp bombil & thecha tartare rava-crusted bombay duck paired with roasted peanut-green chilli thecha.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/theme-restaurant.jpg" alt="Crisp Bombil & Thecha Tartare" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Crisp Bombil & Thecha Tartare</strong><span style="font-size: 12px; color: var(--muted);">Rava-crusted Bombay duck paired with roasted peanut-green chilli thecha.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Crisp Bombil & Thecha Tartare">₹690</button>
+          </div>
+          <div class="card row m-item" data-txt="parsi dhansak & caramel rice spiced four-lentil mutton stew with browned-onion jeera rice & kachumber.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/rest-fine-dining.jpg" alt="Parsi Dhansak & Caramel Rice" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Parsi Dhansak & Caramel Rice</strong><span style="font-size: 12px; color: var(--muted);">Spiced four-lentil mutton stew with browned-onion jeera rice & kachumber.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Parsi Dhansak & Caramel Rice">₹940</button>
+          </div>
+          <div class="card row m-item" data-txt="kolhapuri pandhra & tambda rassa twin coconut-cashew white gravy and fiery spiced mutton broth with bhakri.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/rest-modern-grill.jpg" alt="Kolhapuri Pandhra & Tambda Rassa" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Kolhapuri Pandhra & Tambda Rassa</strong><span style="font-size: 12px; color: var(--muted);">Twin coconut-cashew white gravy and fiery spiced mutton broth with bhakri.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Kolhapuri Pandhra & Tambda Rassa">₹920</button>
+          </div>
+          <div class="card row m-item" data-txt="lagan nu custard nutmeg, cardamom & rosewater baked milk custard with charred pistachios.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/rest-coastal-seafood.jpg" alt="Lagan Nu Custard" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Lagan Nu Custard</strong><span style="font-size: 12px; color: var(--muted);">Nutmeg, cardamom & rosewater baked milk custard with charred pistachios.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Lagan Nu Custard">₹420</button>
+          </div>
+      </div>
+      <div class="m-bar"><span id="mcount">0 items selected</span><button class="btn" onclick="this.textContent='Confirmed'">Continue</button></div>
+    
+  </div>
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#0F1420","surface":"#171E2E","surface2":"#20293E","fg":"#F3ECE1","muted":"#9BA5BA","accent":"#D4AF6A","accentInk":"#0F1420"},{"name":"Warm Cream","bg":"#FAF3E6","surface":"#F1E6D2","surface2":"#E5D5BA","fg":"#1F2326","muted":"#5D5A54","accent":"#C95B3C","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+    const mq = document.getElementById('mq');
+    if (mq) mq.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.m-item').forEach((el) => { el.style.display = !q || el.dataset.txt.includes(q) ? 'flex' : 'none'; });
+    });
+    let picked = 0;
+    document.querySelectorAll('.m-add').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.on) { delete b.dataset.on; picked--; b.textContent = b.dataset.orig; }
+      else { b.dataset.orig = b.textContent; b.dataset.on = '1'; picked++; b.textContent = 'Added ✓'; }
+      const mc = document.getElementById('mcount');
+      if (mc) mc.textContent = picked + (picked === 1 ? ' item selected' : ' items selected');
+    }));
+  </script>
+</body>
+</html>

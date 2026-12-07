@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Forma Chrono 01">
+  <rect width="1200" height="750" fill="#181A1F" />
+  
+      <rect x="70" y="70" width="1060" height="610" rx="28" fill="#22252C" />
+      <circle cx="600" cy="375" r="245" fill="#2D313A" />
+      <circle cx="600" cy="375" r="185" fill="#181A1F" stroke="#C85A32" stroke-width="5" />
+      <rect x="525" y="210" width="150" height="330" rx="75" fill="#2D313A" />
+      <circle cx="600" cy="375" r="64" fill="#C85A32" opacity="0.95" />
+      <circle cx="600" cy="375" r="22" fill="#181A1F" />
+      <rect x="130" y="140" width="240" height="72" rx="16" fill="#181A1F" fill-opacity="0.88" />
+      <rect x="155" y="164" width="140" height="12" rx="6" fill="#F2EFE9" opacity="0.85" />
+      <rect x="155" y="186" width="90" height="10" rx="5" fill="#C85A32" />
+      <rect x="830" y="538" width="240" height="72" rx="16" fill="#181A1F" fill-opacity="0.88" />
+      <rect x="855" y="562" width="170" height="12" rx="6" fill="#F2EFE9" opacity="0.85" />
+      <rect x="855" y="584" width="110" height="10" rx="5" fill="#C85A32" />
+    
+</svg>

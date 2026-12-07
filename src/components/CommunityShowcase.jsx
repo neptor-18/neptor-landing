@@ -1,10 +1,57 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Monitor, Tablet, Smartphone, ExternalLink, Maximize2,
-  Sparkles, Layers, X, ChevronLeft, ChevronRight, Code2, Eye, Shuffle
+  Sparkles, Layers, X, ChevronLeft, ChevronRight, Code2, Eye, Shuffle,
+  Minus, Square, Palette
 } from 'lucide-react';
 import { COMMUNITY_CATEGORIES, COMMUNITY_DESIGNS } from '../data/communityDesigns';
+
+const LAYOUT_LABELS = {
+  'editorial-split': 'Editorial Split',
+  'bento-dashboard': 'Bento Grid',
+  'swiss-index': 'Swiss Index',
+  'magazine-lookbook': 'Magazine',
+  'studio-showcase': 'Studio Deck'
+};
+
+function formatLayout(style) {
+  return LAYOUT_LABELS[style] || style || 'Custom';
+}
+
+function Win11Controls({ onMinimize, onMaximize, onClose, compact = false }) {
+  return (
+    <div className={compact ? 'comm-win11-controls compact' : 'comm-win11-controls'} role="group" aria-label="Window controls">
+      <button
+        type="button"
+        className="win11-btn"
+        onClick={(e) => { e.stopPropagation(); onMinimize?.(); }}
+        aria-label="Minimise"
+        title="Minimise"
+      >
+        <Minus size={compact ? 10 : 12} strokeWidth={2} />
+      </button>
+      <button
+        type="button"
+        className="win11-btn"
+        onClick={(e) => { e.stopPropagation(); onMaximize?.(); }}
+        aria-label="Maximise"
+        title="Maximise"
+      >
+        <Square size={compact ? 9 : 10} strokeWidth={2} />
+      </button>
+      <button
+        type="button"
+        className="win11-btn win11-close"
+        onClick={(e) => { e.stopPropagation(); onClose?.(); }}
+        aria-label="Close"
+        title="Close"
+      >
+        <X size={compact ? 11 : 13} strokeWidth={2} />
+      </button>
+    </div>
+  );
+}
 
 function DesignThumb({ design }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -29,7 +76,7 @@ function DesignThumb({ design }) {
           <strong>{design.name}</strong>
         </div>
       )}
-      <div className="comm-swatches" aria-label="Theme color palette">
+      <div className="comm-swatches" aria-label="Theme colour palette">
         <span title={`Background ${design.bg}`} style={{ background: design.bg }} />
         <span title={`Accent ${design.accent}`} style={{ background: design.accent }} />
         <span title={`Text ${design.fg}`} style={{ background: design.fg }} />
@@ -44,17 +91,23 @@ function DesignThumb({ design }) {
 export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWrite }) {
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
+  const [showAllInAll, setShowAllInAll] = useState(false);
   const [spotlightId, setSpotlightId] = useState(COMMUNITY_DESIGNS[0].id);
   const [spotlightScreenIdx, setSpotlightScreenIdx] = useState(0);
   const [spotlightDevice, setSpotlightDevice] = useState('auto'); // 'auto' | 'desktop' | 'mobile'
+  const [spotlightPaletteIdx, setSpotlightPaletteIdx] = useState(0);
   const [spotlightLoaded, setSpotlightLoaded] = useState(false);
+  const [spotlightCollapsed, setSpotlightCollapsed] = useState(false);
 
-  // Modal explorer state
   const [modalDesign, setModalDesign] = useState(null);
   const [modalScreenIdx, setModalScreenIdx] = useState(0);
-  const [modalDevice, setModalDevice] = useState('auto'); // 'auto' | 'desktop' | 'tablet' | 'mobile'
+  const [modalDevice, setModalDevice] = useState('auto');
+  const [modalPaletteIdx, setModalPaletteIdx] = useState(0);
   const [modalLoaded, setModalLoaded] = useState(false);
   const [remixLoadingId, setRemixLoadingId] = useState(null);
+
+  const spotlightIframeRef = useRef(null);
+  const modalIframeRef = useRef(null);
 
   const spotlightDesign = useMemo(
     () => COMMUNITY_DESIGNS.find((d) => d.id === spotlightId) || COMMUNITY_DESIGNS[0],
@@ -67,41 +120,67 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
       ? (spotlightScreen.kind === 'mobile' ? 'mobile' : 'desktop')
       : spotlightDevice;
 
-  const filteredDesigns = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return COMMUNITY_DESIGNS.filter((d) => {
-      if (category !== 'All' && d.category !== category) return false;
-      if (!q) return true;
-      return (
-        d.name.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q) ||
-        d.description.toLowerCase().includes(q) ||
-        d.slug.toLowerCase().includes(q)
-      );
-    });
-  }, [category, query]);
+  const spotlightPalettes =
+    spotlightDesign.palettes || [{ name: 'Signature', bg: spotlightDesign.bg, fg: spotlightDesign.fg, accent: spotlightDesign.accent }];
+  const activeSpotlightPalette = spotlightPalettes[spotlightPaletteIdx] || spotlightPalettes[0];
 
-  const selectSpotlight = (design, screenIdx = 0, scrollToStage = false) => {
-    setSpotlightId(design.id);
-    setSpotlightScreenIdx(screenIdx);
-    setSpotlightDevice('auto');
-    setSpotlightLoaded(false);
-    if (scrollToStage) {
-      const el = document.getElementById('community-stage');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const applySpotlightPalette = (idx) => {
+    setSpotlightPaletteIdx(idx);
+    try {
+      spotlightIframeRef.current?.contentWindow?.postMessage(
+        { type: 'NEPTOR_SET_PALETTE', index: idx },
+        '*'
+      );
+    } catch {
+      // Ignore cross-origin postMessage errors
     }
   };
 
-  const shuffleSpotlight = () => {
-    const others = COMMUNITY_DESIGNS.filter((d) => d.id !== spotlightDesign.id);
-    const pick = others[Math.floor(Math.random() * others.length)] || COMMUNITY_DESIGNS[0];
-    selectSpotlight(pick, 0);
+  const applyModalPalette = (idx) => {
+    setModalPaletteIdx(idx);
+    try {
+      modalIframeRef.current?.contentWindow?.postMessage(
+        { type: 'NEPTOR_SET_PALETTE', index: idx },
+        '*'
+      );
+    } catch {
+      // Ignore cross-origin postMessage errors
+    }
   };
 
-  const openModal = (design, screenIdx = 0) => {
+  const selectSpotlight = (design, screenIdx = 0, scrollToStage = false, paletteIdx = 0) => {
+    setSpotlightId(design.id);
+    setSpotlightScreenIdx(screenIdx);
+    setSpotlightDevice('auto');
+    setSpotlightPaletteIdx(paletteIdx);
+    setSpotlightCollapsed(false);
+    setSpotlightLoaded(false);
+    if (scrollToStage) {
+      const stageEl = document.getElementById('community-stage');
+      if (stageEl) stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const cycleSpotlight = (step) => {
+    const idx = COMMUNITY_DESIGNS.findIndex((d) => d.id === spotlightDesign.id);
+    const nextIdx = (idx + step + COMMUNITY_DESIGNS.length) % COMMUNITY_DESIGNS.length;
+    selectSpotlight(COMMUNITY_DESIGNS[nextIdx], 0);
+  };
+
+  const shuffleSpotlight = () => {
+    if (COMMUNITY_DESIGNS.length <= 1) return;
+    let next = spotlightDesign;
+    while (next.id === spotlightDesign.id) {
+      next = COMMUNITY_DESIGNS[Math.floor(Math.random() * COMMUNITY_DESIGNS.length)];
+    }
+    selectSpotlight(next, 0);
+  };
+
+  const openModal = (design, screenIdx = 0, paletteIdx = 0) => {
     setModalDesign(design);
     setModalScreenIdx(screenIdx);
     setModalDevice('auto');
+    setModalPaletteIdx(paletteIdx);
     setModalLoaded(false);
   };
 
@@ -116,38 +195,57 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
 
   const handleRemix = async (design, screenIdx = 0) => {
     if (!onRemixDesign) return;
-    const targetScreen = design.screens[screenIdx] || design.screens[0];
+    const scr = design.screens[screenIdx] || design.screens[0];
     setRemixLoadingId(design.id);
     try {
-      const res = await fetch(targetScreen.path);
+      const res = await fetch(scr.path);
       const html = await res.text();
       onRemixDesign({
-        title: `${design.name} — ${targetScreen.label}`,
-        html,
-        slug: design.slug
+        slug: `${design.slug}-${scr.id}`,
+        title: `${design.name} — ${scr.label}`,
+        html
       });
     } catch {
       onRemixDesign({
+        slug: design.slug,
         title: design.name,
-        html: '',
-        slug: design.slug
+        html: `<!doctype html><html><body style="font-family:sans-serif;padding:40px;background:${design.bg};color:${design.fg}"><h1>${design.name}</h1><p>${design.description}</p></body></html>`
       });
     } finally {
       setRemixLoadingId(null);
     }
   };
 
-  const cycleSpotlight = (dir) => {
-    const idx = COMMUNITY_DESIGNS.findIndex((d) => d.id === spotlightDesign.id);
-    const nextIdx = (idx + dir + COMMUNITY_DESIGNS.length) % COMMUNITY_DESIGNS.length;
-    selectSpotlight(COMMUNITY_DESIGNS[nextIdx], 0);
-  };
+  const filteredDesigns = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return COMMUNITY_DESIGNS.filter((d) => {
+      const matchCat = category === 'All' || d.category === category;
+      if (!matchCat) return false;
+      if (!q) return true;
+      return (
+        d.name.toLowerCase().includes(q) ||
+        d.category.toLowerCase().includes(q) ||
+        formatLayout(d.layoutStyle).toLowerCase().includes(q) ||
+        d.description.toLowerCase().includes(q) ||
+        d.screens.some((s) => s.label.toLowerCase().includes(q))
+      );
+    });
+  }, [category, query]);
 
-  const modalScreen = modalDesign ? (modalDesign.screens[modalScreenIdx] || modalDesign.screens[0]) : null;
-  const resolvedModalDevice =
-    modalScreen && modalDevice === 'auto'
+  const isLimitedAll = category === 'All' && !query.trim() && !showAllInAll && filteredDesigns.length > 5;
+  const displayedDesigns = useMemo(() => {
+    if (!isLimitedAll) return filteredDesigns;
+    const picked = filteredDesigns.filter((_, idx) => idx % 5 === 0).slice(0, 5);
+    return picked.length === 5 ? picked : filteredDesigns.slice(0, 5);
+  }, [filteredDesigns, isLimitedAll]);
+
+  const modalScreen = modalDesign ? modalDesign.screens[modalScreenIdx] || modalDesign.screens[0] : null;
+  const resolvedModalDevice = !modalScreen
+    ? 'desktop'
+    : modalDevice === 'auto'
       ? (modalScreen.kind === 'mobile' ? 'mobile' : 'desktop')
       : modalDevice;
+  const modalPalettes = modalDesign?.palettes || (modalDesign ? [{ name: 'Signature', bg: modalDesign.bg, fg: modalDesign.fg, accent: modalDesign.accent }] : []);
 
   return (
     <section className="community-section" id="community">
@@ -155,30 +253,56 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
         {/* Section Heading */}
         <div className="section-center-head comm-head">
           <div className="showcase-eyebrow">
-            <span>RESTAURANT COMMUNITY PAGES · 20 DESIGN SYSTEMS · 171 LIVE SCREENS</span>
+            <span>COMMUNITY SHOWCASE · 7 CATEGORIES · 35 UNIQUE DESIGNS · 140 SCREENS</span>
           </div>
           <h2>
             {ScrollWrite ? (
-              <ScrollWrite text="See how your restaurant & pages look." />
+              <ScrollWrite text="Seven industries, 35 unique designs." />
             ) : (
-              'See how your restaurant & pages look.'
+              'Seven industries, 35 unique designs.'
             )}
           </h2>
           <p>
             {ScrollWrite ? (
               <ScrollWrite
-                text="Explore 20 complete restaurant design systems—each with a desktop storefront and 8 mobile dining pages for menus, Table QR ordering, table reservations, and live kitchen tracking."
+                text="Explore 5 structurally distinct themes per category across Restaurants, Cafés, Gyms, Hospitals, Brand Launches, Schools, and Portfolios—complete with rich sections, Indian delicacies, and live colour options."
                 startOffset="start 92%"
                 endOffset="start 50%"
               />
             ) : (
-              'Explore 20 complete restaurant design systems—each with a desktop storefront and 8 mobile dining pages for menus, Table QR ordering, table reservations, and live kitchen tracking.'
+              'Explore 5 structurally distinct themes per category across Restaurants, Cafés, Gyms, Hospitals, Brand Launches, Schools, and Portfolios—complete with rich sections, Indian delicacies, and live colour options.'
             )}
           </p>
         </div>
 
         {/* LIVE INTERACTIVE SPOTLIGHT STAGE */}
         <div className="comm-stage-card" id="community-stage">
+          {/* Windows 11 Top Title Bar */}
+          <div className="comm-frame-bar win11 comm-window-top">
+            <div className="comm-url-pill left">
+              https://{spotlightDesign.slug}.neptor.link/{spotlightScreen.id === 'website' ? '' : spotlightScreen.id}
+            </div>
+            <div className="comm-bar-right">
+              <a
+                href={`${spotlightScreen.path}?palette=${spotlightPaletteIdx}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="comm-ext-link"
+                title="Open standalone page in new tab"
+              >
+                Open <ExternalLink size={12} />
+              </a>
+              <Win11Controls
+                onMinimize={() => setSpotlightCollapsed((prev) => !prev)}
+                onMaximize={() => {
+                  if (spotlightCollapsed) setSpotlightCollapsed(false);
+                  else openModal(spotlightDesign, spotlightScreenIdx, spotlightPaletteIdx);
+                }}
+                onClose={() => cycleSpotlight(1)}
+              />
+            </div>
+          </div>
+
           <div className="comm-stage-top">
             <div className="comm-stage-meta">
               <div className="comm-stage-nav">
@@ -186,7 +310,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                   type="button"
                   className="comm-icon-btn"
                   onClick={() => cycleSpotlight(-1)}
-                  aria-label="Previous restaurant design"
+                  aria-label="Previous community design"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -194,7 +318,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                   type="button"
                   className="comm-icon-btn"
                   onClick={() => cycleSpotlight(1)}
-                  aria-label="Next restaurant design"
+                  aria-label="Next community design"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -202,21 +326,37 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                   type="button"
                   className="comm-icon-btn"
                   onClick={shuffleSpotlight}
-                  aria-label="Random restaurant design"
-                  title="Shuffle random restaurant design"
+                  aria-label="Random community design"
+                  title="Shuffle random community design"
                 >
                   <Shuffle size={14} />
                 </button>
               </div>
               <div>
                 <div className="comm-stage-kicker">
-                  <span className="live-dot" aria-hidden="true" /> LIVE INTERACTIVE PREVIEW · {spotlightDesign.category}
+                  <span className="live-dot" aria-hidden="true" /> LIVE PREVIEW · {spotlightDesign.category} · {formatLayout(spotlightDesign.layoutStyle)}
                 </div>
                 <h3>{spotlightDesign.name}</h3>
               </div>
             </div>
 
             <div className="comm-stage-controls">
+              {/* Live Colour Options Switcher */}
+              <div className="comm-palette-switch" role="group" aria-label="Colour options">
+                <span className="comm-palette-lbl"><Palette size={12} /> Colours</span>
+                {spotlightPalettes.map((pal, idx) => (
+                  <button
+                    key={pal.name}
+                    type="button"
+                    className={spotlightPaletteIdx === idx ? 'comm-pal-btn active' : 'comm-pal-btn'}
+                    onClick={() => applySpotlightPalette(idx)}
+                    title={pal.name}
+                    aria-label={`Colour option: ${pal.name}`}
+                    style={{ background: `linear-gradient(135deg, ${pal.bg} 50%, ${pal.accent} 50%)` }}
+                  />
+                ))}
+              </div>
+
               <div className="comm-device-switch" role="group" aria-label="Preview viewport">
                 <button
                   type="button"
@@ -239,7 +379,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
               <button
                 type="button"
                 className="comm-action-btn"
-                onClick={() => openModal(spotlightDesign, spotlightScreenIdx)}
+                onClick={() => openModal(spotlightDesign, spotlightScreenIdx, spotlightPaletteIdx)}
               >
                 <Maximize2 size={14} /> <span>Expand</span>
               </button>
@@ -256,7 +396,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
             </div>
           </div>
 
-          {/* Screen Switcher Bar (Website + 8 companion pages) */}
+          {/* Screen Switcher Bar */}
           <div className="comm-screen-tabs" role="tablist" aria-label="Design screens">
             {spotlightDesign.screens.map((scr, idx) => (
               <button
@@ -268,6 +408,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                 onClick={() => {
                   setSpotlightScreenIdx(idx);
                   setSpotlightDevice('auto');
+                  setSpotlightCollapsed(false);
                   setSpotlightLoaded(false);
                 }}
               >
@@ -277,42 +418,39 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
             ))}
           </div>
 
-          {/* Browser / Phone Live Frame */}
-          <div className="comm-stage-viewport">
-            <div className={`comm-frame-shell ${resolvedSpotlightDevice}`}>
-              <div className="comm-frame-bar">
-                <div className="comm-dots" aria-hidden="true">
-                  <span /><span /><span />
+          {/* Preview Viewport */}
+          {!spotlightCollapsed && (
+            <div className="comm-stage-viewport">
+              <div className={`comm-frame-shell ${resolvedSpotlightDevice}`}>
+                <div className="comm-iframe-box">
+                  {!spotlightLoaded && (
+                    <div className="comm-iframe-loader" style={{ background: activeSpotlightPalette.bg, color: activeSpotlightPalette.fg }}>
+                      <span>Rendering {spotlightDesign.name} · {spotlightScreen.label}...</span>
+                    </div>
+                  )}
+                  <iframe
+                    ref={spotlightIframeRef}
+                    key={`${spotlightDesign.id}-${spotlightScreen.id}`}
+                    src={`${spotlightScreen.path}?palette=${spotlightPaletteIdx}`}
+                    title={`${spotlightDesign.name} — ${spotlightScreen.label}`}
+                    onLoad={() => {
+                      setSpotlightLoaded(true);
+                      applySpotlightPalette(spotlightPaletteIdx);
+                    }}
+                    loading="lazy"
+                  />
                 </div>
-                <div className="comm-url-pill">
-                  https://{spotlightDesign.slug}.neptor.link/{spotlightScreen.id === 'website' ? '' : spotlightScreen.id}
-                </div>
-                <a
-                  href={spotlightScreen.path}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="comm-ext-link"
-                  title="Open standalone page in new tab"
-                >
-                  Open <ExternalLink size={12} />
-                </a>
-              </div>
-              <div className="comm-iframe-box">
-                {!spotlightLoaded && (
-                  <div className="comm-iframe-loader" style={{ background: spotlightDesign.bg, color: spotlightDesign.fg }}>
-                    <span>Rendering {spotlightDesign.name} · {spotlightScreen.label}...</span>
-                  </div>
-                )}
-                <iframe
-                  key={`${spotlightDesign.id}-${spotlightScreen.id}`}
-                  src={spotlightScreen.path}
-                  title={`${spotlightDesign.name} — ${spotlightScreen.label}`}
-                  onLoad={() => setSpotlightLoaded(true)}
-                  loading="lazy"
-                />
               </div>
             </div>
-          </div>
+          )}
+          {spotlightCollapsed && (
+            <div className="comm-collapsed-bar">
+              <span>Preview window minimised — {spotlightDesign.name}</span>
+              <button type="button" className="comm-action-btn" onClick={() => setSpotlightCollapsed(false)}>
+                Restore Window
+              </button>
+            </div>
+          )}
         </div>
 
         {/* FILTER & SEARCH TOOLBAR */}
@@ -328,7 +466,15 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                   key={cat}
                   type="button"
                   className={category === cat ? 'cat-pill active' : 'cat-pill'}
-                  onClick={() => setCategory(cat)}
+                  onClick={() => {
+                    setCategory(cat);
+                    if (cat === 'All') {
+                      setShowAllInAll(false);
+                    } else {
+                      const first = COMMUNITY_DESIGNS.find((d) => d.category === cat);
+                      if (first && spotlightDesign.category !== cat) selectSpotlight(first, 0);
+                    }
+                  }}
                 >
                   {cat} <span className="comm-pill-count">{count}</span>
                 </button>
@@ -342,8 +488,8 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 20 restaurant themes (e.g. Japandi, Brasserie, Patisserie, K-BBQ)..."
-              aria-label="Search restaurant community designs"
+              placeholder="Search 35 themes (Restaurant, Café, Gym, Hospital, Brand Launch, School, Portfolio)..."
+              aria-label="Search community designs"
             />
           </label>
         </div>
@@ -351,22 +497,22 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
         {/* COMMUNITY DESIGN CARDS GRID */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${category}-${query}`}
+            key={`${category}-${query}-${showAllInAll ? 'all' : '5'}`}
             className="comm-grid"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.18 }}
           >
-            {filteredDesigns.length === 0 ? (
+            {displayedDesigns.length === 0 ? (
               <div className="comm-empty">
                 <p>No community designs match “{query}”.</p>
-                <button type="button" className="cat-pill" onClick={() => { setCategory('All'); setQuery(''); }}>
-                  Show all 20 designs
+                <button type="button" className="cat-pill" onClick={() => { setCategory('All'); setQuery(''); setShowAllInAll(false); }}>
+                  Show all 35 designs
                 </button>
               </div>
             ) : (
-              filteredDesigns.map((design) => {
+              displayedDesigns.map((design) => {
                 const isActive = design.id === spotlightDesign.id;
                 return (
                   <article
@@ -374,9 +520,6 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                     className={isActive ? 'comm-card active' : 'comm-card'}
                   >
                     <div className="comm-card-chrome">
-                      <div className="comm-dots" aria-hidden="true">
-                        <span /><span /><span />
-                      </div>
                       <span className="comm-card-url">{design.slug}.neptor.link</span>
                     </div>
 
@@ -394,11 +537,28 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
 
                     <div className="comm-card-body">
                       <div className="comm-card-tags">
-                        <span className="showcase-tag">{design.category}</span>
+                        <span className="showcase-tag">{design.category} · {formatLayout(design.layoutStyle)}</span>
                         {isActive && <span className="comm-live-badge">In Stage</span>}
                       </div>
                       <h3>{design.name}</h3>
                       <p>{design.description}</p>
+
+                      {design.palettes && (
+                        <div className="comm-card-palettes" aria-label="Colour options">
+                          <span>Colours:</span>
+                          {design.palettes.map((pal, pIdx) => (
+                            <button
+                              key={pal.name}
+                              type="button"
+                              className={isActive && spotlightPaletteIdx === pIdx ? 'comm-pal-btn small active' : 'comm-pal-btn small'}
+                              title={`Preview ${design.name} in ${pal.name}`}
+                              aria-label={`${pal.name} colour option`}
+                              onClick={() => selectSpotlight(design, 0, true, pIdx)}
+                              style={{ background: `linear-gradient(135deg, ${pal.bg} 50%, ${pal.accent} 50%)` }}
+                            />
+                          ))}
+                        </div>
+                      )}
 
                       <div className="comm-chip-row" aria-label="Included screens">
                         {design.screens.slice(0, 5).map((scr, idx) => (
@@ -412,15 +572,6 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                             {scr.label}
                           </button>
                         ))}
-                        {design.screens.length > 5 && (
-                          <button
-                            type="button"
-                            className="comm-mini-chip more"
-                            onClick={() => openModal(design, 5)}
-                          >
-                            +{design.screens.length - 5} more
-                          </button>
-                        )}
                       </div>
 
                       <div className="comm-card-actions">
@@ -454,6 +605,20 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
             )}
           </motion.div>
         </AnimatePresence>
+
+        {category === 'All' && !query.trim() && filteredDesigns.length > 5 && (
+          <div className="comm-more-wrap">
+            <button
+              type="button"
+              className="comm-view-more-tab"
+              onClick={() => setShowAllInAll((prev) => !prev)}
+            >
+              {showAllInAll
+                ? 'Show Fewer (5)'
+                : `View More (${filteredDesigns.length - displayedDesigns.length} more)`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* FULLSCREEN MULTI-SCREEN EXPLORER MODAL */}
@@ -476,6 +641,19 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
             >
+              <div className="comm-frame-bar win11 comm-window-top">
+                <div className="comm-url-pill left">
+                  https://{modalDesign.slug}.neptor.link/{modalScreen.id === 'website' ? '' : modalScreen.id}
+                </div>
+                <div className="comm-bar-right">
+                  <Win11Controls
+                    onMinimize={() => setModalDesign(null)}
+                    onMaximize={() => setModalDevice(resolvedModalDevice === 'desktop' ? 'tablet' : 'desktop')}
+                    onClose={() => setModalDesign(null)}
+                  />
+                </div>
+              </div>
+
               <div className="comm-modal-head">
                 <div className="comm-modal-title">
                   <div className="comm-modal-swatches">
@@ -484,12 +662,27 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                     <span style={{ background: modalDesign.fg }} />
                   </div>
                   <div>
-                    <span className="showcase-tag">{modalDesign.category} · {modalDesign.screens.length} Pages</span>
+                    <span className="showcase-tag">{modalDesign.category} · {formatLayout(modalDesign.layoutStyle)} · {modalDesign.screens.length} Pages</span>
                     <h3>{modalDesign.name}</h3>
                   </div>
                 </div>
 
                 <div className="comm-modal-actions">
+                  <div className="comm-palette-switch" role="group" aria-label="Colour options">
+                    <span className="comm-palette-lbl"><Palette size={12} /> Colours</span>
+                    {modalPalettes.map((pal, idx) => (
+                      <button
+                        key={pal.name}
+                        type="button"
+                        className={modalPaletteIdx === idx ? 'comm-pal-btn active' : 'comm-pal-btn'}
+                        onClick={() => applyModalPalette(idx)}
+                        title={pal.name}
+                        aria-label={`Colour option: ${pal.name}`}
+                        style={{ background: `linear-gradient(135deg, ${pal.bg} 50%, ${pal.accent} 50%)` }}
+                      />
+                    ))}
+                  </div>
+
                   <div className="comm-device-switch">
                     <button
                       type="button"
@@ -519,7 +712,7 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                       type="button"
                       className="comm-action-btn"
                       onClick={() => {
-                        const promptText = `Create a ${modalDesign.name} restaurant website (${modalDesign.category}) with palette ${modalDesign.bg} / ${modalDesign.accent} and companion Menu, Reserve, Table QR & Order Tracker pages.`;
+                        const promptText = `Create a ${modalDesign.name} (${modalDesign.category}) website using the ${modalDesign.layoutStyle} layout with palette ${modalDesign.bg} / ${modalDesign.accent} and interactive mobile flows.`;
                         setModalDesign(null);
                         onUsePrompt(promptText);
                       }}
@@ -542,22 +735,13 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                   </button>
 
                   <a
-                    href={modalScreen.path}
+                    href={`${modalScreen.path}?palette=${modalPaletteIdx}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="comm-action-btn"
                   >
                     <ExternalLink size={14} /> <span>New Tab</span>
                   </a>
-
-                  <button
-                    type="button"
-                    className="comm-modal-close"
-                    onClick={() => setModalDesign(null)}
-                    aria-label="Close preview modal"
-                  >
-                    <X size={18} />
-                  </button>
                 </div>
               </div>
 
@@ -586,14 +770,6 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
 
                 <div className="comm-modal-stage">
                   <div className={`comm-frame-shell modal ${resolvedModalDevice}`}>
-                    <div className="comm-frame-bar">
-                      <div className="comm-dots" aria-hidden="true">
-                        <span /><span /><span />
-                      </div>
-                      <div className="comm-url-pill">
-                        https://{modalDesign.slug}.neptor.link/{modalScreen.id === 'website' ? '' : modalScreen.id}
-                      </div>
-                    </div>
                     <div className="comm-iframe-box">
                       {!modalLoaded && (
                         <div className="comm-iframe-loader" style={{ background: modalDesign.bg, color: modalDesign.fg }}>
@@ -601,10 +777,14 @@ export default function CommunityShowcase({ onRemixDesign, onUsePrompt, ScrollWr
                         </div>
                       )}
                       <iframe
+                        ref={modalIframeRef}
                         key={`modal-${modalDesign.id}-${modalScreen.id}`}
-                        src={modalScreen.path}
+                        src={`${modalScreen.path}?palette=${modalPaletteIdx}`}
                         title={`${modalDesign.name} — ${modalScreen.label}`}
-                        onLoad={() => setModalLoaded(true)}
+                        onLoad={() => {
+                          setModalLoaded(true);
+                          applyModalPalette(modalPaletteIdx);
+                        }}
                       />
                     </div>
                   </div>

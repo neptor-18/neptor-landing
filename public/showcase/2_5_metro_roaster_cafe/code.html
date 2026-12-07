@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bombay Express Brews — Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space%20Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ECECEC;
+      --surface: #E0E0E0;
+      --surface2: #D2D2D2;
+      --ink: #121212;
+      --muted: #575757;
+      --accent: #E0A800;
+      --accent-ink: #121212;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(128,128,128,0.15);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; max-width: 1180px; margin: 0 auto; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: 'Space Grotesk', serif; font-size: 25px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-mid { display: flex; gap: 22px; align-items: center; }
+    .nav-mid a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.14s ease; }
+    .nav-mid a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 12px 22px; font: 600 14px 'Inter', sans-serif; cursor: pointer; text-decoration: none; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-soft { background: var(--surface); color: var(--ink); border: 1px solid rgba(128,128,128,0.16); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn { border: 1px solid rgba(128,128,128,0.16); border-radius: 999px; padding: 9px 16px; background: var(--bg); color: var(--ink); font: 600 13px 'Inter', sans-serif; cursor: pointer; transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease; }
+    .tab-btn:hover { transform: translateY(-1px); }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .metrics-inline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(128,128,128,0.22); }
+    .metrics-inline strong, .bento-stat-row strong { font-variant-numeric: tabular-nums; }
+    .metrics-inline strong { display: block; font-family: 'Space Grotesk', serif; font-size: 28px; color: var(--accent); }
+    .metrics-inline span { font-size: 12.5px; color: var(--muted); }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2, .sec-head-row h2 { font-family: 'Space Grotesk', serif; font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 6px; letter-spacing: -0.02em; }
+    .sec-head p, .sec-head-row p { color: var(--muted); font-size: 15px; }
+    .sec-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+    .items-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
+    .item-card.selected { outline: 2px solid var(--accent); border-color: transparent; }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .item-top h3 { font-family: 'Space Grotesk', serif; font-size: 21px; }
+    .price { font-weight: 700; font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .item-card p { font-size: 13.5px; color: var(--muted); }
+    .item-thumb { border-radius: 11px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface2); margin-bottom: 6px; }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .item-card:hover .item-thumb img, .gal-card:hover img { transform: scale(1.04); }
+    .gallery-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gal-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.16s ease; }
+    .gal-card:hover { transform: translateY(-2px); }
+    .gal-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface2); }
+    .gal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .gal-card figcaption { padding: 12px 14px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .gal-card figcaption span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .team-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(128,128,128,0.22); }
+    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox-box { max-width: 820px; width: 100%; background: var(--surface); border-radius: 20px; overflow: hidden; border: 1px solid rgba(128,128,128,0.25); }
+    .lightbox-box img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+    .lightbox-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    @media (max-width: 900px) { .gallery-4 { grid-template-columns: repeat(2, 1fr); } }
+    .pill-tag { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface2); color: var(--ink); }
+    .summary-box { background: var(--surface2); border: 1px solid rgba(128,128,128,0.14); border-radius: 12px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px; }
+    .rich-section { margin-bottom: 52px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rich-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; transition: transform 0.16s ease; }
+    .rich-card h3 { font-family: 'Space Grotesk', serif; font-size: 22px; margin: 4px 0 8px; }
+    .rich-card p { font-size: 14px; color: var(--muted); }
+    .card-kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .quote-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .quote-card p { font-size: 14.5px; line-height: 1.6; }
+    .quote-card footer { font-size: 13px; color: var(--muted); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 16px 20px; }
+    .faq-item summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: '+'; font-size: 18px; color: var(--accent); transition: transform 0.18s ease; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .site-footer { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 36px 32px 24px; margin-top: 24px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+    .foot-brand { font-family: 'Space Grotesk', serif; font-size: 24px; display: block; margin-bottom: 8px; }
+    .foot-desc, .site-footer p, .site-footer a { font-size: 13.5px; color: var(--muted); text-decoration: none; display: block; margin-bottom: 6px; }
+    .site-footer a:hover { color: var(--ink); }
+    .site-footer h4 { font-size: 14px; margin-bottom: 10px; }
+    .foot-bottom { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; background: var(--accent); color: var(--accent-ink); padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.24); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+    
+      .studio-hero { background: var(--surface); border-radius: 26px; padding: 42px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; margin-bottom: 48px; }
+      .studio-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.03; margin-bottom: 16px; }
+      .studio-media { border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg); }
+      .studio-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .carousel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+      .carousel-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 52px; }
+      .matrix-table { background: var(--surface); border-radius: 20px; padding: 32px; margin-bottom: 52px; }
+      .matrix-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; padding: 14px 0; border-bottom: 1px solid rgba(128,128,128,0.2); font-size: 14px; }
+      @media (max-width: 900px) { .studio-hero, .carousel-track, .matrix-row { grid-template-columns: 1fr; } .studio-hero { padding: 26px 20px; } }
+    
+    @media (max-width: 860px) { header { padding: 14px 20px; } .wrap { padding: 0 20px; } .nav-mid { display: none; } .hero, .items-2, .team-grid, .reviews-grid, .reserve-split, .metrics-3, .foot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="site-head">
+    <header>
+      <a href="#sec-main" class="brand">Bombay Express Brews</a>
+      <nav class="nav-mid">
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-gallery">Gallery</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #ECECEC 50%, #E0A800 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Obsidian Slate" title="Obsidian Slate" style="background: linear-gradient(135deg, #101216 50%, #3B82F6 50%);"></button></div>
+        <a href="#sec-offerings" class="btn btn-primary" style="padding: 9px 16px; font-size: 13px;">Grab Express Cup</a>
+      </div>
+    </header>
+  </div>
+  <div class="wrap">
+    
+      <section class="studio-hero" id="sec-main">
+        <div>
+          <span class="pill-tag">Café · CyberHub & BKC · 6:30 AM – 8:00 PM</span>
+          <h1 style="margin-top: 14px;">Three-minute masala chai & chilled kaapi.</h1>
+          <p class="lead">Precision espresso pulls, chilled jaggery cold kaapi taps, and zero-queue WhatsApp pickup lockers for busy office mornings.</p>
+          <div class="btn-row">
+            <a href="#sec-offerings" class="btn btn-primary">Grab Express Cup</a>
+            <a href="#sec-matrix" class="btn btn-soft">Compare Options</a>
+          </div>
+        </div>
+        <div class="studio-media"><img src="/images/rest-street-food.jpg" alt="Bombay Express Brews" /></div>
+      </section>
+
+      <section id="sec-offerings">
+        <div class="carousel-head">
+          <h2>Interactive Showcase Deck</h2>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-soft" id="prev-slide" style="padding: 8px 14px;">← Prev</button>
+            <button type="button" class="btn btn-soft" id="next-slide" style="padding: 8px 14px;">Next →</button>
+          </div>
+        </div>
+        <div class="carousel-track" id="carousel-track"></div>
+      </section>
+
+      <section class="matrix-table" id="sec-matrix">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px;">
+          <div style="border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--bg);"><img src="/images/rest-street-food.jpg" alt="Bombay Express Brews Standard" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy" /></div>
+          <div style="border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--bg);"><img src="/images/theme-restaurant.jpg" alt="Bombay Express Brews Priority" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy" /></div>
+        </div>
+        <h2 style="margin-bottom: 18px;">Comparison &amp; Availability</h2>
+        <div class="matrix-row" style="font-weight: 700; color: var(--muted);"><span>Feature / Metric</span><span>Standard</span><span>Priority / Pro</span></div>
+        <div class="matrix-row"><strong>Average tap-to-hand pickup</strong><span>3 min</span><span style="color: var(--accent); font-weight: 700;">Included</span></div><div class="matrix-row"><strong>Fresh-ground Chikmagalur dose</strong><span>19.0g</span><span style="color: var(--accent); font-weight: 700;">Included</span></div><div class="matrix-row"><strong>Daily commuter cups served</strong><span>240+</span><span style="color: var(--accent); font-weight: 700;">Included</span></div>
+        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div class="tab-row" id="slot-row">
+            <button type="button" class="tab-btn active" data-slot="Pickup in 3m">Pickup in 3m</button><button type="button" class="tab-btn " data-slot="Locker Bay #04">Locker Bay #04</button><button type="button" class="tab-btn " data-slot="Subscribe Monthly">Subscribe Monthly</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="book-btn">Grab Express Cup</button>
+        </div>
+      </section>
+    
+    
+  <section class="rich-section" id="sec-gallery">
+    <div class="sec-head-row" style="margin-bottom: 22px;">
+      <div>
+        <h2>Visual Lookbook &amp; Spaces</h2>
+        <p>Click any frame to inspect full-screen photography and architectural detail.</p>
+      </div>
+      <span class="pill-tag">4 Curated Frames</span>
+    </div>
+    <div class="gallery-4">
+      
+      <figure class="gal-card" onclick="openLightbox('/images/rest-street-food.jpg', 'Bombay Express Brews · Main Showcase')">
+        <div class="gal-img-wrap"><img src="/images/rest-street-food.jpg" alt="Bombay Express Brews · Main Showcase" loading="lazy" /></div>
+        <figcaption><span>01</span> Bombay Express Brews · Main Showcase</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/theme-restaurant.jpg', 'Café · Space & Atmosphere')">
+        <div class="gal-img-wrap"><img src="/images/theme-restaurant.jpg" alt="Café · Space & Atmosphere" loading="lazy" /></div>
+        <figcaption><span>02</span> Café · Space & Atmosphere</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/theme-cafe.jpg', 'Bombay Express Brews · Craft & Detail')">
+        <div class="gal-img-wrap"><img src="/images/theme-cafe.jpg" alt="Bombay Express Brews · Craft & Detail" loading="lazy" /></div>
+        <figcaption><span>03</span> Bombay Express Brews · Craft & Detail</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-cafe-flatlay.jpg', 'Bombay Express Brews · Studio Edition')">
+        <div class="gal-img-wrap"><img src="/images/gallery-cafe-flatlay.jpg" alt="Bombay Express Brews · Studio Edition" loading="lazy" /></div>
+        <figcaption><span>04</span> Bombay Express Brews · Studio Edition</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-team">
+    <div class="sec-head">
+      <h2>Roastery & Bakehouse</h2>
+      <p>Experienced specialists, transparent standards, and verifiable outcomes.</p>
+    </div>
+    <div class="team-grid">
+      
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/bombay-express-brews-t1.svg" alt="Arjun Hegde" loading="lazy" />
+          <div>
+            <div class="card-kicker">Head Roaster & Q-Grader</div>
+            <h3 style="margin: 2px 0 0;">Arjun Hegde</h3>
+          </div>
+        </div>
+        <p>Sources washed highland Arabica from Chikmagalur estates and first-flush orthodox teas from Darjeeling & Nilgiris.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/bombay-express-brews-t2.svg" alt="Nandini Rao" loading="lazy" />
+          <div>
+            <div class="card-kicker">Head Baker</div>
+            <h3 style="margin: 2px 0 0;">Nandini Rao</h3>
+          </div>
+        </div>
+        <p>Leads the 36-hour Khapli wheat sourdough, warm Irani bun maska, and Malabar elaichi bun programme.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/bombay-express-brews-t3.svg" alt="Zoya Merchant" loading="lazy" />
+          <div>
+            <div class="card-kicker">Chai & Kaapi Bar Lead</div>
+            <h3 style="margin: 2px 0 0;">Zoya Merchant</h3>
+          </div>
+        </div>
+        <p>Calibrates daily decoction extractions, fresh crushed spice ratios, and brass davara service.</p>
+      </article>
+    </div>
+    <div class="reviews-grid">
+      
+      <blockquote class="quote-card">
+        <p>“The cleanest brass davara filter kaapi in Bengaluru—velvety froth, zero bitterness.”</p>
+        <footer><strong>Vikram S.</strong> · <span>India Coffee Atlas</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“Grabbing a warm 9:30 AM bun maska and adrak chai at the window is my weekly ritual.”</p>
+        <footer><strong>Ishita D.</strong> · <span>Regular Member</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“Careful water mineral balance makes every Ratnagiri V60 taste remarkably sweet and clean.”</p>
+        <footer><strong>Karan B.</strong> · <span>Home Barista</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-faq">
+    <div class="sec-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Clear answers before you book, order, or apply.</p>
+    </div>
+    <div class="faq-list">
+      
+      <details class="faq-item" open>
+        <summary>Do you roast your Indian single-estate coffee beans in-house?</summary>
+        <p>Every Wednesday we roast small 12 kg lots from Chikmagalur and Araku Valley on our Loring smart roaster before resting them 5 days.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Are plant-based milks available for filter kaapi and masala chai?</summary>
+        <p>Yes—barista oat and house-pressed almond milk are steamed at no extra charge across all kaapi, espresso, and chai brews.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Can I pre-order warm bun maska boxes and khapli sourdough loaves?</summary>
+        <p>Morning bake batches open for pre-order at 6:30 AM IST and stay warm at our pickup counter until 4:00 PM.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Is there quiet seating and high-speed Wi-Fi for remote work?</summary>
+        <p>Our sunlit verandah communal table offers high-speed Wi-Fi and under-bench power sockets daily till 6:00 PM.</p>
+      </details>
+    </div>
+  </section>
+    
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div>
+        <strong class="foot-brand">Bombay Express Brews</strong>
+        <p class="foot-desc">Express commuter chai & cold kaapi lab with interactive drink carousel, locker pickup timer, and bean subscription matrix.</p>
+      </div>
+      <div>
+        <h4>Location &amp; Hours</h4>
+        <p>CyberHub & BKC · 6:30 AM – 8:00 PM</p>
+        <p>Direct WhatsApp &amp; online booking</p>
+      </div>
+      <div>
+        <h4>Quick Sections</h4>
+        <a href="#sec-main">Overview</a>
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">Questions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Bombay Express Brews · Café</span>
+      <span>Built on Neptor · Live Colour Options Enabled</span>
+    </div>
+  </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar"><strong id="lb-cap"></strong><button type="button" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;" onclick="document.getElementById('lightbox').classList.remove('open')">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#ECECEC","surface":"#E0E0E0","surface2":"#D2D2D2","fg":"#121212","muted":"#575757","accent":"#E0A800","accentInk":"#121212"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"},{"name":"Obsidian Slate","bg":"#101216","surface":"#191C22","surface2":"#232830","fg":"#F3F4F6","muted":"#9CA3AF","accent":"#3B82F6","accentInk":"#FFFFFF"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      lb.classList.add('open');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    let selectedItem = "Chilled Jaggery Cold Kaapi";
+    let selectedSlot = "Pickup in 3m";
+    const updateSummary = () => {
+      const box = document.getElementById('summary-box');
+      if (box) {
+        const qtyEl = document.getElementById('qty-val');
+        const qtyTxt = qtyEl ? ' · Qty ' + qtyEl.textContent : '';
+        box.innerHTML = 'Selected: <strong>' + selectedItem + '</strong> · ' + selectedSlot + qtyTxt;
+      }
+    };
+
+    document.querySelectorAll('.item-card').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.item-card').forEach((x) => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selectedItem = c.dataset.title || selectedItem;
+        updateSummary();
+        showToast('Selected: ' + selectedItem);
+      });
+    });
+
+    document.querySelectorAll('#slot-row .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#slot-row .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        selectedSlot = b.dataset.slot;
+        updateSummary();
+      });
+    });
+
+    const qtyRange = document.getElementById('qty-range');
+    if (qtyRange) {
+      qtyRange.addEventListener('input', () => {
+        document.getElementById('qty-val').textContent = qtyRange.value;
+        updateSummary();
+      });
+    }
+
+    document.querySelectorAll('#cat-tabs .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#cat-tabs .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const idx = b.dataset.tidx;
+        document.querySelectorAll('#items-box .item-card').forEach((card) => {
+          card.style.display = idx === 'all' || card.dataset.group === idx ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const bookBtn = document.getElementById('book-btn');
+    if (bookBtn) {
+      bookBtn.addEventListener('click', () => {
+        bookBtn.textContent = 'Confirmed · ' + selectedSlot;
+        showToast('Confirmed: ' + selectedItem + ' (' + selectedSlot + ')');
+      });
+    }
+
+    const dirSearch = document.getElementById('dir-search');
+    if (dirSearch) {
+      dirSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#dir-table .dir-row').forEach((r) => {
+          r.style.display = !q || r.dataset.text.includes(q) ? 'grid' : 'none';
+        });
+      });
+    }
+
+    const carouselTrack = document.getElementById('carousel-track');
+    if (carouselTrack) {
+      const items = [{"title":"Chilled Jaggery Cold Kaapi","sub":"18-hour cold-steeped espresso, palm jaggery & frothy A2 milk.","price":"₹210","tag":"1-Min Tap","img":"/images/rest-street-food.jpg"},{"title":"Adrak Tulsi Cutting Chai","sub":"Crushed fresh ginger, tulsi leaves & Assam Orthodox brew.","price":"₹140","tag":"Express","img":"/images/theme-restaurant.jpg"},{"title":"Masala Omelette & Cheese Pav","sub":"Fluffy spiced omelette folded with green chilli inside toasted pav.","price":"₹240","tag":"Warm Tiffin","img":"/images/theme-cafe.jpg"},{"title":"Kala Jamun Espresso Fizz","sub":"Double washed Arabica poured over tart jamun pulp & tonic.","price":"₹230","tag":"Chilled","img":"/images/gallery-cafe-flatlay.jpg"},{"title":"Coorg Estate Roast (250g)","sub":"Dark chocolate, toasted peanut & mild jaggery sweetness.","price":"₹520","tag":"Whole Bean","img":"/images/rest-cafe-bakery.jpg"},{"title":"Monthly Office Chai & Kaapi Pass","sub":"20 express cups per month across BKC and CyberHub taps.","price":"₹2,600","tag":"Pass","img":"/images/rest-cocktail-lounge.jpg"}];
+      let offset = 0;
+      const draw = () => {
+        const slice = [0, 1, 2].map((k) => items[(offset + k) % items.length]);
+        carouselTrack.innerHTML = slice.map((it) => `
+          <article class="rich-card" style="cursor: pointer;" onclick="showToast('Selected: ${it.title}')">
+            <div class="item-thumb"><img src="${it.img}" alt="${it.title}" loading="lazy" /></div>
+            <div class="card-kicker">${it.tag}</div>
+            <h3>${it.title}</h3>
+            <p style="margin-bottom: 14px;">${it.sub}</p>
+            <strong style="color: var(--accent);">${it.price}</strong>
+          </article>`).join('');
+      };
+      document.getElementById('prev-slide').addEventListener('click', () => { offset = (offset - 1 + items.length) % items.length; draw(); });
+      document.getElementById('next-slide').addEventListener('click', () => { offset = (offset + 1) % items.length; draw(); });
+      draw();
+    }
+  </script>
+</body>
+</html>

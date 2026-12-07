@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Desk OS — Tech Specs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #F6F6F4; --surface: #FFFFFF; --surface2: #E9E9E4; --ink: #141413; --muted: #5E5E58; --accent: #16A34A; --accent-ink: #FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; padding: 0 0 84px; max-width: 440px; margin: 0 auto; -webkit-font-smoothing: antialiased; }
+    .m-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); padding: 14px 16px; border-bottom: 1px solid rgba(128,128,128,0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .m-body { padding: 16px; }
+    h1 { font-family: 'Syne', serif; font-size: 28px; line-height: 1.08; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
+    .thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 14px; border: 1px solid rgba(128,128,128,0.14); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .search { width: 100%; border: 1px solid rgba(128,128,128,0.16); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 11px 14px; font: 500 13.5px 'Inter', sans-serif; margin-bottom: 12px; outline: none; }
+    .card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 15px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: 9px 15px; font: 600 12.5px 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .chip { border: 1px solid rgba(128,128,128,0.16); border-radius: 10px; background: var(--surface2); color: var(--ink); padding: 9px 12px; font: 600 12.5px 'Inter', sans-serif; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .m-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(408px, calc(100% - 24px)); background: var(--surface); border: 1px solid rgba(128,128,128,0.2); border-radius: 16px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 28px rgba(0,0,0,0.18); font-size: 13px; }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  </style>
+</head>
+<body>
+  <div class="m-head">
+    <div><strong style="font-family: 'Syne', serif; font-size: 18px;">Lumen Desk OS</strong><div style="font-size: 11px; color: var(--muted);">Tech Specs</div></div>
+    <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #F6F6F4 50%, #16A34A 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Obsidian Slate" title="Obsidian Slate" style="background: linear-gradient(135deg, #101216 50%, #3B82F6 50%);"></button></div>
+  </div>
+  <div class="m-body">
+    <div class="thumb"><img src="/images/theme-portfolio.jpg" alt="Lumen Desk OS" /></div>
+    <h1>Tech Specs</h1>
+    <p class="sub">v1.0 Launch · macOS & Linux</p>
+    
+      <div class="card" style="background: var(--surface2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <strong style="font-family: 'Syne', serif; font-size: 20px;">Digital Pass #2504</strong>
+          <span style="background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">VERIFIED</span>
+        </div>
+        <p style="font-size: 13px; color: var(--muted);">Spatial calm desktop workspace & rotary dial launch with interactive feature carousel, plan matrix, and beta waitlist.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <img src="/images/gallery-portfolio-flatlay.jpg" alt="Brand Launch · Space & Atmosphere" style="width: 100%; height: 96px; object-fit: cover; border-radius: 12px;" />
+        <img src="/images/theme-portfolio.jpg" alt="Lumen Desk OS · Craft & Detail" style="width: 100%; height: 96px; object-fit: cover; border-radius: 12px;" />
+      </div>
+      <div class="card row"><span style="font-size: 13px; color: var(--muted);">Canvas pan & zoom frame time</span><strong style="font-size: 22px; color: var(--accent); font-variant-numeric: tabular-nums;">12 ms</strong></div><div class="card row"><span style="font-size: 13px; color: var(--muted);">Local-first encrypted vault</span><strong style="font-size: 22px; color: var(--accent); font-variant-numeric: tabular-nums;">100%</strong></div><div class="card row"><span style="font-size: 13px; color: var(--muted);">Floating notification badges</span><strong style="font-size: 22px; color: var(--accent); font-variant-numeric: tabular-nums;">0</strong></div>
+      <div class="card"><strong style="font-size: 14px; display: block; margin-bottom: 4px;">When does Founder Batch 01 begin dispatching?</strong><span style="font-size: 12.5px; color: var(--muted);">Serialised Batch 01 units clear final QC on January 14 and dispatch via insured air courier starting January 18.</span></div><div class="card"><strong style="font-size: 14px; display: block; margin-bottom: 4px;">Is the reservation deposit refundable?</strong><span style="font-size: 12.5px; color: var(--muted);">Yes—your ₹2,000 Founder Pass hold is 100% refundable at any point before your unit is assigned an airway bill.</span></div><div class="card"><strong style="font-size: 14px; display: block; margin-bottom: 4px;">What warranty and repairability standards are included?</strong><span style="font-size: 12.5px; color: var(--muted);">Every launch unit carries a 3-year hardware warranty with modular magnetic service panels and replaceable battery modules.</span></div>
+    
+  </div>
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#F6F6F4","surface":"#FFFFFF","surface2":"#E9E9E4","fg":"#141413","muted":"#5E5E58","accent":"#16A34A","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"},{"name":"Obsidian Slate","bg":"#101216","surface":"#191C22","surface2":"#232830","fg":"#F3F4F6","muted":"#9CA3AF","accent":"#3B82F6","accentInk":"#FFFFFF"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+    const mq = document.getElementById('mq');
+    if (mq) mq.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.m-item').forEach((el) => { el.style.display = !q || el.dataset.txt.includes(q) ? 'flex' : 'none'; });
+    });
+    let picked = 0;
+    document.querySelectorAll('.m-add').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.on) { delete b.dataset.on; picked--; b.textContent = b.dataset.orig; }
+      else { b.dataset.orig = b.textContent; b.dataset.on = '1'; picked++; b.textContent = 'Added ✓'; }
+      const mc = document.getElementById('mcount');
+      if (mc) mc.textContent = picked + (picked === 1 ? ' item selected' : ' items selected');
+    }));
+  </script>
+</body>
+</html>

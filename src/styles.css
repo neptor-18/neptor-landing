@@ -520,7 +520,7 @@ section[id] { scroll-margin-top: 84px; }
 .comm-frame-shell.mobile { width: min(410px, 100%); border-radius: 28px; border-width: 3px; }
 .comm-frame-bar {
   height: 38px;
-  padding: 0 14px;
+  padding: 0 0 0 14px;
   background: #FFF6E3;
   border-bottom: 2px solid var(--black);
   display: flex;
@@ -528,10 +528,50 @@ section[id] { scroll-margin-top: 84px; }
   justify-content: space-between;
   gap: 12px;
 }
-.comm-dots { display: flex; gap: 5px; flex-shrink: 0; }
-.comm-dots span { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--black); background: #FFFFFF; }
-.comm-dots span:nth-child(1) { background: #E76F51; }
-.comm-dots span:nth-child(2) { background: #FFF6E3; }
+.comm-frame-bar.comm-window-top {
+  height: 40px;
+  padding-left: 18px;
+  background: #FFF6E3;
+}
+.comm-bar-right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 10px;
+}
+.comm-win11-controls {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+  border-left: 1.5px solid rgba(8, 8, 8, 0.14);
+}
+.comm-win11-controls.compact {
+  height: 28px;
+  border-left: 0;
+}
+.win11-btn {
+  width: 38px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.comm-win11-controls.compact .win11-btn {
+  width: 28px;
+  border-radius: 4px;
+}
+.win11-btn:hover {
+  background: rgba(8, 8, 8, 0.08);
+}
+.win11-btn.win11-close:hover {
+  background: #C42B1C;
+  color: #FFFFFF;
+}
 .comm-url-pill {
   flex: 1;
   min-width: 0;
@@ -541,6 +581,52 @@ section[id] { scroll-margin-top: 84px; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.comm-url-pill.left { text-align: left; }
+.comm-collapsed-bar {
+  padding: 18px 22px;
+  background: #FFFDF9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font: 600 13px 'Manrope', sans-serif;
+}
+.comm-palette-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF6E3;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.comm-palette-lbl {
+  font: 700 11px 'Manrope', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--black);
+  margin-right: 2px;
+}
+.comm-pal-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--black);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.comm-pal-btn:hover { transform: scale(1.14); }
+.comm-pal-btn.active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--black); }
+.comm-pal-btn.small { width: 15px; height: 15px; }
+.comm-card-palettes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font: 700 11px 'DM Mono', monospace;
+  color: var(--gray);
 }
 .comm-ext-link {
   font: 700 11px 'Manrope', sans-serif;
@@ -606,6 +692,27 @@ section[id] { scroll-margin-top: 84px; }
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
+.comm-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+.comm-view-more-tab {
+  border: 2px solid var(--black);
+  background: #FFF6E3;
+  color: var(--black);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font: 700 12.5px 'Manrope', sans-serif;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #080808;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.comm-view-more-tab:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4px 4px 0 #080808;
+  background: #E76F51;
+}
 .comm-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -628,11 +735,12 @@ section[id] { scroll-margin-top: 84px; }
 .comm-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #080808; }
 .comm-card.active { background: #FFF6E3; box-shadow: 6px 6px 0 #E76F51; }
 .comm-card-chrome {
-  padding: 8px 12px;
+  padding: 4px 6px 4px 12px;
   background: #FFF6E3;
   border-bottom: 2px solid var(--black);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 .comm-card-url {

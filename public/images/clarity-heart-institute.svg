@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Clarity Heart Institute">
+  <rect width="1200" height="750" fill="#FFFFFF" />
+  
+      <rect x="75" y="75" width="1050" height="600" rx="28" fill="#F3F4F6" />
+      <rect x="130" y="130" width="440" height="490" rx="20" fill="#FFFFFF" />
+      <rect x="610" y="130" width="460" height="230" rx="20" fill="#FFFFFF" />
+      <rect x="610" y="390" width="460" height="230" rx="20" fill="#E5E7EB" />
+      <path d="M180 410 L260 410 L295 310 L345 480 L390 355 L425 410 L520 410" fill="none" stroke="#C81E32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="840" cy="245" r="76" fill="#F3F4F6" />
+      <path d="M840 205 V285 M800 245 H880" stroke="#C81E32" stroke-width="16" stroke-linecap="round" />
+      <rect x="175" y="180" width="210" height="24" rx="8" fill="#141A23" opacity="0.88" />
+      <rect x="175" y="220" width="280" height="14" rx="7" fill="#141A23" opacity="0.25" />
+      <rect x="655" y="445" width="240" height="22" rx="8" fill="#141A23" opacity="0.85" />
+      <rect x="655" y="485" width="340" height="14" rx="7" fill="#141A23" opacity="0.28" />
+      <rect x="655" y="530" width="150" height="42" rx="21" fill="#C81E32" />
+    
+</svg>

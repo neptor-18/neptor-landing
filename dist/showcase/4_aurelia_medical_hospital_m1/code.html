@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Medical — Find Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&family=Plus%20Jakarta%20Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #F7F9FB; --surface: #EAEFF4; --surface2: #DCE4EC; --ink: #0F172A; --muted: #526071; --accent: #0D7A6F; --accent-ink: #FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; padding: 0 0 84px; max-width: 440px; margin: 0 auto; -webkit-font-smoothing: antialiased; }
+    .m-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); padding: 14px 16px; border-bottom: 1px solid rgba(128,128,128,0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .m-body { padding: 16px; }
+    h1 { font-family: 'Newsreader', serif; font-size: 28px; line-height: 1.08; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
+    .thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 14px; border: 1px solid rgba(128,128,128,0.14); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .search { width: 100%; border: 1px solid rgba(128,128,128,0.16); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 11px 14px; font: 500 13.5px 'Plus Jakarta Sans', sans-serif; margin-bottom: 12px; outline: none; }
+    .card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 15px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: 9px 15px; font: 600 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+    .chip { border: 1px solid rgba(128,128,128,0.16); border-radius: 10px; background: var(--surface2); color: var(--ink); padding: 9px 12px; font: 600 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .m-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(408px, calc(100% - 24px)); background: var(--surface); border: 1px solid rgba(128,128,128,0.2); border-radius: 16px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 28px rgba(0,0,0,0.18); font-size: 13px; }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  </style>
+</head>
+<body>
+  <div class="m-head">
+    <div><strong style="font-family: 'Newsreader', serif; font-size: 18px;">Aurelia Medical</strong><div style="font-size: 11px; color: var(--muted);">Find Specialist</div></div>
+    <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #F7F9FB 50%, #0D7A6F 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Obsidian Slate" title="Obsidian Slate" style="background: linear-gradient(135deg, #101216 50%, #3B82F6 50%);"></button></div>
+  </div>
+  <div class="m-body">
+    <div class="thumb"><img src="/images/theme-hospital.jpg" alt="Aurelia Medical" /></div>
+    <h1>Find Specialist</h1>
+    <p class="sub">Whitefield Main Road, Bengaluru · 24/7 Emergency & OPD</p>
+    
+      <input id="mq" class="search" type="search" placeholder="Search Aurelia Medical..." />
+      <div id="mlist">
+        
+          <div class="card row m-item" data-txt="dr. siddharth nair · cardiology preventive lipid clinics, 2d echo & stress diagnostics.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/gallery-gym-sauna.jpg" alt="Dr. Siddharth Nair · Cardiology" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Dr. Siddharth Nair · Cardiology</strong><span style="font-size: 12px; color: var(--muted);">Preventive lipid clinics, 2D Echo & stress diagnostics.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Dr. Siddharth Nair · Cardiology">₹900</button>
+          </div>
+          <div class="card row m-item" data-txt="dr. kavya deshmukh · orthopaedics sports acl repair, spine clinic & running gait lab.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/theme-portfolio.jpg" alt="Dr. Kavya Deshmukh · Orthopaedics" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Dr. Kavya Deshmukh · Orthopaedics</strong><span style="font-size: 12px; color: var(--muted);">Sports ACL repair, spine clinic & running gait lab.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Dr. Kavya Deshmukh · Orthopaedics">₹850</button>
+          </div>
+          <div class="card row m-item" data-txt="dr. vikramaditya sen · paediatrics child wellness checks, immunisations & allergy clinic.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/theme-hospital.jpg" alt="Dr. Vikramaditya Sen · Paediatrics" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Dr. Vikramaditya Sen · Paediatrics</strong><span style="font-size: 12px; color: var(--muted);">Child wellness checks, immunisations & allergy clinic.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Dr. Vikramaditya Sen · Paediatrics">₹700</button>
+          </div>
+          <div class="card row m-item" data-txt="3t mri & executive health fasting metabolic panel, dexa scan & md review.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/gallery-hospital-lounge.jpg" alt="3T MRI & Executive Health" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">3T MRI & Executive Health</strong><span style="font-size: 12px; color: var(--muted);">Fasting metabolic panel, DEXA scan & MD review.</span></div>
+            </div>
+            <button class="btn m-add" data-name="3T MRI & Executive Health">₹3,200</button>
+          </div>
+          <div class="card row m-item" data-txt="24/7 rapid urgent triage zero-queue stabilization and point-of-care bloods.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/gallery-school-studio.jpg" alt="24/7 Rapid Urgent Triage" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">24/7 Rapid Urgent Triage</strong><span style="font-size: 12px; color: var(--muted);">Zero-queue stabilization and point-of-care bloods.</span></div>
+            </div>
+            <button class="btn m-add" data-name="24/7 Rapid Urgent Triage">Walk-In</button>
+          </div>
+          <div class="card row m-item" data-txt="digital lab portal sync encrypted whatsapp & pdf reports with trend charts.">
+            <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+              <img src="/images/theme-school.jpg" alt="Digital Lab Portal Sync" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0;" loading="lazy" />
+              <div style="min-width: 0;"><strong style="font-size: 14.5px; display: block;">Digital Lab Portal Sync</strong><span style="font-size: 12px; color: var(--muted);">Encrypted WhatsApp & PDF reports with trend charts.</span></div>
+            </div>
+            <button class="btn m-add" data-name="Digital Lab Portal Sync">Included</button>
+          </div>
+      </div>
+      <div class="m-bar"><span id="mcount">0 items selected</span><button class="btn" onclick="this.textContent='Confirmed'">Continue</button></div>
+    
+  </div>
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#F7F9FB","surface":"#EAEFF4","surface2":"#DCE4EC","fg":"#0F172A","muted":"#526071","accent":"#0D7A6F","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"},{"name":"Obsidian Slate","bg":"#101216","surface":"#191C22","surface2":"#232830","fg":"#F3F4F6","muted":"#9CA3AF","accent":"#3B82F6","accentInk":"#FFFFFF"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+    const mq = document.getElementById('mq');
+    if (mq) mq.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.m-item').forEach((el) => { el.style.display = !q || el.dataset.txt.includes(q) ? 'flex' : 'none'; });
+    });
+    let picked = 0;
+    document.querySelectorAll('.m-add').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.on) { delete b.dataset.on; picked--; b.textContent = b.dataset.orig; }
+      else { b.dataset.orig = b.textContent; b.dataset.on = '1'; picked++; b.textContent = 'Added ✓'; }
+      const mc = document.getElementById('mcount');
+      if (mc) mc.textContent = picked + (picked === 1 ? ' item selected' : ' items selected');
+    }));
+  </script>
+</body>
+</html>

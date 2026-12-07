@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Solstice Coastal">
+  <rect width="1200" height="750" fill="#F2EFE9" />
+  
+      <rect x="640" y="90" width="440" height="570" rx="24" fill="#D8D1C2" />
+      <circle cx="860" cy="375" r="165" fill="#F2EFE9" stroke="#C95B3C" stroke-width="4" />
+      <circle cx="860" cy="375" r="115" fill="#E5E0D5" />
+      <circle cx="860" cy="375" r="42" fill="#C95B3C" opacity="0.9" />
+      <rect x="110" y="130" width="430" height="14" rx="7" fill="#C95B3C" opacity="0.85" />
+      <rect x="110" y="175" width="360" height="36" rx="8" fill="#1A2B3C" opacity="0.9" />
+      <rect x="110" y="226" width="290" height="36" rx="8" fill="#1A2B3C" opacity="0.55" />
+      <rect x="110" y="305" width="410" height="16" rx="8" fill="#1A2B3C" opacity="0.22" />
+      <rect x="110" y="335" width="350" height="16" rx="8" fill="#1A2B3C" opacity="0.22" />
+      <rect x="110" y="420" width="180" height="52" rx="26" fill="#C95B3C" />
+      <rect x="310" y="420" width="160" height="52" rx="26" fill="#D8D1C2" />
+    
+</svg>

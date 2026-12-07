@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Lumen Desk OS">
+  <rect width="1200" height="750" fill="#F6F6F4" />
+  
+      <rect x="70" y="70" width="1060" height="610" rx="28" fill="#FFFFFF" />
+      <circle cx="600" cy="375" r="245" fill="#E9E9E4" />
+      <circle cx="600" cy="375" r="185" fill="#F6F6F4" stroke="#16A34A" stroke-width="5" />
+      <rect x="525" y="210" width="150" height="330" rx="75" fill="#E9E9E4" />
+      <circle cx="600" cy="375" r="64" fill="#16A34A" opacity="0.95" />
+      <circle cx="600" cy="375" r="22" fill="#F6F6F4" />
+      <rect x="130" y="140" width="240" height="72" rx="16" fill="#F6F6F4" fill-opacity="0.88" />
+      <rect x="155" y="164" width="140" height="12" rx="6" fill="#141413" opacity="0.85" />
+      <rect x="155" y="186" width="90" height="10" rx="5" fill="#16A34A" />
+      <rect x="830" y="538" width="240" height="72" rx="16" fill="#F6F6F4" fill-opacity="0.88" />
+      <rect x="855" y="562" width="170" height="12" rx="6" fill="#141413" opacity="0.85" />
+      <rect x="855" y="584" width="110" height="10" rx="5" fill="#16A34A" />
+    
+</svg>

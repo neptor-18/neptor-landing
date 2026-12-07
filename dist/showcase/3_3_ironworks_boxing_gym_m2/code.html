@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ironworks Boxing — PR & Load Log</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space%20Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #141414; --surface: #1E1E1E; --surface2: #292929; --ink: #F7F7F5; --muted: #9A9A96; --accent: #DC2626; --accent-ink: #FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; padding: 0 0 84px; max-width: 440px; margin: 0 auto; -webkit-font-smoothing: antialiased; }
+    .m-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); padding: 14px 16px; border-bottom: 1px solid rgba(128,128,128,0.16); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .m-body { padding: 16px; }
+    h1 { font-family: 'Space Grotesk', serif; font-size: 28px; line-height: 1.08; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
+    .thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 14px; border: 1px solid rgba(128,128,128,0.14); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .search { width: 100%; border: 1px solid rgba(128,128,128,0.16); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 11px 14px; font: 500 13.5px 'Inter', sans-serif; margin-bottom: 12px; outline: none; }
+    .card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 15px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); padding: 9px 15px; font: 600 12.5px 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .chip { border: 1px solid rgba(128,128,128,0.16); border-radius: 10px; background: var(--surface2); color: var(--ink); padding: 9px 12px; font: 600 12.5px 'Inter', sans-serif; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .m-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(408px, calc(100% - 24px)); background: var(--surface); border: 1px solid rgba(128,128,128,0.2); border-radius: 16px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 28px rgba(0,0,0,0.18); font-size: 13px; }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  </style>
+</head>
+<body>
+  <div class="m-head">
+    <div><strong style="font-family: 'Space Grotesk', serif; font-size: 18px;">Ironworks Boxing</strong><div style="font-size: 11px; color: var(--muted);">PR & Load Log</div></div>
+    <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #141414 50%, #DC2626 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Warm Cream" title="Warm Cream" style="background: linear-gradient(135deg, #FAF3E6 50%, #C95B3C 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button></div>
+  </div>
+  <div class="m-body">
+    <div class="thumb"><img src="/images/theme-gym.jpg" alt="Ironworks Boxing" /></div>
+    <h1>PR & Load Log</h1>
+    <p class="sub">Lower Parel, Mumbai · 6:00 AM – 10:00 PM</p>
+    
+      <div class="card">
+        <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600;">Select Date</div>
+        <div style="display: flex; gap: 8px;">
+          <button class="chip active" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">Today</button>
+          <button class="chip" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">Tomorrow</button>
+          <button class="chip" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">Saturday</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600;">Choose Option</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="chip active" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">06:30 AM · Bag 07</button><button class="chip " onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">07:15 PM · Bag 12</button><button class="chip " onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')">08:30 PM · Ring Session</button>
+        </div>
+      </div>
+      <div class="card" style="display: flex; align-items: center; gap: 12px;">
+        <img src="/images/gallery/ironworks-boxing-t1.svg" alt="Coach Rohan Deshmukh" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;" />
+        <div>
+          <div style="font-size: 11px; color: var(--muted); font-weight: 600;">Lead Contact</div>
+          <strong>Coach Rohan Deshmukh</strong>
+          <p style="font-size: 12px; color: var(--muted); margin-top: 2px;">CSCS certified; specialises in Olympic weightlifting mechanics and progressive hypertrophy blocks.</p>
+        </div>
+      </div>
+      <button class="btn" style="width: 100%; padding: 13px;" onclick="document.getElementById('m-conf').style.display='block';this.textContent='Confirmed'">Book Bag #12</button>
+      <div id="m-conf" class="card" style="display: none; margin-top: 10px; border-color: var(--accent);">Pass sent to WhatsApp · Zero deposit required.</div>
+    
+  </div>
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#141414","surface":"#1E1E1E","surface2":"#292929","fg":"#F7F7F5","muted":"#9A9A96","accent":"#DC2626","accentInk":"#FFFFFF"},{"name":"Warm Cream","bg":"#FAF3E6","surface":"#F1E6D2","surface2":"#E5D5BA","fg":"#1F2326","muted":"#5D5A54","accent":"#C95B3C","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+    const mq = document.getElementById('mq');
+    if (mq) mq.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.m-item').forEach((el) => { el.style.display = !q || el.dataset.txt.includes(q) ? 'flex' : 'none'; });
+    });
+    let picked = 0;
+    document.querySelectorAll('.m-add').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.on) { delete b.dataset.on; picked--; b.textContent = b.dataset.orig; }
+      else { b.dataset.orig = b.textContent; b.dataset.on = '1'; picked++; b.textContent = 'Added ✓'; }
+      const mc = document.getElementById('mcount');
+      if (mc) mc.textContent = picked + (picked === 1 ? ' item selected' : ' items selected');
+    }));
+  </script>
+</body>
+</html>

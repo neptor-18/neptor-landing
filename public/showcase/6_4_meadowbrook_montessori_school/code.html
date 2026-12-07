@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meadowbrook Montessori — School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Plus%20Jakarta%20Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF7EF;
+      --surface: #F1EAD9;
+      --surface2: #E4DAC3;
+      --ink: #2C221B;
+      --muted: #6E6054;
+      --accent: #4A7C59;
+      --accent-ink: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(128,128,128,0.15);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; max-width: 1180px; margin: 0 auto; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: 'Fraunces', serif; font-size: 25px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-mid { display: flex; gap: 22px; align-items: center; }
+    .nav-mid a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.14s ease; }
+    .nav-mid a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 12px 22px; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; text-decoration: none; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-soft { background: var(--surface); color: var(--ink); border: 1px solid rgba(128,128,128,0.16); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn { border: 1px solid rgba(128,128,128,0.16); border-radius: 999px; padding: 9px 16px; background: var(--bg); color: var(--ink); font: 600 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease; }
+    .tab-btn:hover { transform: translateY(-1px); }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .metrics-inline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(128,128,128,0.22); }
+    .metrics-inline strong, .bento-stat-row strong { font-variant-numeric: tabular-nums; }
+    .metrics-inline strong { display: block; font-family: 'Fraunces', serif; font-size: 28px; color: var(--accent); }
+    .metrics-inline span { font-size: 12.5px; color: var(--muted); }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2, .sec-head-row h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 6px; letter-spacing: -0.02em; }
+    .sec-head p, .sec-head-row p { color: var(--muted); font-size: 15px; }
+    .sec-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+    .items-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
+    .item-card.selected { outline: 2px solid var(--accent); border-color: transparent; }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .item-top h3 { font-family: 'Fraunces', serif; font-size: 21px; }
+    .price { font-weight: 700; font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .item-card p { font-size: 13.5px; color: var(--muted); }
+    .item-thumb { border-radius: 11px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface2); margin-bottom: 6px; }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .item-card:hover .item-thumb img, .gal-card:hover img { transform: scale(1.04); }
+    .gallery-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gal-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.16s ease; }
+    .gal-card:hover { transform: translateY(-2px); }
+    .gal-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface2); }
+    .gal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .gal-card figcaption { padding: 12px 14px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .gal-card figcaption span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .team-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(128,128,128,0.22); }
+    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox-box { max-width: 820px; width: 100%; background: var(--surface); border-radius: 20px; overflow: hidden; border: 1px solid rgba(128,128,128,0.25); }
+    .lightbox-box img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+    .lightbox-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    @media (max-width: 900px) { .gallery-4 { grid-template-columns: repeat(2, 1fr); } }
+    .pill-tag { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface2); color: var(--ink); }
+    .summary-box { background: var(--surface2); border: 1px solid rgba(128,128,128,0.14); border-radius: 12px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px; }
+    .rich-section { margin-bottom: 52px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rich-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; transition: transform 0.16s ease; }
+    .rich-card h3 { font-family: 'Fraunces', serif; font-size: 22px; margin: 4px 0 8px; }
+    .rich-card p { font-size: 14px; color: var(--muted); }
+    .card-kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .quote-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .quote-card p { font-size: 14.5px; line-height: 1.6; }
+    .quote-card footer { font-size: 13px; color: var(--muted); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 16px 20px; }
+    .faq-item summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: '+'; font-size: 18px; color: var(--accent); transition: transform 0.18s ease; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .site-footer { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 36px 32px 24px; margin-top: 24px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+    .foot-brand { font-family: 'Fraunces', serif; font-size: 24px; display: block; margin-bottom: 8px; }
+    .foot-desc, .site-footer p, .site-footer a { font-size: 13.5px; color: var(--muted); text-decoration: none; display: block; margin-bottom: 6px; }
+    .site-footer a:hover { color: var(--ink); }
+    .site-footer h4 { font-size: 14px; margin-bottom: 10px; }
+    .foot-bottom { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; background: var(--accent); color: var(--accent-ink); padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.24); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+    
+      .mag-hero { position: relative; border-radius: 24px; overflow: hidden; margin-bottom: 52px; background: var(--surface); border: 1px solid rgba(128,128,128,0.16); }
+      .mag-hero img { width: 100%; height: 490px; object-fit: cover; display: block; }
+      .mag-overlay { position: absolute; left: 28px; bottom: 28px; right: 28px; max-width: 620px; background: var(--bg); backdrop-filter: blur(18px); border: 1px solid rgba(128,128,128,0.22); border-radius: 18px; padding: 28px 32px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
+      .mag-overlay h1 { font-family: 'Fraunces', serif; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.04; margin-bottom: 10px; }
+      .chapters-layout { display: grid; grid-template-columns: 260px 1fr; gap: 36px; margin-bottom: 52px; align-items: start; }
+      .chapters-nav { position: sticky; top: 88px; background: var(--surface); border: 1px solid rgba(128,128,128,0.16); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+      .chapters-nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; padding: 9px 12px; border-radius: 10px; transition: background 0.14s ease, color 0.14s ease; }
+      .chapters-nav a:hover, .chapters-nav a.active { background: var(--bg); color: var(--accent); }
+      .chapter-stack { display: flex; flex-direction: column; gap: 24px; }
+      @media (max-width: 900px) { .mag-hero img { height: 340px; } .mag-overlay { position: static; margin: 14px; } .chapters-layout { grid-template-columns: 1fr; } .chapters-nav { position: static; flex-direction: row; overflow-x: auto; } }
+    
+    @media (max-width: 860px) { header { padding: 14px 20px; } .wrap { padding: 0 20px; } .nav-mid { display: none; } .hero, .items-2, .team-grid, .reviews-grid, .reserve-split, .metrics-3, .foot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="site-head">
+    <header>
+      <a href="#sec-main" class="brand">Meadowbrook Montessori</a>
+      <nav class="nav-mid">
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-gallery">Gallery</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #FBF7EF 50%, #4A7C59 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Obsidian Slate" title="Obsidian Slate" style="background: linear-gradient(135deg, #101216 50%, #3B82F6 50%);"></button></div>
+        <a href="#sec-offerings" class="btn btn-primary" style="padding: 9px 16px; font-size: 13px;">Schedule Morning Visit</a>
+      </div>
+    </header>
+  </div>
+  <div class="wrap">
+    
+      <section class="mag-hero" id="sec-main">
+        <img src="/images/theme-school.jpg" alt="Meadowbrook Montessori" />
+        <div class="mag-overlay">
+          <div class="eyebrow">School Monograph · Malleshwaram, Bengaluru · Ages 2 – 6 Years</div>
+          <h1>Unhurried mornings, wooden tools & outdoor wonder.</h1>
+          <p class="lead" style="margin-bottom: 18px;">Ages 2 to 6 learn through tactile discovery, khichdi & roti baking, botany gardening, and joyful mixed-age mentorship.</p>
+          <a href="#sec-offerings" class="btn btn-primary">Schedule Morning Visit</a>
+        </div>
+      </section>
+
+      <section class="chapters-layout" id="sec-offerings">
+        <aside class="chapters-nav">
+          <div class="card-kicker" style="padding: 4px 12px;">Chapters</div>
+          <a href="#ch-1">01 · Philosophy</a>
+          <a href="#ch-2">02 · Curated Offerings</a>
+          <a href="#ch-3">03 · Key Metrics</a>
+          <a href="#sec-team">04 · Leadership &amp; Press</a>
+          <a href="#sec-faq">05 · Questions</a>
+        </aside>
+        <div class="chapter-stack">
+          <article class="rich-card" id="ch-1" style="padding: 32px;">
+            <div class="card-kicker">Chapter 01</div>
+            <h2 style="margin: 6px 0 12px;">Craft &amp; Intention</h2>
+            <p style="font-size: 16px;">AMI-accredited early childhood Montessori house magazine with sticky daily rhythm chapters and morning parent walks. Ages 2 to 6 learn through tactile discovery, khichdi & roti baking, botany gardening, and joyful mixed-age mentorship.</p>
+          </article>
+          <article class="rich-card" id="ch-2" style="padding: 32px;">
+            <div class="card-kicker">Chapter 02</div>
+            <h2 style="margin: 6px 0 18px;">Signature Offerings</h2>
+            <div class="items-2">
+              
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/gallery-brand-materials.jpg" alt="Toddler Community (2–3 yrs)" loading="lazy" /></div>
+                <div class="item-top"><h3>Toddler Community (2–3 yrs)</h3><span class="price">8:30–12:00</span></div>
+                <p>Gentle settling-in, sensory trays & courtyard sand.</p>
+              </div>
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/theme-school.jpg" alt="Casa Primary (3–6 yrs)" loading="lazy" /></div>
+                <div class="item-top"><h3>Casa Primary (3–6 yrs)</h3><span class="price">8:30–1:30</span></div>
+                <p>Phonetic reading, golden bead maths & plant care.</p>
+              </div>
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/gallery-school-studio.jpg" alt="Afternoon Courtyard Atelier" loading="lazy" /></div>
+                <div class="item-top"><h3>Afternoon Courtyard Atelier</h3><span class="price">1:30–4:00</span></div>
+                <p>Clay pottery, hand-saw woodworking & folk tales.</p>
+              </div>
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/theme-portfolio.jpg" alt="Warm Satvik Tiffin Kitchen" loading="lazy" /></div>
+                <div class="item-top"><h3>Warm Satvik Tiffin Kitchen</h3><span class="price">Included</span></div>
+                <p>Millet khichdi, ragi laddoo, seasonal fruit & soup cooked fresh.</p>
+              </div>
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/gallery-portfolio-flatlay.jpg" alt="Parent-Child Saturday Garden" loading="lazy" /></div>
+                <div class="item-top"><h3>Parent-Child Saturday Garden</h3><span class="price">₹400</span></div>
+                <p>Composting, mud kitchen & folk music circle.</p>
+              </div>
+              <div class="item-card" style="background: var(--bg);">
+                <div class="item-thumb"><img src="/images/gallery-hospital-lounge.jpg" alt="Sibling Enrolment Priority" loading="lazy" /></div>
+                <div class="item-top"><h3>Sibling Enrolment Priority</h3><span class="price">Priority</span></div>
+                <p>Guaranteed next-term placement for enrolled families.</p>
+              </div>
+            </div>
+          </article>
+          <article class="rich-card" id="ch-3" style="padding: 32px;">
+            <div class="card-kicker">Chapter 03</div>
+            <h2 style="margin: 6px 0 16px;">Verified Standards</h2>
+            <div class="metrics-3">
+              <div style="background: var(--bg); padding: 18px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.14);"><strong style="font-size: 30px; color: var(--accent); display: block;">1:6</strong><span>AMI-certified guide ratio</span></div><div style="background: var(--bg); padding: 18px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.14);"><strong style="font-size: 30px; color: var(--accent); display: block;">0</strong><span>Screens anywhere on campus</span></div><div style="background: var(--bg); padding: 18px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.14);"><strong style="font-size: 30px; color: var(--accent); display: block;">90m</strong><span>Daily unstructured outdoor play</span></div>
+            </div>
+            <div style="margin-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+              <div class="tab-row" style="margin-bottom: 0;" id="slot-row">
+                <button type="button" class="tab-btn active" data-slot="Tue 9:30 AM · Walk">Tue 9:30 AM · Walk</button><button type="button" class="tab-btn " data-slot="Thu 9:30 AM · Walk">Thu 9:30 AM · Walk</button><button type="button" class="tab-btn " data-slot="Join 2027 Waitlist">Join 2027 Waitlist</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="book-btn">Schedule Morning Visit</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    
+    
+  <section class="rich-section" id="sec-gallery">
+    <div class="sec-head-row" style="margin-bottom: 22px;">
+      <div>
+        <h2>Visual Lookbook &amp; Spaces</h2>
+        <p>Click any frame to inspect full-screen photography and architectural detail.</p>
+      </div>
+      <span class="pill-tag">4 Curated Frames</span>
+    </div>
+    <div class="gallery-4">
+      
+      <figure class="gal-card" onclick="openLightbox('/images/theme-school.jpg', 'Meadowbrook Montessori · Main Showcase')">
+        <div class="gal-img-wrap"><img src="/images/theme-school.jpg" alt="Meadowbrook Montessori · Main Showcase" loading="lazy" /></div>
+        <figcaption><span>01</span> Meadowbrook Montessori · Main Showcase</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/theme-school.jpg', 'School · Space & Atmosphere')">
+        <div class="gal-img-wrap"><img src="/images/theme-school.jpg" alt="School · Space & Atmosphere" loading="lazy" /></div>
+        <figcaption><span>02</span> School · Space & Atmosphere</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-school-studio.jpg', 'Meadowbrook Montessori · Craft & Detail')">
+        <div class="gal-img-wrap"><img src="/images/gallery-school-studio.jpg" alt="Meadowbrook Montessori · Craft & Detail" loading="lazy" /></div>
+        <figcaption><span>03</span> Meadowbrook Montessori · Craft & Detail</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/theme-portfolio.jpg', 'Meadowbrook Montessori · Studio Edition')">
+        <div class="gal-img-wrap"><img src="/images/theme-portfolio.jpg" alt="Meadowbrook Montessori · Studio Edition" loading="lazy" /></div>
+        <figcaption><span>04</span> Meadowbrook Montessori · Studio Edition</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-team">
+    <div class="sec-head">
+      <h2>Academic Leadership & Faculty</h2>
+      <p>Experienced specialists, transparent standards, and verifiable outcomes.</p>
+    </div>
+    <div class="team-grid">
+      
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/meadowbrook-montessori-t1.svg" alt="Dr. Nandita Bose" loading="lazy" />
+          <div>
+            <div class="card-kicker">Head of School</div>
+            <h3 style="margin: 2px 0 0;">Dr. Nandita Bose</h3>
+          </div>
+        </div>
+        <p>20 years leading inquiry-based Class I–XII and IB campuses across Bengaluru and Pune.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/meadowbrook-montessori-t2.svg" alt="Prof. Vikramaditya Rao" loading="lazy" />
+          <div>
+            <div class="card-kicker">Director of Design & Craft</div>
+            <h3 style="margin: 2px 0 0;">Prof. Vikramaditya Rao</h3>
+          </div>
+        </div>
+        <p>Architect and educator running woodshop, Risograph, and physical computing studios.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/meadowbrook-montessori-t3.svg" alt="Dr. Sameer Qureshi" loading="lazy" />
+          <div>
+            <div class="card-kicker">Chair of Applied STEM</div>
+            <h3 style="margin: 2px 0 0;">Dr. Sameer Qureshi</h3>
+          </div>
+        </div>
+        <p>Mentors student robotics, environmental field research, and university capstones.</p>
+      </article>
+    </div>
+    <div class="reviews-grid">
+      
+      <blockquote class="quote-card">
+        <p>“Our daughter went from shy about maths to building an autonomous weather station in Class 7.”</p>
+        <footer><strong>Meera & Vivek</strong> · <span>Parents, Batch of 2029</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“Critique culture here teaches students to articulate ideas clearly without fear of mistakes.”</p>
+        <footer><strong>Aarohi K.</strong> · <span>Alumni, NID ’26</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“The wooded campus and unhurried morning schedule make school feel joyful again.”</p>
+        <footer><strong>Dr. Anita R.</strong> · <span>Parent Council</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-faq">
+    <div class="sec-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Clear answers before you book, order, or apply.</p>
+    </div>
+    <div class="faq-list">
+      
+      <details class="faq-item" open>
+        <summary>What is the maximum class size across divisions?</summary>
+        <p>Seminar tables and studio benches are strictly capped between 12 and 16 learners with a 1:10 faculty ratio.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Are merit and need-based scholarships available?</summary>
+        <p>Yes—30% of incoming cohort seats receive partial or full fee fellowships based on portfolio or curiosity interaction.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>How do parent campus tours work?</summary>
+        <p>Tours run Tuesday and Saturday mornings for 90 minutes, hosted by faculty heads and current student ambassadors.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>What curriculum framework do senior classes follow?</summary>
+        <p>Learners combine CBSE / Cambridge IGCSE & IB Diploma rigour with afternoon capstone studios in robotics, writing, and craft.</p>
+      </details>
+    </div>
+  </section>
+    
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div>
+        <strong class="foot-brand">Meadowbrook Montessori</strong>
+        <p class="foot-desc">AMI-accredited early childhood Montessori house magazine with sticky daily rhythm chapters and morning parent walks.</p>
+      </div>
+      <div>
+        <h4>Location &amp; Hours</h4>
+        <p>Malleshwaram, Bengaluru · Ages 2 – 6 Years</p>
+        <p>Direct WhatsApp &amp; online booking</p>
+      </div>
+      <div>
+        <h4>Quick Sections</h4>
+        <a href="#sec-main">Overview</a>
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">Questions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Meadowbrook Montessori · School</span>
+      <span>Built on Neptor · Live Colour Options Enabled</span>
+    </div>
+  </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar"><strong id="lb-cap"></strong><button type="button" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;" onclick="document.getElementById('lightbox').classList.remove('open')">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#FBF7EF","surface":"#F1EAD9","surface2":"#E4DAC3","fg":"#2C221B","muted":"#6E6054","accent":"#4A7C59","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"},{"name":"Obsidian Slate","bg":"#101216","surface":"#191C22","surface2":"#232830","fg":"#F3F4F6","muted":"#9CA3AF","accent":"#3B82F6","accentInk":"#FFFFFF"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      lb.classList.add('open');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    let selectedItem = "Toddler Community (2–3 yrs)";
+    let selectedSlot = "Tue 9:30 AM · Walk";
+    const updateSummary = () => {
+      const box = document.getElementById('summary-box');
+      if (box) {
+        const qtyEl = document.getElementById('qty-val');
+        const qtyTxt = qtyEl ? ' · Qty ' + qtyEl.textContent : '';
+        box.innerHTML = 'Selected: <strong>' + selectedItem + '</strong> · ' + selectedSlot + qtyTxt;
+      }
+    };
+
+    document.querySelectorAll('.item-card').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.item-card').forEach((x) => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selectedItem = c.dataset.title || selectedItem;
+        updateSummary();
+        showToast('Selected: ' + selectedItem);
+      });
+    });
+
+    document.querySelectorAll('#slot-row .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#slot-row .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        selectedSlot = b.dataset.slot;
+        updateSummary();
+      });
+    });
+
+    const qtyRange = document.getElementById('qty-range');
+    if (qtyRange) {
+      qtyRange.addEventListener('input', () => {
+        document.getElementById('qty-val').textContent = qtyRange.value;
+        updateSummary();
+      });
+    }
+
+    document.querySelectorAll('#cat-tabs .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#cat-tabs .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const idx = b.dataset.tidx;
+        document.querySelectorAll('#items-box .item-card').forEach((card) => {
+          card.style.display = idx === 'all' || card.dataset.group === idx ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const bookBtn = document.getElementById('book-btn');
+    if (bookBtn) {
+      bookBtn.addEventListener('click', () => {
+        bookBtn.textContent = 'Confirmed · ' + selectedSlot;
+        showToast('Confirmed: ' + selectedItem + ' (' + selectedSlot + ')');
+      });
+    }
+
+    const dirSearch = document.getElementById('dir-search');
+    if (dirSearch) {
+      dirSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#dir-table .dir-row').forEach((r) => {
+          r.style.display = !q || r.dataset.text.includes(q) ? 'grid' : 'none';
+        });
+      });
+    }
+
+    const carouselTrack = document.getElementById('carousel-track');
+    if (carouselTrack) {
+      const items = [{"title":"Toddler Community (2–3 yrs)","sub":"Gentle settling-in, sensory trays & courtyard sand.","price":"8:30–12:00","tag":"6 Openings","img":"/images/gallery-brand-materials.jpg"},{"title":"Casa Primary (3–6 yrs)","sub":"Phonetic reading, golden bead maths & plant care.","price":"8:30–1:30","tag":"10 Openings","img":"/images/theme-school.jpg"},{"title":"Afternoon Courtyard Atelier","sub":"Clay pottery, hand-saw woodworking & folk tales.","price":"1:30–4:00","tag":"Optional","img":"/images/gallery-school-studio.jpg"},{"title":"Warm Satvik Tiffin Kitchen","sub":"Millet khichdi, ragi laddoo, seasonal fruit & soup cooked fresh.","price":"Included","tag":"Nut-Free","img":"/images/theme-portfolio.jpg"},{"title":"Parent-Child Saturday Garden","sub":"Composting, mud kitchen & folk music circle.","price":"₹400","tag":"Community","img":"/images/gallery-portfolio-flatlay.jpg"},{"title":"Sibling Enrolment Priority","sub":"Guaranteed next-term placement for enrolled families.","price":"Priority","tag":"Admissions","img":"/images/gallery-hospital-lounge.jpg"}];
+      let offset = 0;
+      const draw = () => {
+        const slice = [0, 1, 2].map((k) => items[(offset + k) % items.length]);
+        carouselTrack.innerHTML = slice.map((it) => `
+          <article class="rich-card" style="cursor: pointer;" onclick="showToast('Selected: ${it.title}')">
+            <div class="item-thumb"><img src="${it.img}" alt="${it.title}" loading="lazy" /></div>
+            <div class="card-kicker">${it.tag}</div>
+            <h3>${it.title}</h3>
+            <p style="margin-bottom: 14px;">${it.sub}</p>
+            <strong style="color: var(--accent);">${it.price}</strong>
+          </article>`).join('');
+      };
+      document.getElementById('prev-slide').addEventListener('click', () => { offset = (offset - 1 + items.length) % items.length; draw(); });
+      document.getElementById('next-slide').addEventListener('click', () => { offset = (offset + 1) % items.length; draw(); });
+      draw();
+    }
+  </script>
+</body>
+</html>

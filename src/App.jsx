@@ -342,19 +342,19 @@ const SHOWCASE_DATA = {
     { title: 'Saffron & Ember', tag: 'Modern Indian', desc: 'Hearth-fired plates with private dining & wine pairings.', color: '#FFF6E3', img: '/images/rest-modern-grill.jpg' }
   ],
   'Cafés & Bakeries': [
-    { title: 'Chai & Co. Café', tag: 'Specialty Café', desc: 'Neighborhood café with daily brew & pastry updates via WhatsApp.', color: '#FFFFFF', img: '/images/rest-cafe-bakery.jpg' },
-    { title: 'Crust & Crumb', tag: 'Craft Bakery', desc: 'Live oven batch timings, pre-orders & sourdough drops.', color: '#E76F51', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB1NdP8VtHFQJcyyX1iYphrEQIAr-DVD83Hiig8oD1VwSFxYARxOaKUUo25OwfXr8grzciEWkyQzkLTNOWD7XyY9Q84g-A2acakSvK9jY8C8PWKxD8Gkj_LxoB7wE1w1nMjTTp9GUoXK8VUSaU3htQilGlSTFH1nfeyzPmRkXrwN15_Zam21KXmWsbq_CncdPskuEjl3thzQiKVs5lBFaxzFhrKLu3DRJrsbiVJv2JzK6VMW_o' },
-    { title: 'Kora Roastery', tag: 'Farm-to-Table', desc: 'Seasonal brunch menu with harvest story & table booking.', color: '#FFF6E3', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA97serlL7S7RIeMmqRKN7dEGQcvxN0k0rQrrA13t0cmSX-dAAbZa_DZx-3ujpEFKDLfoZsTNX6yIuycFh_h8oWkjimoxlG50_ya-yvvQDI6SLMsChHAYd-agULA_xukbiGWOGP-imrosiF59EbkpGPEW52rdkVnBjBzx2y9-0xJMWXa4kRw28vCNgn27CIju4WLO1Ve-paC7ealImnerrCbI-9BEqtz1xwLP0UfLkL6xB_5myR4SlL' }
+    { title: 'Chai & Co. Café', tag: 'Speciality Café', desc: 'Neighbourhood café with daily filter kaapi, chai & warm bake updates via WhatsApp.', color: '#FFFFFF', img: '/images/rest-cafe-bakery.jpg' },
+    { title: 'Crust & Crumb', tag: 'Craft Bakery', desc: 'Live oven batch timings, pre-orders & sourdough drops.', color: '#E76F51', img: '/images/gallery-cafe-flatlay.jpg' },
+    { title: 'Kora Roastery', tag: 'Farm-to-Table', desc: 'Seasonal brunch menu with harvest story & table booking.', color: '#FFF6E3', img: '/images/theme-cafe.jpg' }
   ],
   'Cloud Kitchens & QSR': [
     { title: 'Slice & Ember', tag: 'Woodfire Street Food', desc: 'High-contrast quick menu with instant WhatsApp bag checkout.', color: '#E76F51', img: '/images/rest-street-food.jpg' },
-    { title: 'BowlCraft Express', tag: 'Cloud Kitchen', desc: 'Zero-commission direct delivery with live kitchen tracker.', color: '#FFFFFF', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA5P1YIO0tfPZWsWxJjZU8eR1PNA6WkwJQu9Ve-ycvBN9exl5dODyiYoLZRRefH9BMRxsLsnSRQLovWo1U_pUpRgl_M1uxGQY0kGRzFGO6IgkTutETiMjxjvkcjuQisfo8PYMu_PHvXr1stDHFWvm6jHU4Kd6jFR1IdWFFxYyRFJpqu6ty1LZ1qh3wCjNjaVJa_dsHGmnyCHf72tnG5dOjgyXWMJmiWacPnJEw14DWU3FhpMi_eeNI' },
-    { title: 'Seoul Street Grill', tag: 'Modern K-BBQ', desc: 'Tabletop grill combos, spice levels & Table QR ordering.', color: '#FFF6E3', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAVEHUdYTwLfPudElXTFkMV_ouwd2k87sHcKbh3B7xE5J_xAK2xkeLpq58EdYFCAj7flD1D0G_-z4meYZtOy52ce2WbXOwtre8pPgBnwEjzfo3JnzV5dRBwITZLPGF5DNtzQ-9s5dc9gh3MyvvpeJmugw9QLuniYsRPHiH5z0JB40nBSYTHoMesJhrZvhZDUm8DQ5h-eX9DQjuCmZ5MTn3e9wgGwyGA-Jzlfad8ONLxOFHSUlChgQ' }
+    { title: 'BowlCraft Express', tag: 'Cloud Kitchen', desc: 'Zero-commission direct delivery with live kitchen tracker.', color: '#FFFFFF', img: '/images/rest-modern-grill.jpg' },
+    { title: 'Seoul Street Grill', tag: 'Modern K-BBQ', desc: 'Tabletop grill combos, spice levels & Table QR ordering.', color: '#FFF6E3', img: '/images/theme-restaurant.jpg' }
   ],
   'Bars & Lounges': [
     { title: 'Vinyl & Velvet', tag: 'Listening Bar', desc: 'Analog cocktail list, vinyl schedule & booth reservations.', color: '#FFFFFF', img: '/images/rest-cocktail-lounge.jpg' },
-    { title: 'Cantina Sol', tag: 'Tapas & Mezcal', desc: 'Late-night small plates, agave flights & live music nights.', color: '#E76F51', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDQW6iNeoOTtswmwU7L2f99KHF97ob58dGM-hCMSFa6zGLz7IbmwzBMhd2ODt2t0gkXk4GuAnYDnva7Q2pslyicveIna2Z8M4dXjrGk3qBSnPJYplhTOsA0R7YYC_vg42iY6pKBWn6uVYCHwaHMiHd1ATSZDFOZf_Om8c0pebY_7K6A00MHh2IWVybz6mGMUTkraGe6UrJMQLXSJnSIkOv-gSkdJLzdTMHrv679aJiohSR3' },
-    { title: 'Amalfi Courtyard', tag: 'Aperitivo Terrace', desc: 'Sunlit patio dining with spritz pairings & QR table tabs.', color: '#FFF6E3', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC5DDSi9dyEr0lcHPLPoxueWpbp99IX02hXRUKQ_R5GTyCH7F59cxenLryqV0ge_mut0A3a0h1GySqCKRzf5Ao6rOMLAsybyT0Oo8u0n2hEYpLqt3qqsFdbp0-DHOp8LDM1CfiN3KGPufFa4rhSn72BJOoDtet2IkUYFizHNJhNYseFevfDTJOm0Ux40oPoLGGNRXm5wyKbQbTzSf1MchA4IU3_juUo7Dbs5vKvD0swoc5SpuRS' }
+    { title: 'Cantina Sol', tag: 'Tapas & Mezcal', desc: 'Late-night small plates, agave flights & live music nights.', color: '#E76F51', img: '/images/rest-fine-dining.jpg' },
+    { title: 'Amalfi Courtyard', tag: 'Aperitivo Terrace', desc: 'Sunlit patio dining with spritz pairings & QR table tabs.', color: '#FFF6E3', img: '/images/rest-coastal-seafood.jpg' }
   ]
 };
 

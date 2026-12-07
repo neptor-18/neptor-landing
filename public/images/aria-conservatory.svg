@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Aria Conservatory">
+  <rect width="1200" height="750" fill="#151214" />
+  
+      <rect x="70" y="70" width="1060" height="610" rx="24" fill="#201B1E" />
+      <path d="M160 580 V300 A140 140 0 0 1 440 300 V580 Z" fill="#2C2529" />
+      <path d="M480 580 V260 A140 140 0 0 1 760 260 V580 Z" fill="#151214" />
+      <path d="M800 580 V320 A120 120 0 0 1 1040 320 V580 Z" fill="#C67D63" opacity="0.9" />
+      <circle cx="620" cy="270" r="54" fill="#C67D63" />
+      <rect x="215" y="340" width="170" height="22" rx="8" fill="#F7F1E8" opacity="0.8" />
+      <rect x="215" y="380" width="130" height="16" rx="8" fill="#F7F1E8" opacity="0.3" />
+      <rect x="140" y="580" width="920" height="24" rx="12" fill="#F7F1E8" opacity="0.2" />
+    
+</svg>

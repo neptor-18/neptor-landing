@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Reformer — Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Plus%20Jakarta%20Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F0EA;
+      --surface: #EAE3D9;
+      --surface2: #DDD3C5;
+      --ink: #2A2420;
+      --muted: #6E645C;
+      --accent: #B66D5E;
+      --accent-ink: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(128,128,128,0.15);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; max-width: 1180px; margin: 0 auto; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: 'Fraunces', serif; font-size: 25px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-mid { display: flex; gap: 22px; align-items: center; }
+    .nav-mid a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.14s ease; }
+    .nav-mid a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.02em; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 12px 22px; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; text-decoration: none; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-soft { background: var(--surface); color: var(--ink); border: 1px solid rgba(128,128,128,0.16); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn { border: 1px solid rgba(128,128,128,0.16); border-radius: 999px; padding: 9px 16px; background: var(--bg); color: var(--ink); font: 600 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease; }
+    .tab-btn:hover { transform: translateY(-1px); }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .metrics-inline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(128,128,128,0.22); }
+    .metrics-inline strong, .bento-stat-row strong { font-variant-numeric: tabular-nums; }
+    .metrics-inline strong { display: block; font-family: 'Fraunces', serif; font-size: 28px; color: var(--accent); }
+    .metrics-inline span { font-size: 12.5px; color: var(--muted); }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2, .sec-head-row h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 6px; letter-spacing: -0.02em; }
+    .sec-head p, .sec-head-row p { color: var(--muted); font-size: 15px; }
+    .sec-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+    .items-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
+    .item-card.selected { outline: 2px solid var(--accent); border-color: transparent; }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .item-top h3 { font-family: 'Fraunces', serif; font-size: 21px; }
+    .price { font-weight: 700; font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .item-card p { font-size: 13.5px; color: var(--muted); }
+    .item-thumb { border-radius: 11px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface2); margin-bottom: 6px; }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .item-card:hover .item-thumb img, .gal-card:hover img { transform: scale(1.04); }
+    .gallery-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gal-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.16s ease; }
+    .gal-card:hover { transform: translateY(-2px); }
+    .gal-img-wrap { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface2); }
+    .gal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .gal-card figcaption { padding: 12px 14px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .gal-card figcaption span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .team-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(128,128,128,0.22); }
+    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox-box { max-width: 820px; width: 100%; background: var(--surface); border-radius: 20px; overflow: hidden; border: 1px solid rgba(128,128,128,0.25); }
+    .lightbox-box img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+    .lightbox-bar { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    @media (max-width: 900px) { .gallery-4 { grid-template-columns: repeat(2, 1fr); } }
+    .pill-tag { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface2); color: var(--ink); }
+    .summary-box { background: var(--surface2); border: 1px solid rgba(128,128,128,0.14); border-radius: 12px; padding: 14px 16px; font-size: 14px; margin-bottom: 16px; }
+    .rich-section { margin-bottom: 52px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rich-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; transition: transform 0.16s ease; }
+    .rich-card h3 { font-family: 'Fraunces', serif; font-size: 22px; margin: 4px 0 8px; }
+    .rich-card p { font-size: 14px; color: var(--muted); }
+    .card-kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .quote-card { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .quote-card p { font-size: 14.5px; line-height: 1.6; }
+    .quote-card footer { font-size: 13px; color: var(--muted); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-radius: 14px; padding: 16px 20px; }
+    .faq-item summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::after { content: '+'; font-size: 18px; color: var(--accent); transition: transform 0.18s ease; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .site-footer { background: var(--surface); border: 1px solid rgba(128,128,128,0.14); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 36px 32px 24px; margin-top: 24px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+    .foot-brand { font-family: 'Fraunces', serif; font-size: 24px; display: block; margin-bottom: 8px; }
+    .foot-desc, .site-footer p, .site-footer a { font-size: 13.5px; color: var(--muted); text-decoration: none; display: block; margin-bottom: 6px; }
+    .site-footer a:hover { color: var(--ink); }
+    .site-footer h4 { font-size: 14px; margin-bottom: 10px; }
+    .foot-bottom { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; background: var(--accent); color: var(--accent-ink); padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.24); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    
+    .theme-bar { display: flex; align-items: center; gap: 6px; background: var(--surface2); padding: 4px 8px; border-radius: 999px; }
+    .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.45); cursor: pointer; transition: transform 0.14s ease; position: relative; }
+    .theme-dot:hover { transform: scale(1.15); }
+    .theme-dot.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+    
+      .hero-center { text-align: center; padding: 26px 0 42px; max-width: 820px; margin: 0 auto; }
+      .hero-center h1 { font-family: 'Fraunces', serif; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.02; margin: 12px 0 16px; }
+      .hero-center p { margin: 0 auto 24px; max-width: 580px; }
+      .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 52px; }
+      .bento-visual { grid-column: span 7; border-radius: 20px; overflow: hidden; min-height: 320px; background: var(--surface); }
+      .bento-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .bento-side { grid-column: span 5; display: flex; flex-direction: column; gap: 16px; }
+      .bento-stat-row { grid-column: span 4; background: var(--surface); border-radius: 18px; padding: 24px; }
+      .bento-stat-row strong { font-family: 'Fraunces', serif; font-size: 36px; color: var(--accent); display: block; }
+      .calc-band { background: var(--surface); border-radius: 22px; padding: 36px; margin-bottom: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+      .timeline-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 52px; }
+      @media (max-width: 900px) { .bento-visual, .bento-side, .bento-stat-row { grid-column: span 12; } .calc-band, .timeline-4 { grid-template-columns: 1fr; } }
+    
+    @media (max-width: 860px) { header { padding: 14px 20px; } .wrap { padding: 0 20px; } .nav-mid { display: none; } .hero, .items-2, .team-grid, .reviews-grid, .reserve-split, .metrics-3, .foot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="site-head">
+    <header>
+      <a href="#sec-main" class="brand">Aether Reformer</a>
+      <nav class="nav-mid">
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-gallery">Gallery</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="theme-bar" title="Switch colour palette"><button type="button" class="theme-dot active" data-pidx="0" aria-label="Colour option Signature" title="Signature" style="background: linear-gradient(135deg, #F4F0EA 50%, #B66D5E 50%);"></button><button type="button" class="theme-dot " data-pidx="1" aria-label="Colour option Deep Teal" title="Deep Teal" style="background: linear-gradient(135deg, #0E2E36 50%, #E06D53 50%);"></button><button type="button" class="theme-dot " data-pidx="2" aria-label="Colour option Obsidian Slate" title="Obsidian Slate" style="background: linear-gradient(135deg, #101216 50%, #3B82F6 50%);"></button></div>
+        <a href="#sec-offerings" class="btn btn-primary" style="padding: 9px 16px; font-size: 13px;">Book Reformer Bed</a>
+      </div>
+    </header>
+  </div>
+  <div class="wrap">
+    
+      <section class="hero-center" id="sec-main">
+        <span class="pill-tag">Gym · Pali Hill · Classes 6:00 AM – 8:00 PM</span>
+        <h1>Sculptural core control on solid teakwood reformers.</h1>
+        <p class="lead">Eight custom wooden reformers bathed in natural daylight, focusing on spinal alignment, pranayama breath, and deep core stability.</p>
+        <div class="btn-row" style="justify-content: center;">
+          <a href="#sec-offerings" class="btn btn-primary">Book Reformer Bed</a>
+          <a href="#sec-calc" class="btn btn-soft">Open Estimator</a>
+        </div>
+      </section>
+
+      <section class="bento-grid">
+        <div class="bento-visual"><img src="/images/gallery-gym-sauna.jpg" alt="Aether Reformer" /></div>
+        <div class="bento-side">
+          <div class="rich-card" style="flex: 1;">
+            <div class="card-kicker">Featured Highlight</div>
+            <h3>Foundations Reformer</h3>
+            <p>Slow tempo alignment, breathwork & thoracic mobility.</p>
+            <div style="margin-top: 12px; font-weight: 700; color: var(--accent);">₹1,100 · 3 Beds Open</div>
+          </div>
+          <div class="rich-card" style="flex: 1;">
+            <div class="card-kicker">Quick Hold</div>
+            <h3>07:30 AM · Bed 04</h3>
+            <p>Sunlit travertine reformer Pilates & posture studio with bento schedule matrix and spring-load pack calculator.</p>
+          </div>
+        </div>
+        <div class="bento-stat-row"><strong>8</strong><span>Solid oak reformers max per class</span></div><div class="bento-stat-row"><strong>50m</strong><span>Unhurried cue-led movement</span></div><div class="bento-stat-row"><strong>1:8</strong><span>Coach-to-mover ratio</span></div>
+      </section>
+
+      <section class="calc-band" id="sec-calc">
+        <div>
+          <h2>Interactive Selection &amp; Estimate</h2>
+          <p style="margin: 10px 0 20px;">Choose your track and preferred timing/quantity to preview real-time availability.</p>
+          <div class="tab-row" id="slot-row">
+            <button type="button" class="tab-btn active" data-slot="07:30 AM · Bed 04">07:30 AM · Bed 04</button><button type="button" class="tab-btn " data-slot="10:00 AM · Bed 02">10:00 AM · Bed 02</button><button type="button" class="tab-btn " data-slot="06:00 PM · Bed 06">06:00 PM · Bed 06</button>
+          </div>
+          <div style="margin-top: 14px;">
+            <label style="font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px;">Party / Seats / Units: <strong id="qty-val" style="color: var(--ink);">2</strong></label>
+            <input type="range" id="qty-range" min="1" max="8" value="2" style="width: 100%; accent-color: var(--accent);" />
+          </div>
+        </div>
+        <div class="rich-card" style="padding: 28px;">
+          <div class="card-kicker">Live Summary</div>
+          <h3 id="summary-box" style="margin: 6px 0 12px;">Foundations Reformer · 07:30 AM · Bed 04</h3>
+          <p style="margin-bottom: 18px;">Includes direct confirmation, zero hidden fees, and priority desk support.</p>
+          <button type="button" class="btn btn-primary" id="book-btn">Book Reformer Bed</button>
+        </div>
+      </section>
+
+      <section id="sec-offerings" style="margin-bottom: 52px;">
+        <div class="sec-head"><h2>Complete Menu &amp; Packages</h2><p>Every item curated for Aether Reformer.</p></div>
+        <div class="items-2">
+          
+          <article class="item-card selected" data-title="Foundations Reformer">
+            <div class="item-thumb"><img src="/images/theme-gym.jpg" alt="Foundations Reformer" loading="lazy" /></div>
+            <div class="item-top"><h3>Foundations Reformer</h3><span class="price">₹1,100</span></div>
+            <p>Slow tempo alignment, breathwork & thoracic mobility.</p>
+            <span class="pill-tag">3 Beds Open</span>
+          </article>
+          <article class="item-card " data-title="Dynamic Sculpt & Jumpboard">
+            <div class="item-thumb"><img src="/images/gallery-gym-sauna.jpg" alt="Dynamic Sculpt & Jumpboard" loading="lazy" /></div>
+            <div class="item-top"><h3>Dynamic Sculpt & Jumpboard</h3><span class="price">₹1,250</span></div>
+            <p>Controlled lower-body power with low-impact rebound.</p>
+            <span class="pill-tag">2 Beds Open</span>
+          </article>
+          <article class="item-card " data-title="Prenatal Spine Mobility">
+            <div class="item-thumb"><img src="/images/gallery-brand-materials.jpg" alt="Prenatal Spine Mobility" loading="lazy" /></div>
+            <div class="item-top"><h3>Prenatal Spine Mobility</h3><span class="price">₹1,200</span></div>
+            <p>Supported bolster sequencing & gentle hip release.</p>
+            <span class="pill-tag">Gentle</span>
+          </article>
+          <article class="item-card " data-title="Tower & Cadillac Private">
+            <div class="item-thumb"><img src="/images/gallery-hospital-lounge.jpg" alt="Tower & Cadillac Private" loading="lazy" /></div>
+            <div class="item-top"><h3>Tower & Cadillac Private</h3><span class="price">₹2,600</span></div>
+            <p>1-on-1 postural assessment and spring resistance.</p>
+            <span class="pill-tag">Private</span>
+          </article>
+          <article class="item-card " data-title="5-Class Studio Pack">
+            <div class="item-thumb"><img src="/images/theme-brand-launch.jpg" alt="5-Class Studio Pack" loading="lazy" /></div>
+            <div class="item-top"><h3>5-Class Studio Pack</h3><span class="price">₹5,100</span></div>
+            <p>Valid 60 days across morning & evening beds.</p>
+            <span class="pill-tag">Starter</span>
+          </article>
+          <article class="item-card " data-title="10-Class Studio Pack">
+            <div class="item-thumb"><img src="/images/gallery-school-studio.jpg" alt="10-Class Studio Pack" loading="lazy" /></div>
+            <div class="item-top"><h3>10-Class Studio Pack</h3><span class="price">₹9,500</span></div>
+            <p>Valid 90 days + priority weekend waitlist access.</p>
+            <span class="pill-tag">Best Value</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="timeline-4">
+        <div class="rich-card"><div class="card-kicker">01 Explore</div><h4>Choose Track</h4><p>Compare specs, timings, and inclusions.</p></div>
+        <div class="rich-card"><div class="card-kicker">02 Customise</div><h4>Pick Slot</h4><p>Select your preferred window or tier.</p></div>
+        <div class="rich-card"><div class="card-kicker">03 Confirm</div><h4>Instant Pass</h4><p>Receive a verified WhatsApp confirmation.</p></div>
+        <div class="rich-card"><div class="card-kicker">04 Arrive</div><h4>Zero Wait</h4><p>Walk straight in with your digital token.</p></div>
+      </section>
+    
+    
+  <section class="rich-section" id="sec-gallery">
+    <div class="sec-head-row" style="margin-bottom: 22px;">
+      <div>
+        <h2>Visual Lookbook &amp; Spaces</h2>
+        <p>Click any frame to inspect full-screen photography and architectural detail.</p>
+      </div>
+      <span class="pill-tag">4 Curated Frames</span>
+    </div>
+    <div class="gallery-4">
+      
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-gym-sauna.jpg', 'Aether Reformer · Main Showcase')">
+        <div class="gal-img-wrap"><img src="/images/gallery-gym-sauna.jpg" alt="Aether Reformer · Main Showcase" loading="lazy" /></div>
+        <figcaption><span>01</span> Aether Reformer · Main Showcase</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-gym-sauna.jpg', 'Gym · Space & Atmosphere')">
+        <div class="gal-img-wrap"><img src="/images/gallery-gym-sauna.jpg" alt="Gym · Space & Atmosphere" loading="lazy" /></div>
+        <figcaption><span>02</span> Gym · Space & Atmosphere</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-brand-materials.jpg', 'Aether Reformer · Craft & Detail')">
+        <div class="gal-img-wrap"><img src="/images/gallery-brand-materials.jpg" alt="Aether Reformer · Craft & Detail" loading="lazy" /></div>
+        <figcaption><span>03</span> Aether Reformer · Craft & Detail</figcaption>
+      </figure>
+      <figure class="gal-card" onclick="openLightbox('/images/gallery-hospital-lounge.jpg', 'Aether Reformer · Studio Edition')">
+        <div class="gal-img-wrap"><img src="/images/gallery-hospital-lounge.jpg" alt="Aether Reformer · Studio Edition" loading="lazy" /></div>
+        <figcaption><span>04</span> Aether Reformer · Studio Edition</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-team">
+    <div class="sec-head">
+      <h2>Performance Coaching Staff</h2>
+      <p>Experienced specialists, transparent standards, and verifiable outcomes.</p>
+    </div>
+    <div class="team-grid">
+      
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/aether-pilates-studio-t1.svg" alt="Coach Rohan Deshmukh" loading="lazy" />
+          <div>
+            <div class="card-kicker">Director of Strength</div>
+            <h3 style="margin: 2px 0 0;">Coach Rohan Deshmukh</h3>
+          </div>
+        </div>
+        <p>CSCS certified; specialises in Olympic weightlifting mechanics and progressive hypertrophy blocks.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/aether-pilates-studio-t2.svg" alt="Meera Chatterjee" loading="lazy" />
+          <div>
+            <div class="card-kicker">Endurance & VO2 Lead</div>
+            <h3 style="margin: 2px 0 0;">Meera Chatterjee</h3>
+          </div>
+        </div>
+        <p>Former national triathlete running lactate threshold testing and Zone-2 aerobic programmes.</p>
+      </article>
+      <article class="rich-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+          <img class="team-avatar" src="/images/gallery/aether-pilates-studio-t3.svg" alt="Kabir Malhotra" loading="lazy" />
+          <div>
+            <div class="card-kicker">Mobility & Recovery</div>
+            <h3 style="margin: 2px 0 0;">Kabir Malhotra</h3>
+          </div>
+        </div>
+        <p>FRC specialist guiding joint resilience, pranayama breathwork, and thermal contrast protocols.</p>
+      </article>
+    </div>
+    <div class="reviews-grid">
+      
+      <blockquote class="quote-card">
+        <p>“Never waited once for a squat rack even at 6:30 PM on a Monday. Worth every rupee.”</p>
+        <footer><strong>Arjun T.</strong> · <span>Member since 2024</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“Combining heavy barbell blocks with a 6°C cold plunge right after completely transformed my recovery.”</p>
+        <footer><strong>Sana V.</strong> · <span>Marathoner</span></footer>
+      </blockquote>
+      <blockquote class="quote-card">
+        <p>“Coaching cues are crisp, evidence-based, and completely ego-free.”</p>
+        <footer><strong>Nikhil R.</strong> · <span>Verified Member</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="rich-section" id="sec-faq">
+    <div class="sec-head">
+      <h2>Frequently Asked Questions</h2>
+      <p>Clear answers before you book, order, or apply.</p>
+    </div>
+    <div class="faq-list">
+      
+      <details class="faq-item" open>
+        <summary>Is membership capped to avoid waiting for squat racks?</summary>
+        <p>Yes. We strictly cap active members at 250 so peak evening floor occupancy never crosses 65%.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Are showers, towels, and cold-plunge lockers included?</summary>
+        <p>Every tier includes eucalyptus steam towels, Dyson dryers, biometric lockers, and full recovery suite access.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Can beginners join coached barbell or reformer sessions?</summary>
+        <p>Yes—every new member begins with a 45-minute movement screen to calibrate weights, bike zones, or spring tension.</p>
+      </details>
+      <details class="faq-item" >
+        <summary>Can I pause my membership whilst travelling?</summary>
+        <p>Members can freeze billing for up to 60 days per year directly from their Club Pass screen.</p>
+      </details>
+    </div>
+  </section>
+    
+  <footer class="site-footer">
+    <div class="foot-grid">
+      <div>
+        <strong class="foot-brand">Aether Reformer</strong>
+        <p class="foot-desc">Sunlit travertine reformer Pilates & posture studio with bento schedule matrix and spring-load pack calculator.</p>
+      </div>
+      <div>
+        <h4>Location &amp; Hours</h4>
+        <p>Pali Hill · Classes 6:00 AM – 8:00 PM</p>
+        <p>Direct WhatsApp &amp; online booking</p>
+      </div>
+      <div>
+        <h4>Quick Sections</h4>
+        <a href="#sec-main">Overview</a>
+        <a href="#sec-offerings">Offerings</a>
+        <a href="#sec-team">Team &amp; Reviews</a>
+        <a href="#sec-faq">Questions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Aether Reformer · Gym</span>
+      <span>Built on Neptor · Live Colour Options Enabled</span>
+    </div>
+  </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-bar"><strong id="lb-cap"></strong><button type="button" class="btn btn-primary" style="padding: 7px 14px; font-size: 12.5px;" onclick="document.getElementById('lightbox').classList.remove('open')">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    
+    const PALETTES = [{"name":"Signature","bg":"#F4F0EA","surface":"#EAE3D9","surface2":"#DDD3C5","fg":"#2A2420","muted":"#6E645C","accent":"#B66D5E","accentInk":"#FFFFFF"},{"name":"Deep Teal","bg":"#0E2E36","surface":"#143D47","surface2":"#1C4E5A","fg":"#FAF3E6","muted":"#B5C9CE","accent":"#E06D53","accentInk":"#FAF3E6"},{"name":"Obsidian Slate","bg":"#101216","surface":"#191C22","surface2":"#232830","fg":"#F3F4F6","muted":"#9CA3AF","accent":"#3B82F6","accentInk":"#FFFFFF"}];
+    function applyPalette(idx) {
+      const p = PALETTES[idx] || PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--bg', p.bg);
+      r.setProperty('--surface', p.surface);
+      r.setProperty('--surface2', p.surface2);
+      r.setProperty('--ink', p.fg);
+      r.setProperty('--muted', p.muted);
+      r.setProperty('--accent', p.accent);
+      r.setProperty('--accent-ink', p.accentInk);
+      document.querySelectorAll('.theme-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('.theme-dot').forEach((d) => {
+      d.addEventListener('click', () => applyPalette(Number(d.dataset.pidx)));
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'NEPTOR_SET_PALETTE') applyPalette(Number(ev.data.index) || 0);
+    });
+    const urlIdx = new URLSearchParams(window.location.search).get('palette');
+    if (urlIdx !== null) applyPalette(Number(urlIdx));
+  
+
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      lb.classList.add('open');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    let selectedItem = "Foundations Reformer";
+    let selectedSlot = "07:30 AM · Bed 04";
+    const updateSummary = () => {
+      const box = document.getElementById('summary-box');
+      if (box) {
+        const qtyEl = document.getElementById('qty-val');
+        const qtyTxt = qtyEl ? ' · Qty ' + qtyEl.textContent : '';
+        box.innerHTML = 'Selected: <strong>' + selectedItem + '</strong> · ' + selectedSlot + qtyTxt;
+      }
+    };
+
+    document.querySelectorAll('.item-card').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.item-card').forEach((x) => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selectedItem = c.dataset.title || selectedItem;
+        updateSummary();
+        showToast('Selected: ' + selectedItem);
+      });
+    });
+
+    document.querySelectorAll('#slot-row .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#slot-row .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        selectedSlot = b.dataset.slot;
+        updateSummary();
+      });
+    });
+
+    const qtyRange = document.getElementById('qty-range');
+    if (qtyRange) {
+      qtyRange.addEventListener('input', () => {
+        document.getElementById('qty-val').textContent = qtyRange.value;
+        updateSummary();
+      });
+    }
+
+    document.querySelectorAll('#cat-tabs .tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#cat-tabs .tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const idx = b.dataset.tidx;
+        document.querySelectorAll('#items-box .item-card').forEach((card) => {
+          card.style.display = idx === 'all' || card.dataset.group === idx ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const bookBtn = document.getElementById('book-btn');
+    if (bookBtn) {
+      bookBtn.addEventListener('click', () => {
+        bookBtn.textContent = 'Confirmed · ' + selectedSlot;
+        showToast('Confirmed: ' + selectedItem + ' (' + selectedSlot + ')');
+      });
+    }
+
+    const dirSearch = document.getElementById('dir-search');
+    if (dirSearch) {
+      dirSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#dir-table .dir-row').forEach((r) => {
+          r.style.display = !q || r.dataset.text.includes(q) ? 'grid' : 'none';
+        });
+      });
+    }
+
+    const carouselTrack = document.getElementById('carousel-track');
+    if (carouselTrack) {
+      const items = [{"title":"Foundations Reformer","sub":"Slow tempo alignment, breathwork & thoracic mobility.","price":"₹1,100","tag":"3 Beds Open","img":"/images/theme-gym.jpg"},{"title":"Dynamic Sculpt & Jumpboard","sub":"Controlled lower-body power with low-impact rebound.","price":"₹1,250","tag":"2 Beds Open","img":"/images/gallery-gym-sauna.jpg"},{"title":"Prenatal Spine Mobility","sub":"Supported bolster sequencing & gentle hip release.","price":"₹1,200","tag":"Gentle","img":"/images/gallery-brand-materials.jpg"},{"title":"Tower & Cadillac Private","sub":"1-on-1 postural assessment and spring resistance.","price":"₹2,600","tag":"Private","img":"/images/gallery-hospital-lounge.jpg"},{"title":"5-Class Studio Pack","sub":"Valid 60 days across morning & evening beds.","price":"₹5,100","tag":"Starter","img":"/images/theme-brand-launch.jpg"},{"title":"10-Class Studio Pack","sub":"Valid 90 days + priority weekend waitlist access.","price":"₹9,500","tag":"Best Value","img":"/images/gallery-school-studio.jpg"}];
+      let offset = 0;
+      const draw = () => {
+        const slice = [0, 1, 2].map((k) => items[(offset + k) % items.length]);
+        carouselTrack.innerHTML = slice.map((it) => `
+          <article class="rich-card" style="cursor: pointer;" onclick="showToast('Selected: ${it.title}')">
+            <div class="item-thumb"><img src="${it.img}" alt="${it.title}" loading="lazy" /></div>
+            <div class="card-kicker">${it.tag}</div>
+            <h3>${it.title}</h3>
+            <p style="margin-bottom: 14px;">${it.sub}</p>
+            <strong style="color: var(--accent);">${it.price}</strong>
+          </article>`).join('');
+      };
+      document.getElementById('prev-slide').addEventListener('click', () => { offset = (offset - 1 + items.length) % items.length; draw(); });
+      document.getElementById('next-slide').addEventListener('click', () => { offset = (offset + 1) % items.length; draw(); });
+      draw();
+    }
+  </script>
+</body>
+</html>
